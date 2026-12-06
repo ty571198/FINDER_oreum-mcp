@@ -1,0 +1,4 @@
+mcp==1.30.0
+astral==3.2
+holidays==0.110
+httpx==0.29.0

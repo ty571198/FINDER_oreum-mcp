@@ -59,8 +59,11 @@ def test_recommend_is_deterministic():
 
 
 def test_recommend_uses_weather_and_vegetation(monkeypatch):
-    danger = {"risk": {"level": "위험", "flags": ["강풍 위험"]}, "best_window": None, "source": "test"}
-    calm = {"risk": {"level": "양호", "flags": []}, "best_window": None, "source": "test"}
+    def hrs(wind):
+        return [{"time": f"{h:02d}:00", "temp_c": 12, "wind_ms": wind, "pop_pct": 0, "rain_mm": 0,
+                 "snow_cm": 0, "sky": "맑음"} for h in range(5, 21)]
+    danger = {"hours": hrs(16), "risk": {}, "best_window": None, "source": "test"}
+    calm = {"hours": hrs(2), "risk": {}, "best_window": None, "source": "test"}
     monkeypatch.setattr(weather, "risk_for_many",
                         lambda os_, d, now=None: {o["id"]: (danger if o["id"] == "geum" else calm) for o in os_})
     monkeypatch.setattr(vegetation, "latest_for_many", lambda ids: {i: 0.7 for i in ids})
@@ -68,6 +71,7 @@ def test_recommend_uses_weather_and_vegetation(monkeypatch):
     top = r["recommendations"][0]
     assert top["oreum"] != "금오름" and "weather" in top
     assert any("날씨 양호" in x for x in top["reasons"])
+    assert "금오름" in r["others"] or "금오름" not in [x["oreum"] for x in r["recommendations"][:1]]
 
 
 def test_recommend_rejects_bad_input():
@@ -140,3 +144,45 @@ def test_green_purpose_ranks_by_satellite(monkeypatch):
     names = [x["oreum"] for x in r["recommendations"]]
     assert names[0] == "다랑쉬오름"  # 열린 오름 중 NDVI 최고
     assert "새별오름" not in names and "성산일출봉" not in names  # 위성 정보 없는 곳은 밀림
+
+
+def test_sunrise_trip_ignores_afternoon_rain(monkeypatch):
+    def hours():
+        return [{"time": f"{h:02d}:00", "temp_c": 10, "wind_ms": 2, "pop_pct": 80 if h >= 12 else 10,
+                 "rain_mm": 5 if h >= 12 else 0, "snow_cm": 0, "sky": "비" if h >= 12 else "맑음"}
+                for h in range(5, 21)]
+    monkeypatch.setattr(weather, "risk_for_many", lambda os_, d, now=None: {
+        o["id"]: {"hours": hours(), "risk": {}, "best_window": None, "source": "test"} for o in os_})
+    r = recommend.recommend(date(2026, 12, 7), purpose="일출", fitness="초보", use_vegetation=False, now=NOW)
+    top = r["recommendations"][0]
+    assert top["weather"]["level"] == "양호" and top["weather"]["window"].startswith("06:")
+
+
+def test_best_window_stays_in_daylight():
+    o = find_oreum("다랑쉬")
+    start_h, end_h = weather.daylight_hours(o, date(2026, 12, 7))
+    assert start_h == 8 and end_h == 16  # 일출 07:2x, 일몰 17:2x
+    hours = [{"time": f"{h:02d}:00", "temp_c": 10, "wind_ms": 9 if h < 16 else 0, "pop_pct": 0,
+              "rain_mm": 0, "snow_cm": 0, "sky": "맑음"} for h in range(5, 21)]
+    w = weather.best_window(hours, start_h, end_h)
+    assert w["to"] <= "17:00"
+
+
+def test_risk_for_many_dedupes_grid(monkeypatch):
+    calls = []
+    def fake(o, d, now):
+        calls.append(o["id"])
+        return [{"time": "09:00", "temp_c": 10, "wind_ms": 2, "pop_pct": 0, "rain_mm": 0, "snow_cm": 0,
+                 "sky": "맑음"}], "test", []
+    monkeypatch.setattr(weather, "_fetch_hours", fake)
+    a = find_oreum("다랑쉬")
+    twin = {**a, "id": "twin", "name": "같은격자"}
+    out = weather.risk_for_many([a, twin], date(2026, 12, 7), now=NOW)
+    assert len(calls) == 1 and set(out) == {a["id"], "twin"}
+
+
+def test_vegetation_basis_wording(monkeypatch):
+    monkeypatch.setenv("NDVI_API_URL", "http://x"); monkeypatch.setenv("NDVI_READ_API_KEY", "k")
+    monkeypatch.setattr(vegetation, "latest_for_many", lambda ids: {})
+    r = recommend.recommend(date(2026, 12, 20), purpose="일출", use_weather=False, now=NOW)
+    assert "유효값 없음" in r["basis"][-1]

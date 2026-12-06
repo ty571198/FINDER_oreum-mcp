@@ -1,0 +1,372 @@
+{
+  "checked_on": "2026-12-06",
+  "note": "규칙은 확인일 기준입니다. 휴식년제·운영시간은 관리기관 공고로 바뀔 수 있으니 출발 전 공식 안내를 확인하세요.",
+  "oreums": [
+    {
+      "id": "geomun",
+      "name": "거문오름",
+      "aliases": ["거문", "검은오름", "세계자연유산 거문오름"],
+      "address": "제주시 조천읍 선교로 569-36 (제주세계자연유산센터)",
+      "area": "동부",
+      "town": "제주시 조천읍 선흘리",
+      "lat": 33.456268,
+      "lon": 126.720299,
+      "elevation_m": 456.6,
+      "relative_height_m": null,
+      "ndvi_id": "geomun",
+      "tags": ["세계자연유산", "숲길", "예약제", "해설탐방"],
+      "summary": "세계자연유산 용암동굴계의 모체. 사전예약자만 탐방할 수 있고 화요일은 쉽니다.",
+      "courses": [
+        {"id": "summit", "name": "정상코스", "distance_km": 2.1, "up_min": 30, "total_min": 60, "difficulty": "중", "loop": true},
+        {"id": "crater", "name": "분화구코스", "distance_km": 5.0, "up_min": 30, "total_min": 150, "difficulty": "중", "loop": true},
+        {"id": "full", "name": "전체코스(능선)", "distance_km": 6.7, "up_min": 30, "total_min": 210, "difficulty": "상", "loop": true}
+      ],
+      "access": {
+        "kind": "reservation",
+        "always_open": false,
+        "hours": [{"months": [1,2,3,4,5,6,7,8,9,10,11,12], "open": "09:00", "close": null, "last_entry": "14:00"}],
+        "weekly_closed": [1],
+        "monthly_closed": null,
+        "holiday_closed": ["설날", "추석"],
+        "fee": {"어른": 2000, "청소년·군인·어린이": 1000},
+        "reservation": {
+          "url": "https://wnhcenter.jeju.go.kr",
+          "phone": "064-710-8980",
+          "opens": "탐방 전달 1일 09:00",
+          "closes": "탐방 전날 17:00",
+          "same_day": false,
+          "slots": ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00"],
+          "per_slot": 50,
+          "daily": 550,
+          "slot_limits": {"13:30": ["full"], "14:00": ["full"]},
+          "slot_limit_note": "13:30·14:00 차수는 전체코스와 자율탐방을 이용할 수 없습니다."
+        },
+        "restrictions": [],
+        "rules": ["슬리퍼·하이힐 착용 시 입장 불가", "탐방 중 화장실 없음(출발 전 이용)", "용암길은 평소 비공개(트레킹 행사 기간에만 개방)"]
+      },
+      "sources": [
+        "https://www.ktriptips.com/kor/tourspot/636266",
+        "https://www.jeju.com/blog/jeju-summer-avoid-crowds",
+        "https://travelmapjourney.com/jeju-geomunoreum-reservation-open-october/"
+      ]
+    },
+    {
+      "id": "baeg-yagi",
+      "name": "백약이오름",
+      "aliases": ["백약이", "백약오름"],
+      "address": "서귀포시 표선면 성읍리 산1",
+      "area": "동부",
+      "town": "서귀포시 표선면 성읍리",
+      "lat": 33.43680944,
+      "lon": 126.7897666,
+      "elevation_m": 356.9,
+      "relative_height_m": null,
+      "ndvi_id": "baeg-yagi",
+      "tags": ["나무계단", "억새", "일출", "분화구"],
+      "summary": "초입 나무계단과 넓은 굼부리가 특징. 정상부 가장 높은 봉우리 일부는 출입이 제한됩니다.",
+      "courses": [
+        {"id": "summit", "name": "기본 탐방(정상 능선 왕복)", "distance_km": null, "up_min": 20, "total_min": 40, "difficulty": "하", "loop": false},
+        {"id": "crater", "name": "굼부리 둘레길 포함", "distance_km": null, "up_min": 20, "total_min": 70, "difficulty": "중", "loop": false}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [
+          {"area": "정상부 최고봉 일부", "reason": "자연휴식년제(송이층 훼손 방지)", "until": null, "note": "해제 일자는 공고 확인 필요. 통제선 안으로 들어가면 과태료 대상입니다."}
+        ],
+        "rules": ["통제 구간 출입 금지"]
+      },
+      "sources": [
+        "https://www.news-wa.com/amp/travel/tour-korea/2026/11/08/20261108500013",
+        "https://m.go.seoul.co.kr/news/2022/07/21/20220721010044"
+      ]
+    },
+    {
+      "id": "youngnuni",
+      "name": "용눈이오름",
+      "aliases": ["용눈이"],
+      "address": "제주시 구좌읍 종달리 산28 (주차장 종달리 4650)",
+      "area": "동부",
+      "town": "제주시 구좌읍 종달리",
+      "lat": 33.45987829,
+      "lon": 126.8326896,
+      "elevation_m": 247.8,
+      "relative_height_m": 88,
+      "ndvi_id": "youngnuni",
+      "tags": ["완만함", "초보", "능선", "말 방목", "일출", "우도 조망"],
+      "summary": "분화구 3개를 품은 완만한 능선. 2023년 7월 휴식년제를 마치고 재개방됐고 일부 사유지 구간은 닫혀 있습니다.",
+      "courses": [
+        {"id": "summit", "name": "정상 왕복", "distance_km": null, "up_min": 25, "total_min": 60, "difficulty": "하", "loop": false}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [
+          {"area": "사유지 구간", "reason": "사유지", "until": null, "note": "2023-07-01 재개방 이후에도 일부 구간만 개방"}
+        ],
+        "rules": ["방목 중인 말에 다가가거나 먹이 주지 않기"]
+      },
+      "sources": [
+        "https://m.seoul.co.kr/news/2023/07/22/20230722500001",
+        "https://www.jeju.com/blog/trail-oreum-hiking-guide",
+        "https://www.telltrip.com/domestic-travel/jeju-yongnuni-oreum-three-crater-hike/"
+      ]
+    },
+    {
+      "id": "dalangswi",
+      "name": "다랑쉬오름",
+      "aliases": ["다랑쉬", "월랑봉", "오름의 여왕"],
+      "address": "제주시 구좌읍 세화리 산6",
+      "area": "동부",
+      "town": "제주시 구좌읍 세화리",
+      "lat": 33.475208,
+      "lon": 126.819862,
+      "elevation_m": 382.4,
+      "relative_height_m": 227,
+      "ndvi_id": "dalangswi",
+      "tags": ["급경사", "분화구", "일출", "조망"],
+      "summary": "동부에서 가장 높은 오름. 깊이 약 115m 원형 굼부리가 있고 오르막이 가파릅니다.",
+      "courses": [
+        {"id": "summit", "name": "정상 왕복", "distance_km": null, "up_min": 40, "total_min": 70, "difficulty": "상", "loop": false},
+        {"id": "crater", "name": "정상 + 분화구 둘레(약 1.5km)", "distance_km": null, "up_min": 40, "total_min": 100, "difficulty": "상", "loop": false}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [],
+        "rules": ["강풍특보 시 능선 탐방 자제", "비 온 직후 경사로 미끄럼 주의"]
+      },
+      "sources": [
+        "https://www.ktriptips.com/kor/tourspot/577461",
+        "https://www.jeju.com/blog/trail-oreum-hiking-guide",
+        "https://m.seoul.co.kr/news/2023/03/31/20230331500104"
+      ]
+    },
+    {
+      "id": "abu",
+      "name": "아부오름",
+      "aliases": ["아부", "앞오름"],
+      "address": "제주시 구좌읍 송당리 산164-1",
+      "area": "동부",
+      "town": "제주시 구좌읍 송당리",
+      "lat": 33.448875,
+      "lon": 126.777283,
+      "elevation_m": 301.4,
+      "relative_height_m": null,
+      "ndvi_id": "abu",
+      "tags": ["초보", "짧은 코스", "분화구", "아이 동반"],
+      "summary": "주차장에서 계단 5분이면 능선. 1.4km 분화구 둘레길에서 굼부리가 한눈에 보입니다.",
+      "courses": [
+        {"id": "summit", "name": "능선 + 분화구 둘레길(1.4km)", "distance_km": 1.4, "up_min": 5, "total_min": 40, "difficulty": "하", "loop": true}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [],
+        "rules": []
+      },
+      "sources": ["https://www.jeju.com/blog/trail-oreum-hiking-guide"]
+    },
+    {
+      "id": "ttalabi",
+      "name": "따라비오름",
+      "aliases": ["따라비"],
+      "address": "서귀포시 표선면 가시리 산62",
+      "area": "동부",
+      "town": "서귀포시 표선면 가시리",
+      "lat": 33.38892,
+      "lon": 126.754288,
+      "elevation_m": 342,
+      "relative_height_m": null,
+      "ndvi_id": "ttalabi",
+      "tags": ["억새", "분화구", "능선", "가을"],
+      "summary": "굼부리 3개와 봉우리 6개. 10~11월 억새 명소입니다.",
+      "courses": [
+        {"id": "summit", "name": "정상 왕복", "distance_km": null, "up_min": 30, "total_min": 60, "difficulty": "중", "loop": false},
+        {"id": "ridge", "name": "능선·굼부리 일주", "distance_km": null, "up_min": 30, "total_min": 90, "difficulty": "중", "loop": true}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [],
+        "rules": ["입구에 화장실 없음"]
+      },
+      "sources": [
+        "https://www.ktriptips.com/kor/tourspot/572968",
+        "https://www.jeju.com/blog/itinerary-jeju-silvergrass-guide"
+      ]
+    },
+    {
+      "id": "geum",
+      "name": "금오름",
+      "aliases": ["금악오름", "검은오름(금악)", "금악"],
+      "address": "제주시 한림읍 금악리 산1-1",
+      "area": "서부",
+      "town": "제주시 한림읍 금악리",
+      "lat": 33.35722,
+      "lon": 126.305847,
+      "elevation_m": 427,
+      "relative_height_m": null,
+      "ndvi_id": "geum",
+      "tags": ["노을", "분화구 습지", "포장길", "아이 동반"],
+      "summary": "정상 분화구에 습지(생이못)가 있는 서부 노을 명소. 오르는 길은 차량 진입이 금지된 포장길입니다.",
+      "courses": [
+        {"id": "summit", "name": "정상 능선 왕복", "distance_km": null, "up_min": 25, "total_min": 60, "difficulty": "중", "loop": false, "estimate": true}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [],
+        "rules": ["오르는 길 차량 진입 금지", "분화구 습지에 돌탑 쌓기 금지(맹꽁이 서식지)"]
+      },
+      "sources": [
+        "https://www.seoul.co.kr/news/newsView.php?id=20230414500037",
+        "https://mom-mom.net/travel/places/6510dfe87b6f8db33b8dfbbd"
+      ]
+    },
+    {
+      "id": "songaksan",
+      "name": "송악산",
+      "aliases": ["송악산 둘레길", "송악"],
+      "address": "서귀포시 대정읍 상모리",
+      "area": "서남부",
+      "town": "서귀포시 대정읍 상모리",
+      "lat": 33.200703,
+      "lon": 126.289551,
+      "elevation_m": 104,
+      "relative_height_m": null,
+      "ndvi_id": "songaksan",
+      "tags": ["해안", "둘레길", "완만함", "마라도 조망", "반려동물"],
+      "summary": "이중 분화구를 가진 해안 오름. 2.8km 둘레길은 열려 있지만 정상부는 자연휴식년제로 출입이 제한됩니다.",
+      "courses": [
+        {"id": "loop", "name": "둘레길(2.8km 순환)", "distance_km": 2.8, "up_min": 15, "total_min": 70, "difficulty": "하", "loop": true, "estimate": true}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [
+          {"area": "정상부", "reason": "자연휴식년제", "until": "2027-07-31", "note": "2022년 7월 5년 연장 결정. 정확한 해제일은 공고 확인 필요."}
+        ],
+        "rules": ["정상부 통제 구간 출입 금지"]
+      },
+      "sources": [
+        "https://m.go.seoul.co.kr/news/2022/07/21/20220721010044",
+        "https://gall.dcinside.com/ardentnews/2118"
+      ]
+    },
+    {
+      "id": "seongsan",
+      "name": "성산일출봉",
+      "aliases": ["일출봉", "성산", "성산 일출봉"],
+      "address": "서귀포시 성산읍 일출로 284-12",
+      "area": "동부",
+      "town": "서귀포시 성산읍 성산리",
+      "lat": 33.4589,
+      "lon": 126.9425,
+      "elevation_m": 180,
+      "relative_height_m": null,
+      "ndvi_id": null,
+      "tags": ["세계자연유산", "일출", "유료", "계단"],
+      "summary": "바다에서 수중폭발한 응회구. 정상 분화구 지름 약 600m. 매월 첫째 월요일 휴무입니다.",
+      "courses": [
+        {"id": "summit", "name": "정상 왕복(유료 탐방로)", "distance_km": null, "up_min": 25, "total_min": 60, "difficulty": "중", "loop": false, "estimate": true}
+      ],
+      "access": {
+        "kind": "paid",
+        "always_open": false,
+        "hours": [
+          {"months": [1,2,11,12], "open": "06:00", "close": "18:00", "last_entry": "17:00"},
+          {"months": [3,4,9,10], "open": "05:00", "close": "19:00", "last_entry": "18:00"},
+          {"months": [5,6,7,8], "open": "04:30", "close": "20:00", "last_entry": "19:00"}
+        ],
+        "weekly_closed": [],
+        "monthly_closed": {"nth": 1, "weekday": 0, "shift_if_holiday": true, "label": "매월 첫째 월요일(공휴일이면 다음 날)"},
+        "holiday_closed": [],
+        "fee": {"어른": 5000, "청소년·군인·어린이": 2500, "도민·국가유공자·장애인": 0},
+        "reservation": null,
+        "restrictions": [],
+        "rules": ["정상에 화장실 없음", "주차 무료"]
+      },
+      "sources": [
+        "https://www.ktriptips.com/kor/tourspot/126435",
+        "https://www.yugacrew.com/crewletter/jeju-places-to-visit"
+      ]
+    },
+    {
+      "id": "saebyeol",
+      "name": "새별오름",
+      "aliases": ["새별", "들불축제"],
+      "address": "제주시 애월읍 봉성리 산59-8",
+      "area": "서부",
+      "town": "제주시 애월읍 봉성리",
+      "lat": 33.3663,
+      "lon": 126.3577,
+      "elevation_m": 519,
+      "relative_height_m": 119,
+      "ndvi_id": null,
+      "tags": ["억새", "노을", "민둥산", "반려동물", "들불축제"],
+      "summary": "서부를 대표하는 억새·노을 오름. 정상까지 약 20분이고 매년 3월 들불축제가 열립니다.",
+      "courses": [
+        {"id": "summit", "name": "정상 왕복", "distance_km": null, "up_min": 20, "total_min": 50, "difficulty": "중", "loop": false}
+      ],
+      "access": {
+        "kind": "free",
+        "always_open": true,
+        "hours": [],
+        "weekly_closed": [],
+        "monthly_closed": null,
+        "holiday_closed": [],
+        "fee": null,
+        "reservation": null,
+        "restrictions": [],
+        "rules": ["탐방로 밖 출입 금지", "반려동물 목줄 필수", "3월 들불축제 기간에는 혼잡·통제 가능(축제 공고 확인)"]
+      },
+      "sources": [
+        "https://xn--ok0b236bp0a.com/place/7871",
+        "https://m.seoul.co.kr/news/newsView.php?id=20230317500044"
+      ]
+    }
+  ]
+}

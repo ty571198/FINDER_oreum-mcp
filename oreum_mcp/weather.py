@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 import httpx
 
 from .data import KST, config
+from .sun import sun_times
 
 KMA_URL = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
@@ -175,6 +176,21 @@ _cache: dict[tuple, tuple[float, list[dict], str]] = {}
 CACHE_SEC = 1800
 
 
+def daylight_hours(oreum: dict, target: date) -> tuple[int, int]:
+    """걷기 좋은 시간대를 찾을 범위: 일출 뒤 첫 정시 ~ 일몰 전에 끝나는 마지막 시간대."""
+    s = sun_times(oreum["lat"], oreum["lon"], target)
+    start_h = s["sunrise"].hour + (1 if s["sunrise"].minute else 0)
+    end_h = s["sunset"].hour - 1
+    return start_h, end_h
+
+
+def assess_between(hours: list[dict], start: str, finish: str) -> dict:
+    """탐방 시간대(start~finish, HH:MM)의 예보만으로 위험도를 낸다. 해당 시간 자료가 없으면 하루 전체."""
+    lo, hi = int(start[:2]), int(finish[:2])
+    pick = [h for h in hours if lo <= int(h["time"][:2]) <= hi]
+    return {**assess(pick or hours), "window": f"{start}~{finish}" if pick else "하루 전체(해당 시간 예보 없음)"}
+
+
 def best_window(hours: list[dict], start_h: int = 6, end_h: int = 18, span: int = 3) -> dict | None:
     """바람·비·체감온도가 가장 덜한 연속 span시간 구간."""
     def cost(h: dict) -> float:
@@ -234,27 +250,32 @@ def get_weather(oreum: dict, target: date, now: datetime | None = None) -> dict:
                 "errors": errors}
     pick = [h for h in hours if 5 <= int(h["time"][:2]) <= 20 and int(h["time"][:2]) % 3 == 0] or hours
     return {**base, "available": True, "source": source, "checked_at": now.strftime("%Y-%m-%d %H:%M"),
-            "risk": assess(hours), "best_window": best_window(hours), "hourly": pick,
+            "risk": assess(hours), "best_window": best_window(hours, *daylight_hours(oreum, target)), "hourly": pick,
             "note": "예보 지점은 오름 주변 평지 기준입니다. 정상과 능선은 바람이 더 셉니다."}
 
 
 def risk_for_many(oreums: list[dict], target: date, now: datetime | None = None,
                   deadline_sec: float = 12.0) -> dict[str, dict]:
-    """추천용: 여러 오름 위험도를 병렬로 구한다. 시간 안에 못 받은 오름은 빠진다."""
+    """추천용: 여러 오름 예보를 병렬로 받는다(같은 격자는 한 번만). 시간 안에 못 받은 오름은 빠진다."""
     now = now or datetime.now(KST)
     if _range_message(target, now):
         return {}
+    by_grid: dict[tuple[int, int], list[dict]] = {}
+    for o in oreums:
+        by_grid.setdefault(latlon_to_grid(o["lat"], o["lon"]), []).append(o)
     out: dict[str, dict] = {}
     pool = ThreadPoolExecutor(max_workers=8)
-    futures = {pool.submit(_fetch_hours, o, target, now): o for o in oreums}
+    futures = {pool.submit(_fetch_hours, group[0], target, now): group for group in by_grid.values()}
     done, _ = wait(futures, timeout=deadline_sec)
     for f in done:
-        o = futures[f]
         try:
             hours, source, _err = f.result()
         except Exception:  # noqa: BLE001
             continue
-        if hours:
-            out[o["id"]] = {"risk": assess(hours), "best_window": best_window(hours), "source": source}
+        if not hours:
+            continue
+        for o in futures[f]:
+            out[o["id"]] = {"hours": hours, "risk": assess(hours), "source": source,
+                            "best_window": best_window(hours, *daylight_hours(o, target))}
     pool.shutdown(wait=False, cancel_futures=True)
     return out

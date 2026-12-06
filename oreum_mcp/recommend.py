@@ -148,8 +148,10 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
             add(-5, "사전 예약 필요(전날 17:00 마감)")
         w = wx.get(o["id"])
         if w:
+            start_t, finish_t = p["timeline"][1]["time"], p["timeline"][-1]["time"]
+            w = {**w, "risk": weather.assess_between(w["hours"], start_t, finish_t)}
             lv = w["risk"]["level"]
-            add({"양호": 10, "주의": -5, "위험": -40}[lv], f"날씨 {lv}" +
+            add({"양호": 10, "주의": -5, "위험": -40}[lv], f"탐방 시간({start_t}~{finish_t}) 날씨 {lv}" +
                 (f": {w['risk']['flags'][0]}" if w["risk"]["flags"] else ""))
         if origin:
             dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
@@ -161,13 +163,22 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         if v is not None:
             item["vegetation"] = {"ndvi": round(v, 3), "state": vegetation.describe(v)}
         if w:
-            item["weather"] = {"level": w["risk"]["level"], "best_window": w["best_window"]}
+            item["weather"] = {"level": w["risk"]["level"], "window": w["risk"]["window"],
+                               "best_window": w["best_window"], "source": w["source"]}
         scored.append(item)
 
     scored.sort(key=lambda x: (-x["score"], x["total_min"], x["oreum"]))
     basis = [f"날짜 {d.isoformat()} · 목적 {pkey}({GOAL_LABEL[goal]}) · 체력 {fitness}",
              "점수: 기본 50점에 목적·난이도·통제·예약·날씨·식생·거리를 가감"]
     basis.append("날씨 반영: " + (f"{len(wx)}곳" if wx else "안 함(3일 뒤까지만 예보 또는 조회 실패)"))
-    basis.append("식생 반영: " + (f"{len(ndvi)}곳" if ndvi else "안 함(식생 API 미설정 또는 조회 실패)"))
+    if not use_vegetation:
+        veg_note = "안 함"
+    elif ndvi:
+        veg_note = f"{len(ndvi)}곳"
+    elif vegetation.configured():
+        veg_note = "안 함(최근 위성 관측에 유효값 없음: 구름 등)"
+    else:
+        veg_note = "안 함(식생 API 미설정)"
+    basis.append("식생 반영: " + veg_note)
     return {"date": d.isoformat(), "purpose": pkey, "recommendations": scored[:limit],
             "others": [s["oreum"] for s in scored[limit:]], "excluded": excluded, "basis": basis}

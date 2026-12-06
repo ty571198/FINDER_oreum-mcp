@@ -1,0 +1,173 @@
+"""조건 맞춤 오름 추천과 막혔을 때의 대안.
+
+점수는 50점에서 시작해 항목별로 더하고 뺀다. 모든 가감에 이유를 붙여 결과를 설명할 수 있게 한다.
+"""
+from __future__ import annotations
+
+from datetime import date, datetime
+
+from . import plan, vegetation, weather
+from .access import check_access
+from .data import KST, all_oreums, config, drive_minutes, find_oreum, require_detail
+
+PURPOSES = {
+    "일출": {"tags": {"일출"}, "goal": "sunrise"},
+    "일몰": {"tags": {"노을"}, "goal": "sunset"},
+    "노을": {"tags": {"노을"}, "goal": "sunset"},
+    "억새": {"tags": {"억새"}, "goal": "free"},
+    "숲": {"tags": {"숲길"}, "goal": "free"},
+    "초록": {"tags": {"숲길"}, "goal": "free"},
+    "조망": {"tags": {"조망", "우도 조망", "마라도 조망", "해안"}, "goal": "free"},
+    "바다": {"tags": {"해안", "우도 조망", "마라도 조망"}, "goal": "free"},
+    "분화구": {"tags": {"분화구", "분화구 습지"}, "goal": "free"},
+    "가볍게": {"tags": {"초보", "짧은 코스", "완만함"}, "goal": "free"},
+    "자유": {"tags": set(), "goal": "free"},
+}
+AREAS = {"동부", "서부", "서남부", "전체", ""}
+GOAL_LABEL = {"sunrise": "일출", "sunset": "일몰", "free": "자유"}
+
+
+def _purpose(p: str) -> tuple[str, dict]:
+    p = (p or "자유").strip()
+    for k, v in PURPOSES.items():
+        if k in p:
+            return k, v
+    raise ValueError("목적은 " + ", ".join(PURPOSES) + " 중에서 고르세요.")
+
+
+def alternatives(oreum: dict, d: date, goal: str = "free", limit: int = 3,
+                 now: datetime | None = None, exclude: set[str] | None = None) -> list[dict]:
+    """같은 날 같은 목적으로 갈 수 있는 가까운 오름."""
+    exclude = (exclude or set()) | {oreum["id"]}
+    out = []
+    for o in all_oreums():
+        if o["id"] in exclude:
+            continue
+        p = plan.plan_visit(o["name"], d, goal=goal, now=now, with_alternatives=False)
+        if not p["possible"]:
+            continue
+        out.append({"oreum": o["name"], "drive_min": drive_minutes(oreum, o),
+                    "start": p["timeline"][1]["time"], "course": p["course"],
+                    "note": o["summary"]})
+    return sorted(out, key=lambda x: (x["drive_min"], x["oreum"]))[:limit]
+
+
+def calm_alternatives(oreum: dict, d: date, now: datetime | None = None) -> list[dict]:
+    """강풍·강수 위험일 때: 숲길·짧은 코스 위주의 대안."""
+    picks = [o for o in all_oreums() if o["id"] != oreum["id"]
+             and ({"숲길", "짧은 코스"} & set(o["tags"]))
+             and not check_access(o, d, now=now)["closed_reasons"]]
+    return [{"oreum": o["name"], "drive_min": drive_minutes(oreum, o),
+             "why": "숲길이라 바람을 덜 받음" if "숲길" in o["tags"] else "짧아서 노출 시간이 적음"}
+            for o in sorted(picks, key=lambda o: drive_minutes(oreum, o))]
+
+
+def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "보통",
+              max_minutes: int = 0, with_kids: bool = False, near: str = "", limit: int = 3,
+              use_weather: bool = True, use_vegetation: bool = True,
+              now: datetime | None = None) -> dict:
+    now = now or datetime.now(KST)
+    pkey, pinfo = _purpose(purpose)
+    goal = pinfo["goal"]
+    area = (area or "").strip()
+    if area not in AREAS:
+        raise ValueError("지역은 '동부', '서부', '서남부', '전체' 중 하나로 입력하세요.")
+    if fitness not in config()["fitness_multiplier"]:
+        raise ValueError("체력은 '초보', '보통', '숙련' 중 하나로 입력하세요.")
+    origin = require_detail(find_oreum(near)) if near else None
+    limit = max(1, min(limit, 5))
+
+    candidates, excluded = [], []
+    for o in all_oreums():
+        if area and area != "전체" and o["area"] != area:
+            continue
+        acc = check_access(o, d, now=now)
+        if acc["closed_reasons"]:
+            excluded.append({"oreum": o["name"], "reason": " · ".join(acc["closed_reasons"])})
+            continue
+        if acc.get("reservation", {}).get("booking_state", "").startswith("예약 마감"):
+            excluded.append({"oreum": o["name"], "reason": "예약 마감(탐방 전날 17:00까지 예약)"})
+            continue
+        p = plan.plan_visit(o["name"], d, goal=goal, fitness=fitness, now=now, with_alternatives=False)
+        if not p["possible"]:
+            excluded.append({"oreum": o["name"], "reason": p["reason"]})
+            continue
+        if max_minutes and p["durations_min"]["total"] > max_minutes:
+            excluded.append({"oreum": o["name"],
+                             "reason": f"소요 {p['durations_min']['total']}분이 가용 시간 {max_minutes}분보다 깁니다."})
+            continue
+        candidates.append((o, acc, p))
+
+    wx = weather.risk_for_many([c[0] for c in candidates], d, now=now) if use_weather else {}
+    ndvi = vegetation.latest_for_many([c[0]["ndvi_id"] for c in candidates if c[0]["ndvi_id"]]) \
+        if use_vegetation else {}
+    green_purpose = pkey in ("숲", "초록")
+    ranks = vegetation.green_ranks() if (use_vegetation and green_purpose and ndvi) else {}
+
+    scored = []
+    for o, acc, p in candidates:
+        score, reasons = 50, []
+        course = next(c for c in o["courses"] if c["name"] == p["course"])
+        diff = course["difficulty"]
+
+        def add(pts: int, why: str) -> None:
+            nonlocal score
+            if pts == 0:
+                return
+            score += pts
+            reasons.append(f"{'+' if pts >= 0 else ''}{pts} {why}")
+
+        v = ndvi.get(o["ndvi_id"]) if o["ndvi_id"] else None
+        if pinfo["tags"] and green_purpose and ranks:
+            if o["ndvi_id"] in ranks:
+                rank, total = ranks[o["ndvi_id"]]
+                top_share = 1 - (rank - 1) / max(1, total - 1)  # 1=가장 초록, 0=가장 옅음
+                pts = max(-20, min(30, round((top_share - 0.5) * 60)))
+                add(pts, f"위성 식생: {total}곳 중 {rank}번째로 초록 · {vegetation.describe(v)}")
+            else:
+                add(-20, "위성 식생 정보 없음")
+            if "숲길" in o["tags"]:
+                add(10, "숲길 코스")
+        elif pinfo["tags"]:
+            hit = pinfo["tags"] & set(o["tags"])
+            if hit:
+                add(30, f"목적({pkey})에 맞음: {', '.join(sorted(hit))}")
+            else:
+                add(-20, f"목적({pkey}) 관련 특징이 없음")
+        if pkey == "억새" and 9 <= d.month <= 11:
+            add(10, "억새철(9~11월)")
+        elif pkey == "억새":
+            reasons.append("참고: 억새는 9~11월이 절정이에요")
+        if fitness == "초보" or with_kids:
+            add({"하": 15, "중": 0, "상": -25}[diff], f"난이도 {diff}" + (" · 아이 동반" if with_kids else " · 초보"))
+        elif fitness == "숙련" and diff == "상":
+            add(5, "숙련자에게 맞는 난이도 상")
+        if acc["restricted_areas"]:
+            add(-5, "일부 구간 통제: " + ", ".join(r["area"] for r in acc["restricted_areas"]))
+        if acc["reservation_required"]:
+            add(-5, "사전 예약 필요(전날 17:00 마감)")
+        w = wx.get(o["id"])
+        if w:
+            lv = w["risk"]["level"]
+            add({"양호": 10, "주의": -5, "위험": -40}[lv], f"날씨 {lv}" +
+                (f": {w['risk']['flags'][0]}" if w["risk"]["flags"] else ""))
+        if origin:
+            dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
+            add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
+        item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"],
+                "course": p["course"], "difficulty": diff, "total_min": p["durations_min"]["total"],
+                "start": p["timeline"][1]["time"], "finish": p["timeline"][-1]["time"],
+                "summary": o["summary"], "ndvi_id": o["ndvi_id"]}
+        if v is not None:
+            item["vegetation"] = {"ndvi": round(v, 3), "state": vegetation.describe(v)}
+        if w:
+            item["weather"] = {"level": w["risk"]["level"], "best_window": w["best_window"]}
+        scored.append(item)
+
+    scored.sort(key=lambda x: (-x["score"], x["total_min"], x["oreum"]))
+    basis = [f"날짜 {d.isoformat()} · 목적 {pkey}({GOAL_LABEL[goal]}) · 체력 {fitness}",
+             "점수: 기본 50점에 목적·난이도·통제·예약·날씨·식생·거리를 가감"]
+    basis.append("날씨 반영: " + (f"{len(wx)}곳" if wx else "안 함(3일 뒤까지만 예보 또는 조회 실패)"))
+    basis.append("식생 반영: " + (f"{len(ndvi)}곳" if ndvi else "안 함(식생 API 미설정 또는 조회 실패)"))
+    return {"date": d.isoformat(), "purpose": pkey, "recommendations": scored[:limit],
+            "others": [s["oreum"] for s in scored[limit:]], "excluded": excluded, "basis": basis}

@@ -1,0 +1,174 @@
+"""오름 데이터와 기준값을 읽고 이름으로 오름을 찾는다.
+
+상세 오름(oreums.json): 운영규칙·코스까지 있는 오름.
+기본 오름(oreums_basic.csv): 위치·높이·면적만 있는 오름. 일출·날씨·식생 조회와 검색에 쓴다.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+from datetime import date, datetime
+from functools import lru_cache
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+KST = ZoneInfo("Asia/Seoul")
+
+AREA_BY_TOWN = {
+    "구좌읍": "동부", "조천읍": "동부", "성산읍": "동부", "표선면": "동부", "남원읍": "동부",
+    "애월읍": "서부", "한림읍": "서부", "한경면": "서부",
+    "대정읍": "서남부", "안덕면": "서남부",
+}
+
+
+class OreumNotFound(ValueError):
+    """등록되지 않은 오름 이름."""
+
+
+class DetailMissing(ValueError):
+    """기본 정보만 있고 운영규칙·코스가 없는 오름."""
+
+
+@lru_cache(maxsize=1)
+def _raw() -> dict:
+    return json.loads((DATA_DIR / "oreums.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def config() -> dict:
+    return json.loads((DATA_DIR / "config.json").read_text(encoding="utf-8"))
+
+
+def all_oreums() -> list[dict]:
+    """운영규칙까지 있는 상세 오름."""
+    return _raw()["oreums"]
+
+
+def area_of(location: str) -> str:
+    parts = location.split()
+    town = parts[1] if len(parts) > 1 else ""
+    if town in AREA_BY_TOWN:
+        return AREA_BY_TOWN[town]
+    return "북부" if location.startswith("제주시") else "남부"
+
+
+@lru_cache(maxsize=1)
+def basic_oreums() -> list[dict]:
+    """상세 오름과 겹치지 않는 기본 오름."""
+    detailed = {o["id"] for o in all_oreums()} | {o["ndvi_id"] for o in all_oreums() if o["ndvi_id"]}
+    out = []
+    with open(DATA_DIR / "oreums_basic.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["oreum_id"] in detailed:
+                continue
+            name = r["name_ko"]
+            aliases = []
+            if "(" in name:
+                base, extra = name.split("(", 1)
+                aliases = [base.strip(), extra.rstrip(")").strip()]
+            out.append({
+                "id": r["oreum_id"], "name": name, "aliases": aliases, "area": area_of(r["location"]),
+                "town": r["location"], "lat": float(r["latitude"]), "lon": float(r["longitude"]),
+                "elevation_m": float(r["elevation_m"]) if r["elevation_m"] else None,
+                "relative_height_m": None, "area_m2": int(r["area_m2"]) if r["area_m2"] else None,
+                "ndvi_id": r["oreum_id"], "tags": [], "summary": "", "courses": [], "access": None,
+                "sources": [r["source_url"]] if r["source_url"] else [], "detail": False,
+            })
+    return out
+
+
+def every_oreum() -> list[dict]:
+    return [{**o, "detail": True} for o in all_oreums()] + basic_oreums()
+
+
+def checked_on() -> str:
+    return _raw()["checked_on"]
+
+
+def data_note() -> str:
+    return _raw()["note"]
+
+
+def _norm(text: str) -> str:
+    text = text.strip().lower().replace(" ", "")
+    for suffix in ("오름", "봉", "악"):
+        if text.endswith(suffix) and len(text) > len(suffix) + 1:
+            text = text[: -len(suffix)]
+    return text
+
+
+def _names(o: dict) -> list[str]:
+    return [o["id"], o["name"], *o.get("aliases", [])]
+
+
+def find_oreum(name: str) -> dict:
+    """이름·별칭·ID로 오름 하나를 찾는다(상세 오름 우선). 결과에 detail 여부가 붙는다."""
+    key = _norm(name)
+    if not key:
+        raise OreumNotFound("오름 이름이 비어 있습니다.")
+    pool = every_oreum()
+    for o in pool:
+        if any(_norm(n) == key for n in _names(o)):
+            return o
+    partial = [o for o in pool if any(key in _norm(n) for n in _names(o)[1:])]
+    detailed = [o for o in partial if o["detail"]]
+    if len(detailed) == 1:
+        return detailed[0]
+    if len(partial) == 1:
+        return partial[0]
+    if partial:
+        cands = ", ".join(o["name"] for o in partial[:6])
+        raise OreumNotFound(f"'{name}'에 해당하는 오름이 여러 개입니다: {cands}. 정확한 이름으로 다시 물어보세요.")
+    raise OreumNotFound(f"'{name}'은(는) 등록된 오름 {len(pool)}곳에 없습니다. search_oreum으로 비슷한 이름을 찾아보세요.")
+
+
+def require_detail(o: dict) -> dict:
+    if not o.get("detail", True):
+        raise DetailMissing(
+            f"{o['name']}은(는) 위치·높이 정보만 있고 운영규칙·코스 정보는 아직 없습니다. "
+            "일출·일몰(get_sun_times), 날씨(get_weather), 식생(get_vegetation)은 조회할 수 있어요. "
+            "출입 통제 여부는 제주특별자치도 오름 안내나 현장 안내판을 확인하세요.")
+    return o
+
+
+def find_course(oreum: dict, course: str | None) -> dict:
+    courses = oreum["courses"]
+    if not course:
+        return courses[0]
+    key = course.strip().replace(" ", "")
+    for c in courses:
+        if key in (c["id"], c["name"].replace(" ", "")) or key in c["name"].replace(" ", ""):
+            return c
+    names = ", ".join(c["name"] for c in courses)
+    raise ValueError(f"{oreum['name']}에는 '{course}' 코스가 없습니다. 가능한 코스: {names}")
+
+
+def parse_date(value: str | None) -> date:
+    if not value:
+        return datetime.now(KST).date()
+    try:
+        return date.fromisoformat(value.strip())
+    except ValueError as exc:
+        raise ValueError("날짜는 YYYY-MM-DD 형식으로 입력하세요. 예: 2026-12-20") from exc
+
+
+def parse_hhmm(value: str) -> tuple[int, int]:
+    h, m = value.strip().split(":")
+    return int(h), int(m)
+
+
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def drive_minutes(a: dict, b: dict) -> int:
+    """두 오름 사이 차량 이동시간 추정(직선거리 × 도로계수 ÷ 평균속도)."""
+    cfg = config()
+    km = haversine_km(a["lat"], a["lon"], b["lat"], b["lon"]) * cfg["road_factor"]
+    return max(5, round(km / cfg["drive_speed_kmh"] * 60))

@@ -1,0 +1,206 @@
+"""제주 오름 탐방 MCP 서버 (Streamable HTTP, 경로 /mcp)."""
+from __future__ import annotations
+
+import os
+from typing import Annotated, Any
+
+from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
+from pydantic import Field
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+
+from . import access, checklist, plan, recommend, sun, vegetation, weather
+from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_note, every_oreum,
+                   find_oreum, parse_date, require_detail)
+
+INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한국시간)로 넘기세요.
+- 어디 갈지 모르면 recommend_oreum(조건 맞춤 추천), 이름·특징으로 찾을 땐 search_oreum
+- 방문일 출입·예약은 check_access, 일정은 plan_visit(한 곳) 또는 plan_day_route(여러 곳)
+- 날씨와 걷기 좋은 시간대는 get_weather, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
+결과의 warnings, alternatives, basis(기준 시각·출처)는 사용자에게 꼭 전달하세요."""
+
+mcp = FastMCP(
+    "jeju-oreum",
+    instructions=INSTRUCTIONS,
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", "8000")),
+    stateless_http=True,
+    json_response=True,
+    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+)
+
+OreumName = Annotated[str, Field(description="오름 이름 또는 별칭. 예: '다랑쉬', '용눈이오름', '성산일출봉'")]
+DateStr = Annotated[str, Field(description="방문일 YYYY-MM-DD(한국시간). 비우면 오늘")]
+Fitness = Annotated[str, Field(description="'초보', '보통', '숙련'")]
+KNOWN = (OreumNotFound, DetailMissing, ValueError)
+
+
+def _err(exc: Exception) -> dict[str, Any]:
+    return {"error": str(exc)}
+
+
+@mcp.tool()
+def recommend_oreum(
+    date: DateStr = "",
+    purpose: Annotated[str, Field(description="'일출','일몰','억새','숲','조망','바다','분화구','가볍게','자유' 중 하나")] = "자유",
+    area: Annotated[str, Field(description="'동부','서부','서남부','전체'(비우면 전체)")] = "",
+    fitness: Fitness = "보통",
+    max_minutes: Annotated[int, Field(description="탐방에 쓸 수 있는 최대 시간(분). 0이면 제한 없음")] = 0,
+    with_kids: Annotated[bool, Field(description="아이 동반 여부")] = False,
+    near: Annotated[str, Field(description="이 오름(또는 숙소 근처 오름)에서 가까운 순으로 가산(선택)")] = "",
+    limit: Annotated[int, Field(description="추천 개수(1~5)")] = 3,
+) -> dict[str, Any]:
+    """조건에 맞는 오름을 점수로 추천한다. 휴무·예약 마감·시간 초과 오름은 이유와 함께 제외하고,
+    목적·난이도·통제·예약·날씨(3일 이내)·식생·거리를 가감한 점수와 이유(reasons)를 준다."""
+    try:
+        return recommend.recommend(parse_date(date), purpose=purpose, area=area, fitness=fitness,
+                                   max_minutes=max_minutes, with_kids=with_kids, near=near, limit=limit)
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
+def search_oreum(
+    query: Annotated[str, Field(description="이름·지역·특징 키워드. 예: '억새', '동부', '구좌읍', '아끈다랑쉬'. 비우면 상세 오름 목록")] = "",
+    difficulty: Annotated[str, Field(description="'하','중','상' 중 하나로 거르기(선택, 상세 오름만 해당)")] = "",
+) -> dict[str, Any]:
+    """오름을 이름·지역·특징으로 찾는다. detail=true는 운영규칙·코스까지 있는 오름, false는 위치·높이만 있는 오름.
+    ndvi_id는 식생 조회용 ID."""
+    q = query.strip() if query else ""
+    toks = [t.replace("오름", "") or t for t in q.split()]
+    out = []
+    for o in every_oreum():
+        if not q and not o["detail"]:
+            continue
+        hay = " ".join([o["name"], *o["aliases"], o["area"], o["town"], *o["tags"], o["summary"]])
+        if toks and not any(t in hay for t in toks):
+            continue
+        if difficulty and not any(c["difficulty"] == difficulty for c in o["courses"]):
+            continue
+        item = {"name": o["name"], "id": o["id"], "detail": o["detail"], "ndvi_id": o["ndvi_id"],
+                "area": o["area"], "town": o["town"], "elevation_m": o["elevation_m"]}
+        if o["detail"]:
+            item.update({
+                "relative_height_m": o["relative_height_m"],
+                "access": {"reservation": "예약 필수", "paid": "유료", "free": "무료"}[o["access"]["kind"]],
+                "restricted": [r["area"] for r in o["access"]["restrictions"]],
+                "tags": o["tags"], "summary": o["summary"],
+                "courses": [{"name": c["name"], "difficulty": c["difficulty"], "up_min": c["up_min"],
+                             "total_min": c["total_min"], "distance_km": c["distance_km"]} for c in o["courses"]],
+            })
+        elif o.get("area_m2"):
+            item["area_m2"] = o["area_m2"]
+        out.append(item)
+    out.sort(key=lambda x: (not x["detail"], x["name"]))
+    return {"count": len(out), "results": out[:30], "truncated": len(out) > 30,
+            "basis": f"상세 {len(all_oreums())}곳(규칙 확인일 {checked_on()}) + 기본 {len(every_oreum()) - len(all_oreums())}곳. {data_note()}"}
+
+
+@mcp.tool()
+def check_access(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
+    """방문일 기준 휴무·운영시간·입장료·통제 구간과 예약 필요 여부, 예약 오픈/마감 일시를 확인한다."""
+    try:
+        return access.check_access(require_detail(find_oreum(oreum)), parse_date(date))
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
+def get_sun_times(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
+    """오름 위치 기준 일출·일몰과 시민박명(밝아지기·어두워지기 시작) 시각을 계산한다."""
+    try:
+        return sun.sun_summary(find_oreum(oreum), parse_date(date))
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
+def plan_visit(
+    oreum: OreumName,
+    date: DateStr = "",
+    goal: Annotated[str, Field(description="'일출', '일몰', '자유' 중 하나")] = "자유",
+    course: Annotated[str, Field(description="코스 이름(선택). 비우면 기본 코스")] = "",
+    fitness: Fitness = "보통",
+    start_time: Annotated[str, Field(description="자유 일정일 때 출발 희망 시각 HH:MM(선택)")] = "",
+) -> dict[str, Any]:
+    """한 오름의 탐방 일정을 계산한다. 일출·일몰이면 정상 도착 시각에서 거꾸로 출발 시각을 정하고
+    운영시간·예약 차수·휴무·통제를 반영한다. 갈 수 없으면 같은 날 가까운 대안(alternatives)을 준다.
+    share_text는 동행인에게 보낼 문구."""
+    try:
+        return plan.plan_visit(oreum, parse_date(date), goal=goal, course_name=course or None,
+                               fitness=fitness, start_time=start_time or None)
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
+def plan_day_route(
+    oreums: Annotated[list[str], Field(description="방문 순서대로 오름 이름 목록(최대 5곳)")],
+    date: DateStr = "",
+    start_time: Annotated[str, Field(description="첫 오름 출발 가능 시각 HH:MM")] = "08:00",
+    fitness: Fitness = "보통",
+    end_with_sunset: Annotated[bool, Field(description="마지막 오름에서 일몰을 볼지")] = False,
+) -> dict[str, Any]:
+    """하루에 여러 오름을 도는 동선. 차량 이동시간 추정, 휴무 오름 제외, 마지막 오름 일몰 맞춤, 빈 시간 안내."""
+    try:
+        return plan.plan_day_route(oreums, parse_date(date), start_time=start_time, fitness=fitness,
+                                   end_with_sunset=end_with_sunset)
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
+def get_weather(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
+    """오름 위치의 시간별 예보와 강풍·강수·체감온도 위험도, 걷기 좋은 시간대(best_window). 오늘~3일 뒤까지.
+    위험이면 바람을 덜 받는 대안 오름(alternatives)을 준다."""
+    try:
+        o = find_oreum(oreum)
+        d = parse_date(date)
+        result = weather.get_weather(o, d)
+        if result.get("available") and result["risk"]["level"] == "위험" and o.get("detail"):
+            alts = recommend.calm_alternatives(o, d)
+            if alts:
+                result["alternatives"] = alts[:3]
+                result["alternatives_note"] = "섬 전체가 같은 특보일 수 있어요. 날짜를 바꾸는 것도 고려하세요."
+        return result
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
+def get_vegetation(oreum: OreumName) -> dict[str, Any]:
+    """FINDER 위성 식생(NDVI) 관측으로 오름의 초록 정도, 최근 추이, 제주 오름 90곳 대비 위치를 알려 준다."""
+    try:
+        return vegetation.get_vegetation(find_oreum(oreum))
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
+def get_checklist(
+    oreum: OreumName,
+    date: DateStr = "",
+    goal: Annotated[str, Field(description="'일출', '일몰', '자유'")] = "자유",
+) -> dict[str, Any]:
+    """계절·목적·오름별 준비물과 입산 전 주의사항을 만든다."""
+    try:
+        g = plan.GOALS.get(goal.strip().lower(), "free")
+        return checklist.get_checklist(find_oreum(oreum), parse_date(date), g)
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.custom_route("/health", methods=["GET"])
+async def health(_: Request) -> JSONResponse:
+    return JSONResponse({"status": "ok", "oreums_detail": len(all_oreums()), "oreums_total": len(every_oreum()),
+                         "checked_on": checked_on(), "kma_key": bool(os.environ.get("KMA_SERVICE_KEY")),
+                         "ndvi_api": vegetation.configured()})
+
+
+def main() -> None:
+    mcp.run(transport="streamable-http")
+
+
+if __name__ == "__main__":
+    main()

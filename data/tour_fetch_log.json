@@ -1,85 +1,128 @@
 {
- "calls": 32,
+ "calls": 34,
  "log": [
+  {
+   "op": "areaBasedList2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "areaCode": 39,
+    "contentTypeId": 12,
+    "cat1": "A01",
+    "cat2": "A0101",
+    "cat3": "A01010400"
+   },
+   "ok": true,
+   "count": 9,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 9
+  },
+  {
+   "op": "areaBasedList2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "areaCode": 39,
+    "contentTypeId": 12,
+    "lclsSystm1": "NA",
+    "lclsSystm2": "NA01",
+    "lclsSystm3": "NA010100"
+   },
+   "ok": true,
+   "count": 9,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 9
+  },
   {
    "op": "searchKeyword2",
    "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
     "keyword": "오름",
     "areaCode": 39,
-    "contentTypeId": 12,
-    "numOfRows": 200,
-    "pageNo": 1
+    "contentTypeId": 12
    },
    "ok": true,
    "count": 8,
    "header": {
     "resultCode": "0000",
     "resultMsg": "OK"
-   }
+   },
+   "total": 8
   },
   {
    "op": "searchKeyword2",
    "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
     "keyword": "봉",
     "areaCode": 39,
-    "contentTypeId": 12,
-    "numOfRows": 200,
-    "pageNo": 1
+    "contentTypeId": 12
    },
    "ok": true,
    "count": 1,
    "header": {
     "resultCode": "0000",
     "resultMsg": "OK"
-   }
+   },
+   "total": 1
   },
   {
    "op": "searchKeyword2",
    "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
     "keyword": "악",
     "areaCode": 39,
-    "contentTypeId": 12,
-    "numOfRows": 200,
-    "pageNo": 1
+    "contentTypeId": 12
    },
    "ok": true,
    "count": 0,
    "header": {
     "resultCode": "0000",
     "resultMsg": "OK"
-   }
+   },
+   "total": 0
   },
   {
    "op": "searchKeyword2",
    "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
     "keyword": "굼부리",
     "areaCode": 39,
-    "contentTypeId": 12,
-    "numOfRows": 200,
-    "pageNo": 1
+    "contentTypeId": 12
    },
    "ok": true,
    "count": 0,
    "header": {
     "resultCode": "0000",
     "resultMsg": "OK"
-   }
+   },
+   "total": 0
   },
   {
    "op": "searchKeyword2",
    "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
     "keyword": "산",
     "areaCode": 39,
-    "contentTypeId": 12,
-    "numOfRows": 200,
-    "pageNo": 1
+    "contentTypeId": 12
    },
    "ok": true,
    "count": 2,
    "header": {
     "resultCode": "0000",
     "resultMsg": "OK"
-   }
+   },
+   "total": 2
   },
   {
    "op": "detailIntro2",

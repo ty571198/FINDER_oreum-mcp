@@ -1,6 +1,6 @@
 {
  "source": "한국관광공사 국문 관광정보 서비스(KorService2)",
- "fetched_at": "2026-12-07 11:53:47 UTC",
+ "fetched_at": "2026-12-07 11:57:05 UTC",
  "count": 9,
  "oreums": [
   {
@@ -13,7 +13,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20250819162426",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "※ 통제될 수 있으므로 방문 시 전화문의 요망",
     "restdate": "연중무휴",
@@ -52,7 +52,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20251023143000",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "상시 개방",
     "restdate": "연중무휴",
@@ -87,7 +87,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20250430134729",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "※ 일부 출입이 제한되거나 통제되므로 방문 시 전화문의 요망",
     "restdate": "연중무휴",
@@ -126,7 +126,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20251023143000",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "상시 개방",
     "restdate": "연중무휴",
@@ -169,7 +169,7 @@
    "cat3": "A02050200",
    "lclsSystm3": "HS020100",
    "modifiedtime": "20250324104037",
-   "keyword": "봉",
+   "via": "keyword:봉",
    "intro": {
     "usetime": "상시 개방",
     "restdate": "연중무휴",
@@ -224,7 +224,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20250828093600",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
     "restdate": "연중무휴",
@@ -259,7 +259,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20250912151230",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
     "restdate": "연중무휴",
@@ -294,7 +294,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20250324131809",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "",
     "restdate": "연중무휴",
@@ -345,7 +345,7 @@
    "cat3": "A01010400",
    "lclsSystm3": "NA010100",
    "modifiedtime": "20250826173518",
-   "keyword": "오름",
+   "via": "cat3",
    "intro": {
     "usetime": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
     "restdate": "연중무휴",

@@ -22,7 +22,7 @@ OUT = Path(__file__).resolve().parent.parent / "data"
 KEYWORDS = ["오름", "봉", "악", "굼부리", "산"]
 TITLE_RE = re.compile(r"(오름|봉|악|굼부리|산)(\s|\(|$)")
 EXCLUDE_RE = re.compile(r"(한라산|해수욕장|폭포|사찰|사$|공원묘지|산림욕장|휴양림|산방굴사|산방산 탄산온천)")
-MAX_CALLS = 450
+MAX_CALLS = 900
 log: list[dict] = []
 calls = 0
 
@@ -105,9 +105,18 @@ def main() -> int:
     paged("areaBasedList2", "cat3", False, areaCode=39, contentTypeId=12, cat1="A01", cat2="A0101", cat3="A01010400")
     paged("areaBasedList2", "lcls", False, areaCode=39, contentTypeId=12,
           lclsSystm1="NA", lclsSystm2="NA01", lclsSystm3="NA010100")
-    # 2) 보충: 이름 검색 (다른 분류로 등록된 오름)
+    # 1-b) KorService2 새 지역코드(법정동, 제주=50) 기준으로도 수집 — areaCode만으로는 일부만 잡힘
+    paged("areaBasedList2", "ldong+cat3", False, lDongRegnCd=50, contentTypeId=12, cat1="A01", cat2="A0101", cat3="A01010400")
+    paged("areaBasedList2", "ldong+lcls", False, lDongRegnCd=50, contentTypeId=12,
+          lclsSystm1="NA", lclsSystm2="NA01", lclsSystm3="NA010100")
+    # 2) 보충: 이름 검색 (다른 분류로 등록된 오름) — 지역 조건 둘 다
     for kw in KEYWORDS:
         paged("searchKeyword2", f"keyword:{kw}", True, keyword=kw, areaCode=39, contentTypeId=12)
+        paged("searchKeyword2", f"keyword-ldong:{kw}", True, keyword=kw, lDongRegnCd=50, contentTypeId=12)
+    paged("searchKeyword2", "keyword-all:오름", True, keyword="오름", contentTypeId=12)  # '오름'은 사실상 제주 전용
+    # 제주 밖 결과 제거
+    for cid in [c for c, o in found.items() if "제주" not in str(o.get("addr1") or "")]:
+        del found[cid]
     print(f"후보 {len(found)}곳")
 
     for cid, o in found.items():

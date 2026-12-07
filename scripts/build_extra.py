@@ -28,6 +28,12 @@ CLOSURES = {
     "도너리": [{"reason": "자연휴식년제(전 구역 출입 금지, 무단 출입 시 과태료 최대 200만원)", "until": "2026-12-31",
               "source": "https://www.seoul.co.kr/news/society/enviroment/2024/12/26/20241226500035"}],
 }
+# 출처로 확인한 소요시간(높이 정보가 없는 오름 보정)
+COURSE_OVERRIDES = {
+    "큰노꼬메오름": {"up_min": 60, "total_min": 110, "difficulty": "상",
+                 "estimate_basis": "정상까지 약 1시간(놀 여행정보), 가파른 사면·돌계단(비짓제주) 기준 추정",
+                 "source": "https://world.nol.com/en/content/pois/3d1ce1bf-a76e-4d8f-85c5-3af7a80b32d8"},
+}
 AREA_BY_TOWN = {"구좌읍": "동부", "조천읍": "동부", "성산읍": "동부", "표선면": "동부", "남원읍": "동부",
                 "애월읍": "서부", "한림읍": "서부", "한경면": "서부", "대정읍": "서남부", "안덕면": "서남부"}
 TAG_WORDS = {"억새": "억새", "숲": "숲길", "삼나무": "숲길", "편백": "숲길", "바다": "바다 조망", "해안": "바다 조망",
@@ -185,6 +191,10 @@ def main() -> None:
         oid = r["오름영문명"] if r else f"kto{t['contentid']}"
         addr = (t.get("addr1") or "").strip()
         acc = access_from(t.get("intro"), t.get("info"), closures)
+        course = course_from_rel(rel)
+        ov = COURSE_OVERRIDES.get(name)
+        if ov:
+            course.update({k: v for k, v in ov.items() if k != "source"}, height_unknown=False)
         if "우도면" in addr or name == "비양봉":
             acc["rules"].append("섬에 있어 배편이 필요해요. 운항 시간과 기상 결항 여부를 먼저 확인하세요.")
         out.append({
@@ -196,10 +206,10 @@ def main() -> None:
             "ndvi_id": oid if r else None,
             "tags": tags_from(overview, r["설명"] if r else ""),
             "summary": (r["설명"] if r else re.split(r"(?<=다\.)\s", overview)[0])[:160],
-            "courses": [course_from_rel(rel)],
+            "courses": [course],
             "access": acc,
             "sources": [f"{KTO} contentId={t['contentid']} ({CHECKED_ON} 수집)"] + ([CSV_URL] if r else [])
-                       + [c["source"] for c in closures],
+                       + [c["source"] for c in closures] + ([ov["source"]] if ov else []),
             "data_level": "tour", "checked_on": CHECKED_ON,
         })
     for r in rows:

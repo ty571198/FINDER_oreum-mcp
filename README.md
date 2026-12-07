@@ -14,6 +14,7 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 | `plan_visit` | 한 오름 일정. 일출·일몰이면 정상 도착 시각에서 거꾸로 출발 시각 계산. **갈 수 없으면 같은 날 가까운 대안** 제시. 동행인 공유 문구 |
 | `plan_day_route` | 여러 오름(최대 5곳) 하루 동선. 휴무 오름 제외, 마지막 오름 일몰 맞춤, 빈 시간 안내 |
 | `get_weather` | 기상청 단기예보(실패 시 Open-Meteo). 위험도, **걷기 좋은 3시간대**, 위험하면 숲길·짧은 코스 대안 |
+| `get_fire_risk` | 오름이 속한 시(제주시·서귀포시)의 산불위험지수·등급(국립산림과학원, 오늘~2일 뒤), 산불조심기간·화기 주의 |
 | `get_vegetation` | 위성 NDVI로 초록 정도, 최근 추이(약 20일 이상 간격), 제주 오름 90곳 중 위치 |
 | `get_checklist` | 계절·목적·오름별 준비물과 주의사항 |
 
@@ -42,7 +43,7 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 | 이름 | 값 |
 |---|---|
 | `KMA_SERVICE_KEY` | 공공데이터포털 **기상청_단기예보 조회서비스** Decoding 인증키. 없으면 Open-Meteo만 사용 |
-| `NDVI_API_URL` | FINDER 식생 API 주소(`…/functions/v1/oreum-ndvi`) |
+| `FOREST_SERVICE_KEY` (선택, 없으면 KMA 키 재사용 — 공공데이터포털에서 '산림청 국립산림과학원_산불위험예보정보' 활용신청 필요), `NDVI_API_URL` | FINDER 식생 API 주소(`…/functions/v1/oreum-ndvi`) |
 | `NDVI_READ_API_KEY` | FINDER 식생 API 조회 키 |
 
 5. 배포 후 `https://{slug}.{domain}/health`에서 `status: ok`와 `kma_key`, `ndvi_api` 값을 확인합니다.
@@ -61,3 +62,10 @@ python -m oreum_mcp.server   # http://localhost:8000/mcp
 - `data/oreums_basic.csv`: FINDER 저장소의 오름 90곳 위치·높이·면적(제주특별자치도 오름 정보). 368곳 전체 파일을 같은 열 형식으로 바꿔 넣으면 그대로 늘어납니다.
 - `data/config.json`: 체력 배수, 날씨 위험 기준 등 계산 기준값.
 - `estimate: true`인 코스 소요시간은 탐방 후기 기반 추정값이고 결과에 그렇게 표시됩니다. 오름 간 이동시간은 직선거리 기반 추정값입니다.
+
+
+## 산불 위험
+- 출처: 국립산림과학원 산불위험예보 V2 (`apis.data.go.kr/1400377/forestPointV2/forestPointListSigunguSearchV2`, 제주시 50110 · 서귀포시 50130)
+- 등급: 낮음 <51 · 다소높음 51~66 · 높음 66~86 · 매우높음 86 이상
+- 추천 감점: 다소높음 −5 · 높음 −15 · 매우높음 −30
+- 산불조심기간(2/1~5/15, 11/1~12/15)에는 지수가 없어도 화기 주의를 안내

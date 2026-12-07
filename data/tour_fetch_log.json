@@ -1,0 +1,293 @@
+{
+ "calls": 32,
+ "log": [
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "keyword": "오름",
+    "areaCode": 39,
+    "contentTypeId": 12,
+    "numOfRows": 200,
+    "pageNo": 1
+   },
+   "ok": true,
+   "count": 8,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   }
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "keyword": "봉",
+    "areaCode": 39,
+    "contentTypeId": 12,
+    "numOfRows": 200,
+    "pageNo": 1
+   },
+   "ok": true,
+   "count": 1,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   }
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "keyword": "악",
+    "areaCode": 39,
+    "contentTypeId": 12,
+    "numOfRows": 200,
+    "pageNo": 1
+   },
+   "ok": true,
+   "count": 0,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   }
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "keyword": "굼부리",
+    "areaCode": 39,
+    "contentTypeId": 12,
+    "numOfRows": 200,
+    "pageNo": 1
+   },
+   "ok": true,
+   "count": 0,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   }
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "keyword": "산",
+    "areaCode": 39,
+    "contentTypeId": 12,
+    "numOfRows": 200,
+    "pageNo": 1
+   },
+   "ok": true,
+   "count": 2,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   }
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1887866",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1887866"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1887866",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "129699",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "129699"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "129699",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1926601",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1926601"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1926601",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "2433925",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "2433925"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "2433925",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "2740133",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "2740133"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "2740133",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "2713585",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "2713585"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "2713585",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1351196",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1351196"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1351196",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1918417",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1918417"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1918417",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "127055",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "127055"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "127055",
+    "contentTypeId": 12
+   },
+   "ok": true
+  }
+ ],
+ "errors": []
+}

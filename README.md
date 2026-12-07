@@ -79,8 +79,8 @@ python -m oreum_mcp.server   # http://localhost:8000/mcp
 | 수준 | 곳 | 내용 |
 |---|---|---|
 | full | 10 | 직접 조사: 코스·운영시간·예약·통제·출처 |
-| tour | 73 | 한국관광공사 관광정보: 운영시간·휴무·주차·입장료·개요 (+ 공식 비고) |
-| official_csv | 53 | 제주도 공식 오름 요약: 위치·비고·설명만 (운영정보 미확인) |
+| tour | 75 | 한국관광공사 관광정보: 운영시간·휴무·주차·입장료·개요 (+ 공식 비고) |
+| official_csv | 51 | 제주도 공식 오름 요약: 위치·비고·설명만 (운영정보 미확인) |
 
 - 소요시간은 full 외에는 비고 높이로 추정(`estimate`), 높이 미상은 `height_unknown`
 - 갱신: Actions → fetch-tour 실행(Secret `TOUR_SERVICE_KEY`) → `python scripts/build_extra.py`

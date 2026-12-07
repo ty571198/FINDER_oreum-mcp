@@ -11,7 +11,7 @@ NOW = datetime(2026, 12, 6, 16, 30, tzinfo=KST)
 
 def test_data_integrity():
     ids = [o["id"] for o in all_oreums()]
-    assert len(ids) == len(set(ids)) == 10
+    assert len(ids) == len(set(ids)) and len(ids) >= 130
     for o in all_oreums():
         assert 33.1 < o["lat"] < 33.6 and 126.1 < o["lon"] < 127.0
         assert o["courses"] and o["sources"]

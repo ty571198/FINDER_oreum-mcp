@@ -18,22 +18,24 @@ def rec(**kw):
 # ③ 기본 오름
 def test_basic_oreums_loaded_without_duplicates():
     allo = every_oreum()
-    assert len(allo) == 92  # 상세 10 + (팀 90 - 겹치는 8)
+    assert len(allo) >= 130  # 상세 10 + 관광공사·공식 CSV 추가분
     assert len({o["id"] for o in allo}) == len(allo)
+    assert len({o["name"] for o in allo}) == len(allo)
 
 
 @pytest.mark.parametrize("name,expected,detail", [
-    ("아끈다랑쉬", "아끈다랑쉬", False), ("윤드리오름", "은월봉(윤드리오름)", False),
-    ("다랑쉬", "다랑쉬오름", True), ("지미봉", "지미봉", False),
+    ("아끈다랑쉬", "아끈다랑쉬오름", True), ("윤드리오름", "은월봉", True),
+    ("다랑쉬", "다랑쉬오름", True), ("지미봉", "지미봉", True),
 ])
 def test_find_basic_and_detail(name, expected, detail):
     o = find_oreum(name)
     assert o["name"] == expected and o["detail"] is detail
 
 
-def test_basic_oreum_needs_detail_for_rules():
-    with pytest.raises(DetailMissing, match="get_sun_times"):
-        require_detail(find_oreum("지미봉"))
+def test_extra_oreum_levels():
+    assert find_oreum("다랑쉬")["data_level"] == "full"
+    assert find_oreum("사라봉")["data_level"] == "tour"
+    assert find_oreum("알밤오름")["data_level"] == "official_csv"
 
 
 # ① 추천

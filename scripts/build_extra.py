@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import re
 from pathlib import Path
 
@@ -59,6 +60,16 @@ def clean_title(t: str) -> tuple[str, list[str]]:
 def _addr(addr: str) -> str:
     a = addr.replace("제주특별자치도", "").strip()
     return a[3:] if a.startswith("제주 제주시") or a.startswith("제주 서귀포시") else a
+
+
+# 관광공사 좌표가 공식 위치와 멀지만 설명상 같은 오름(관광공사 주소가 진입로 기준)
+SAME_DESPITE_COORDS = {"가세오름"}
+
+
+def _km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(a))
 
 
 def area_of(addr: str) -> str:
@@ -167,7 +178,7 @@ def main() -> None:
     csv_by = {norm(r["오름명"]): r for r in rows}
     tour = json.loads((DATA / "tour_oreums.json").read_text(encoding="utf-8"))["oreums"]
 
-    out, used_csv = [], set()
+    out, used_csv, mismatched = [], set(), []
     for t in tour:
         if t["title"] in EXCLUDE_TITLES:
             continue
@@ -178,6 +189,11 @@ def main() -> None:
         r = csv_by.get(key) or csv_by.get(norm(name))
         if r and r["오름영문명"] in used_csv:
             r = None
+        if r and t.get("mapx") and name not in SAME_DESPITE_COORDS and _km(float(t["mapy"]), float(t["mapx"]), float(r["위도"]), float(r["경도"])) > 3:
+            mismatched.append(f"{t['title']}: 관광공사 {(t.get('addr1') or '').strip()} ↔ 공식 {r['위치']}")
+            r = None  # 이름만 같은 다른 오름(예: 갯거리오름 대포동 vs 한림 명월리)
+            place = re.search(r"(\S+?)(?:동|읍|면)\b", _addr(t.get("addr1") or "").split(" ", 1)[-1])
+            name = f"{name}({place.group(0) if place.group(0).endswith('동') else place.group(1)})" if place else name
         dong = re.search(r"\((\S+동)\)", t["title"])
         if any(o["name"] == name for o in out) and dong:
             name = f"{name}({dong.group(1)})"
@@ -238,6 +254,8 @@ def main() -> None:
     for o in out:
         kinds[o["access"]["kind"]] = kinds.get(o["access"]["kind"], 0) + 1
     print(len(out), "곳", kinds)
+    for m in mismatched:
+        print("이름 같은 다른 오름 분리:", m)
 
 
 if __name__ == "__main__":

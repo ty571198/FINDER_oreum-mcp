@@ -158,7 +158,11 @@ def _plan_visit(oreum_name: str, d: date, goal: str = "free", course_name: str |
     for r in access["restricted_areas"]:
         warnings.append(f"통제 구간: {r['area']} ({r['reason']})")
     if course.get("estimate"):
-        warnings.append("이 코스의 소요시간은 탐방 후기 기반 추정값입니다.")
+        warnings.append("이 코스의 소요시간은 " + (course.get("estimate_basis") or "탐방 후기 기반") + "값입니다."
+                        if course.get("estimate_basis") else "이 코스의 소요시간은 탐방 후기 기반 추정값입니다.")
+    for rule in oreum["access"].get("rules", []):
+        if "배편" in rule:
+            warnings.append(rule)
 
     lines = [f"[오름 일정] {d.strftime('%m/%d')} {oreum['name']} · {course['name']}"]
     lines += [f"{t['time']} {t['step']}" for t in timeline]

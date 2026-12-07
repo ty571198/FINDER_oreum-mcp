@@ -11,7 +11,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from . import access, checklist, fire, plan, recommend, sun, vegetation, weather
-from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_note, every_oreum,
+from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_counts, data_note, every_oreum,
                    find_oreum, parse_date, require_detail)
 
 INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한국시간)로 넘기세요.
@@ -67,36 +67,40 @@ def search_oreum(
     query: Annotated[str, Field(description="이름·지역·특징 키워드. 예: '억새', '동부', '구좌읍', '아끈다랑쉬'. 비우면 상세 오름 목록")] = "",
     difficulty: Annotated[str, Field(description="'하','중','상' 중 하나로 거르기(선택, 상세 오름만 해당)")] = "",
 ) -> dict[str, Any]:
-    """오름을 이름·지역·특징으로 찾는다. detail=true는 운영규칙·코스까지 있는 오름, false는 위치·높이만 있는 오름.
-    ndvi_id는 식생 조회용 ID."""
+    """오름을 이름·지역·특징으로 찾는다. data_level: full=직접 조사한 상세, tour=관광공사 운영정보 기반,
+    official_csv=위치·높이만 공식 자료(운영정보 미확인). 소요시간 estimate=true는 추정값. ndvi_id는 식생 조회용 ID."""
     q = query.strip() if query else ""
     toks = [t.replace("오름", "") or t for t in q.split()]
     out = []
     for o in every_oreum():
-        if not q and not o["detail"]:
+        if not q and o.get("data_level") != "full":
             continue
         hay = " ".join([o["name"], *o["aliases"], o["area"], o["town"], *o["tags"], o["summary"]])
         if toks and not any(t in hay for t in toks):
             continue
         if difficulty and not any(c["difficulty"] == difficulty for c in o["courses"]):
             continue
-        item = {"name": o["name"], "id": o["id"], "detail": o["detail"], "ndvi_id": o["ndvi_id"],
+        item = {"name": o["name"], "id": o["id"], "detail": o["detail"], "data_level": o.get("data_level", "basic"),
+                "ndvi_id": o.get("ndvi_id"),
                 "area": o["area"], "town": o["town"], "elevation_m": o["elevation_m"]}
         if o["detail"]:
             item.update({
                 "relative_height_m": o["relative_height_m"],
-                "access": {"reservation": "예약 필수", "paid": "유료", "free": "무료"}[o["access"]["kind"]],
+                "access": access.KIND_LABEL.get(o["access"]["kind"], o["access"]["kind"]),
                 "restricted": [r["area"] for r in o["access"]["restrictions"]],
                 "tags": o["tags"], "summary": o["summary"],
                 "courses": [{"name": c["name"], "difficulty": c["difficulty"], "up_min": c["up_min"],
-                             "total_min": c["total_min"], "distance_km": c["distance_km"]} for c in o["courses"]],
+                             "total_min": c["total_min"], "distance_km": c.get("distance_km"),
+                             "estimate": bool(c.get("estimate"))} for c in o["courses"]],
             })
         elif o.get("area_m2"):
             item["area_m2"] = o["area_m2"]
         out.append(item)
-    out.sort(key=lambda x: (not x["detail"], x["name"]))
+    rank = {"full": 0, "tour": 1, "official_csv": 2, "basic": 3}
+    out.sort(key=lambda x: (rank.get(x["data_level"], 3), x["name"]))
     return {"count": len(out), "results": out[:30], "truncated": len(out) > 30,
-            "basis": f"상세 {len(all_oreums())}곳(규칙 확인일 {checked_on()}) + 기본 {len(every_oreum()) - len(all_oreums())}곳. {data_note()}"}
+            "basis": (f"직접 조사 {data_counts().get('full', 0)}곳(확인일 {checked_on()}) + 관광공사 운영정보 {data_counts().get('tour', 0)}곳"
+                      f" + 위치·높이만 {data_counts().get('official_csv', 0) + len(every_oreum()) - len(all_oreums())}곳. {data_note()}")}
 
 
 @mcp.tool()
@@ -212,7 +216,7 @@ def get_checklist(
 
 @mcp.custom_route("/health", methods=["GET"])
 async def health(_: Request) -> JSONResponse:
-    return JSONResponse({"status": "ok", "oreums_detail": len(all_oreums()), "oreums_total": len(every_oreum()),
+    return JSONResponse({"status": "ok", "oreums_detail": len(all_oreums()), "data_levels": data_counts(), "oreums_total": len(every_oreum()),
                          "checked_on": checked_on(), "kma_key": bool(os.environ.get("KMA_SERVICE_KEY")),
                          "ndvi_api": vegetation.configured(),
                          "forest_key": bool(os.environ.get("FOREST_SERVICE_KEY") or os.environ.get("KMA_SERVICE_KEY"))})

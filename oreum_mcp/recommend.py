@@ -23,7 +23,8 @@ PURPOSES = {
     "가볍게": {"tags": {"초보", "짧은 코스", "완만함"}, "goal": "free"},
     "자유": {"tags": set(), "goal": "free"},
 }
-AREAS = {"동부", "서부", "서남부", "전체", ""}
+WEATHER_POOL = 20
+AREAS = {"동부", "서부", "서남부", "북부", "남부", "전체", ""}
 GOAL_LABEL = {"sunrise": "일출", "sunset": "일몰", "free": "자유"}
 
 
@@ -47,26 +48,28 @@ def alternatives(oreum: dict, d: date, goal: str = "free", limit: int = 3,
     """같은 날 같은 목적으로 갈 수 있는 가까운 오름."""
     exclude = (exclude or set()) | {oreum["id"]}
     out = []
-    for o in all_oreums():
-        if o["id"] in exclude:
-            continue
+    pool = sorted((o for o in all_oreums() if o["id"] not in exclude and o["access"]["kind"] not in ("unknown", "closed")),
+                  key=lambda o: (drive_minutes(oreum, o), o["name"]))
+    for o in pool:
         p = plan.plan_visit(o["name"], d, goal=goal, now=now, with_alternatives=False)
         if not p["possible"]:
             continue
         out.append({"oreum": o["name"], "drive_min": drive_minutes(oreum, o),
                     "start": p["timeline"][1]["time"], "course": p["course"],
                     "note": o["summary"]})
+        if len(out) >= limit:
+            break
     return sorted(out, key=lambda x: (x["drive_min"], x["oreum"]))[:limit]
 
 
 def calm_alternatives(oreum: dict, d: date, now: datetime | None = None) -> list[dict]:
     """강풍·강수 위험일 때: 숲길·짧은 코스 위주의 대안."""
     picks = [o for o in all_oreums() if o["id"] != oreum["id"]
-             and ({"숲길", "짧은 코스"} & set(o["tags"]))
+             and ({"숲길", "짧은 코스"} & set(o["tags"])) and o["access"]["kind"] not in ("unknown", "closed")
              and not check_access(o, d, now=now)["closed_reasons"]]
     return [{"oreum": o["name"], "drive_min": drive_minutes(oreum, o),
              "why": "숲길이라 바람을 덜 받음" if "숲길" in o["tags"] else "짧아서 노출 시간이 적음"}
-            for o in sorted(picks, key=lambda o: drive_minutes(oreum, o))]
+            for o in sorted(picks, key=lambda o: drive_minutes(oreum, o))[:5]]
 
 
 def _mins(hm: str) -> int:
@@ -92,7 +95,7 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
     goal = pinfo["goal"]
     area = (area or "").strip()
     if area not in AREAS:
-        raise ValueError("지역은 '동부', '서부', '서남부', '전체' 중 하나로 입력하세요.")
+        raise ValueError("지역은 '동부', '서부', '서남부', '북부'(제주시 시내권), '남부'(서귀포 시내권), '전체' 중 하나로 입력하세요.")
     if fitness not in config()["fitness_multiplier"]:
         raise ValueError("체력은 '초보', '보통', '숙련' 중 하나로 입력하세요.")
     origin = require_detail(find_oreum(near)) if near else None
@@ -120,95 +123,114 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
             continue
         candidates.append((o, acc, p))
 
-    wx = weather.risk_for_many([c[0] for c in candidates], d, now=now) if use_weather else {}
     ndvi = vegetation.latest_for_many([c[0]["ndvi_id"] for c in candidates if c[0]["ndvi_id"]]) \
         if use_vegetation else {}
     if use_fire is None:
         use_fire = use_weather
-    fire_windows = {c[0]["id"]: (c[2]["timeline"][1]["time"], c[2]["timeline"][-1]["time"]) for c in candidates}
-    fires = fire.risk_for_cities([c[0] for c in candidates], d, now=now, windows=fire_windows) if use_fire else {}
     green_purpose = pkey in ("숲", "초록")
     ranks = vegetation.green_ranks() if (use_vegetation and green_purpose and ndvi) else {}
 
-    scored = []
-    for o, acc, p in candidates:
-        score, reasons = 50, []
-        course = next(c for c in o["courses"] if c["name"] == p["course"])
-        diff = course["difficulty"]
+    def score_all(cands, wx, fires):
+        scored = []
+        for o, acc, p in cands:
+            score, reasons = 50, []
+            course = next(c for c in o["courses"] if c["name"] == p["course"])
+            diff = course["difficulty"]
 
-        def add(pts: int, why: str) -> None:
-            nonlocal score
-            if pts == 0:
-                return
-            score += pts
-            reasons.append(f"{'+' if pts >= 0 else ''}{pts} {why}")
+            def add(pts: int, why: str) -> None:
+                nonlocal score
+                if pts == 0:
+                    return
+                score += pts
+                reasons.append(f"{'+' if pts >= 0 else ''}{pts} {why}")
 
-        v = ndvi.get(o["ndvi_id"]) if o["ndvi_id"] else None
-        if pinfo["tags"] and green_purpose and ranks:
-            if o["ndvi_id"] in ranks:
-                rank, total = ranks[o["ndvi_id"]]
-                top_share = 1 - (rank - 1) / max(1, total - 1)  # 1=가장 초록, 0=가장 옅음
-                pts = max(-20, min(30, round((top_share - 0.5) * 60)))
-                add(pts, f"위성 식생: {total}곳 중 {rank}번째로 초록 · {vegetation.describe(v)}")
-            else:
-                add(-20, "위성 식생 정보 없음")
-            if "숲길" in o["tags"]:
-                add(10, "숲길 코스")
-        elif pinfo["tags"]:
-            hit = pinfo["tags"] & set(o["tags"])
-            if hit:
-                add(30, f"목적({pkey})에 맞음: {', '.join(sorted(hit))}")
-            else:
-                add(-20, f"목적({pkey}) 관련 특징이 없음")
-        if pkey == "억새" and 9 <= d.month <= 11:
-            add(10, "억새철(9~11월)")
-        elif pkey == "억새":
-            reasons.append("참고: 억새는 9~11월이 절정이에요")
-        if fitness == "초보" or with_kids:
-            add({"하": 15, "중": 0, "상": -25}[diff], f"난이도 {diff}" + (" · 아이 동반" if with_kids else " · 초보"))
-        elif fitness == "숙련" and diff == "상":
-            add(5, "숙련자에게 맞는 난이도 상")
-        if acc["restricted_areas"]:
-            add(-5, "일부 구간 통제: " + ", ".join(r["area"] for r in acc["restricted_areas"]))
-        if acc["reservation_required"]:
-            add(-5, "사전 예약 필요(전날 17:00 마감)")
-        w = wx.get(o["id"])
-        if w:
-            start_t, finish_t = p["timeline"][1]["time"], p["timeline"][-1]["time"]
-            w = {**w, "risk": weather.assess_between(w["hours"], start_t, finish_t)}
-            lv = w["risk"]["level"]
-            add({"양호": 10, "주의": -5, "위험": -40}[lv], f"탐방 시간({start_t}~{finish_t}) 날씨 {lv}" +
-                (f": {w['risk']['flags'][0]}" if w["risk"]["flags"] else ""))
-        fr = fires.get(o["id"])
-        if fr and fr.get("available") and fr["level"] in ("다소높음", "높음", "매우높음"):
-            add({"다소높음": -5, "높음": -15, "매우높음": -30}[fr["level"]],
-                f"탐방 시간 산불위험 {fr['level']}({fr['city']} 지수 {fr['index']}, {fr['peak_time']})")
-        dark = dark_minutes(p)
-        if goal == "free" and dark > 0:
-            add({"하": -10, "중": -20, "상": -35}[diff],
-                f"어두운 시간 도보 약 {dark}분(박명 {p['sun']['civil_dusk']} 후) · 난이도 {diff}")
-        elif goal == "free" and _mins(p["timeline"][-1]["time"]) > _mins(p["sun"]["sunset"]):
-            add(-5, f"일몰({p['sun']['sunset']}) 뒤 하산")
-        if origin:
-            dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
-            add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
-        item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"], "dark_walk_min": dark,
-                "course": p["course"], "difficulty": diff, "total_min": p["durations_min"]["total"],
-                "start": p["timeline"][1]["time"], "finish": p["timeline"][-1]["time"],
-                "summary": o["summary"], "ndvi_id": o["ndvi_id"]}
-        if v is not None:
-            item["vegetation"] = {"ndvi": round(v, 3), "state": vegetation.describe(v)}
-        if fr:
-            item["fire"] = {k: fr.get(k) for k in ("available", "level", "index", "fire_season")}
-        if w:
-            item["weather"] = {"level": w["risk"]["level"], "window": w["risk"]["window"],
-                               "best_window": w["best_window"], "source": w["source"]}
-        scored.append(item)
+            v = ndvi.get(o["ndvi_id"]) if o["ndvi_id"] else None
+            if pinfo["tags"] and green_purpose and ranks:
+                if o["ndvi_id"] in ranks:
+                    rank, total = ranks[o["ndvi_id"]]
+                    top_share = 1 - (rank - 1) / max(1, total - 1)  # 1=가장 초록, 0=가장 옅음
+                    pts = max(-20, min(30, round((top_share - 0.5) * 60)))
+                    add(pts, f"위성 식생: {total}곳 중 {rank}번째로 초록 · {vegetation.describe(v)}")
+                else:
+                    add(-20, "위성 식생 정보 없음")
+                if "숲길" in o["tags"]:
+                    add(10, "숲길 코스")
+            elif pinfo["tags"]:
+                hit = pinfo["tags"] & set(o["tags"])
+                if hit:
+                    add(30, f"목적({pkey})에 맞음: {', '.join(sorted(hit))}")
+                else:
+                    add(-20, f"목적({pkey}) 관련 특징이 없음")
+            if pkey == "억새" and 9 <= d.month <= 11:
+                add(10, "억새철(9~11월)")
+            elif pkey == "억새":
+                reasons.append("참고: 억새는 9~11월이 절정이에요")
+            if fitness == "초보" or with_kids:
+                add({"하": 15, "중": 0, "상": -25}[diff], f"난이도 {diff}" + (" · 아이 동반" if with_kids else " · 초보"))
+            elif fitness == "숙련" and diff == "상":
+                add(5, "숙련자에게 맞는 난이도 상")
+            if acc["restricted_areas"]:
+                add(-5, "일부 구간 통제: " + ", ".join(r["area"] for r in acc["restricted_areas"]))
+            kind = o["access"]["kind"]
+            if kind == "unknown":
+                add(-10, "운영·통제 정보 미확인(현장 확인 필요)")
+            elif kind in ("limited", "open_limited"):
+                add(-5, "일부 통제 가능(방문 전 문의)")
+            if course.get("height_unknown"):
+                add(-5, "높이·소요시간 정보 부족(추정값)")
+            elif course.get("estimate") and o.get("data_level") != "full":
+                add(-2, "소요시간 추정값")
+            if acc["reservation_required"]:
+                add(-5, "사전 예약 필요(전날 17:00 마감)")
+            w = wx.get(o["id"])
+            if w:
+                start_t, finish_t = p["timeline"][1]["time"], p["timeline"][-1]["time"]
+                w = {**w, "risk": weather.assess_between(w["hours"], start_t, finish_t)}
+                lv = w["risk"]["level"]
+                add({"양호": 10, "주의": -5, "위험": -40}[lv], f"탐방 시간({start_t}~{finish_t}) 날씨 {lv}" +
+                    (f": {w['risk']['flags'][0]}" if w["risk"]["flags"] else ""))
+            fr = fires.get(o["id"])
+            if fr and fr.get("available") and fr["level"] in ("다소높음", "높음", "매우높음"):
+                add({"다소높음": -5, "높음": -15, "매우높음": -30}[fr["level"]],
+                    f"탐방 시간 산불위험 {fr['level']}({fr['city']} 지수 {fr['index']}, {fr['peak_time']})")
+            dark = dark_minutes(p)
+            if goal == "free" and dark > 0:
+                add(-max(2, round({"하": 10, "중": 20, "상": 35}[diff] * min(1.0, dark / 30))),
+                    f"어두운 시간 도보 약 {dark}분(박명 {p['sun']['civil_dusk']} 후) · 난이도 {diff}")
+            elif goal == "free" and _mins(p["timeline"][-1]["time"]) > _mins(p["sun"]["sunset"]):
+                add(-5, f"일몰({p['sun']['sunset']}) 뒤 하산")
+            if origin:
+                dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
+                add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
+            item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"], "dark_walk_min": dark,
+                    "course": p["course"], "difficulty": diff, "total_min": p["durations_min"]["total"],
+                    "start": p["timeline"][1]["time"], "finish": p["timeline"][-1]["time"],
+                    "summary": o["summary"], "ndvi_id": o["ndvi_id"]}
+            if v is not None:
+                item["vegetation"] = {"ndvi": round(v, 3), "state": vegetation.describe(v)}
+            if fr:
+                item["fire"] = {k: fr.get(k) for k in ("available", "level", "index", "fire_season")}
+            if w:
+                item["weather"] = {"level": w["risk"]["level"], "window": w["risk"]["window"],
+                                   "best_window": w["best_window"], "source": w["source"]}
+            scored.append(item)
+        scored.sort(key=lambda x: (-x["score"], x["total_min"], x["oreum"]))
+        return scored
 
-    scored.sort(key=lambda x: (-x["score"], x["total_min"], x["oreum"]))
+    # 1차: 날씨·산불 없이 점수 → 상위 후보만 날씨·산불 조회(오름 수가 많아 API 호출을 줄임)
+    scored = score_all(candidates, {}, {})
+    top_ids = {x["oreum"] for x in scored[:WEATHER_POOL]}
+    pool = [c for c in candidates if c[0]["name"] in top_ids]
+    wx = weather.risk_for_many([c[0] for c in pool], d, now=now) if use_weather else {}
+    fire_windows = {c[0]["id"]: (c[2]["timeline"][1]["time"], c[2]["timeline"][-1]["time"]) for c in pool}
+    fires = fire.risk_for_cities([c[0] for c in pool], d, now=now, windows=fire_windows) if use_fire else {}
+    if wx or fires:
+        rest = [x for x in scored if x["oreum"] not in top_ids]
+        scored = score_all(pool, wx, fires) + rest
     basis = [f"날짜 {d.isoformat()} · 목적 {pkey}({GOAL_LABEL[goal]}) · 체력 {fitness}"
              + (f" · 출발 {start_time}" if goal == "free" and start_time else (" · 출발 09:00 가정" if goal == "free" else "")),
-             "점수: 기본 50점에 목적·난이도·통제·예약·날씨·산불위험·식생·거리를 가감"]
+             "점수: 기본 50점에 목적·난이도·통제·예약·정보 확인 수준·어두운 구간·날씨·산불위험·식생·거리를 가감",
+             f"후보 {len(candidates)}곳 중 1차 상위 {min(WEATHER_POOL, len(candidates))}곳만 날씨·산불 반영"]
     basis.append("날씨 반영: " + (f"{len(wx)}곳" if wx else "안 함(3일 뒤까지만 예보 또는 조회 실패)"))
     fire_any = next(iter(fires.values()), None) if fires else None
     if not use_fire:

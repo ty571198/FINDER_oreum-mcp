@@ -1,7 +1,8 @@
 """오름 데이터와 기준값을 읽고 이름으로 오름을 찾는다.
 
-상세 오름(oreums.json): 운영규칙·코스까지 있는 오름.
-기본 오름(oreums_basic.csv): 위치·높이·면적만 있는 오름. 일출·날씨·식생 조회와 검색에 쓴다.
+상세 오름(oreums.json): 운영규칙·코스까지 직접 조사한 오름(data_level=full).
+추가 오름(oreums_extra.json): 관광공사 운영정보 + 제주도 공식 위치·비고, 소요시간은 추정(data_level=tour/official_csv).
+기본 오름(oreums_basic.csv): 위 둘에 없는 오름의 위치·높이만.
 """
 from __future__ import annotations
 
@@ -41,9 +42,24 @@ def config() -> dict:
     return json.loads((DATA_DIR / "config.json").read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=1)
+def _extra() -> dict:
+    path = DATA_DIR / "oreums_extra.json"
+    if not path.exists():
+        return {"checked_on": None, "oreums": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def full_oreums() -> list[dict]:
+    """직접 조사한 상세 오름 10곳."""
+    return [{**o, "data_level": "full"} for o in _raw()["oreums"]]
+
+
+@lru_cache(maxsize=1)
 def all_oreums() -> list[dict]:
-    """운영규칙까지 있는 상세 오름."""
-    return _raw()["oreums"]
+    """추천·일정·출입 확인에 쓰는 오름 전체(상세 + 추가)."""
+    return full_oreums() + _extra()["oreums"]
 
 
 def area_of(location: str) -> str:
@@ -57,11 +73,12 @@ def area_of(location: str) -> str:
 @lru_cache(maxsize=1)
 def basic_oreums() -> list[dict]:
     """상세 오름과 겹치지 않는 기본 오름."""
-    detailed = {o["id"] for o in all_oreums()} | {o["ndvi_id"] for o in all_oreums() if o["ndvi_id"]}
+    detailed = {o["id"] for o in all_oreums()} | {o["ndvi_id"] for o in all_oreums() if o.get("ndvi_id")}
+    names = {_norm(n) for o in all_oreums() for n in [o["name"], *o.get("aliases", [])]}
     out = []
     with open(DATA_DIR / "oreums_basic.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r["oreum_id"] in detailed:
+            if r["oreum_id"] in detailed or _norm(r["name_ko"]) in names:
                 continue
             name = r["name_ko"]
             aliases = []
@@ -83,8 +100,17 @@ def every_oreum() -> list[dict]:
     return [{**o, "detail": True} for o in all_oreums()] + basic_oreums()
 
 
-def checked_on() -> str:
+def checked_on(o: dict | None = None) -> str:
+    if o and o.get("checked_on"):
+        return o["checked_on"]
     return _raw()["checked_on"]
+
+
+def data_counts() -> dict:
+    lv: dict[str, int] = {}
+    for o in all_oreums():
+        lv[o["data_level"]] = lv.get(o["data_level"], 0) + 1
+    return lv
 
 
 def data_note() -> str:

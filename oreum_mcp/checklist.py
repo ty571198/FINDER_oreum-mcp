@@ -39,7 +39,9 @@ def get_checklist(oreum: dict, d: date, goal: str = "free") -> dict:
     if 4 <= d.month <= 10:
         cautions.append("4~10월은 진드기 활동기예요. 풀밭에 앉지 말고 다녀와서 옷을 털어 주세요.")
     if acc.get("fee"):
-        cautions.append("입장료가 있어요: " + ", ".join(f"{k} {v:,}원" for k, v in acc["fee"].items()))
+        fee = acc["fee"]
+        cautions.append("입장료가 있어요: " + (", ".join(f"{k} {v:,}원" for k, v in fee.items()) if isinstance(fee, dict)
+                                            else " ".join(str(fee).split())[:120]))
     if not acc:
         cautions.append(f"{oreum['name']}은(는) 운영규칙 정보가 없어요. 출입 통제 여부를 현장 안내판으로 확인하세요.")
     seen, uniq = set(), []

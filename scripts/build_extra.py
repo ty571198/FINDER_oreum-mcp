@@ -30,7 +30,7 @@ CLOSURES = {
 }
 # 출처로 확인한 소요시간(높이 정보가 없는 오름 보정)
 COURSE_OVERRIDES = {
-    "큰노꼬메오름": {"up_min": 60, "total_min": 110, "difficulty": "상",
+    "큰노꼬메오름": {"elevation_m": 833.8, "up_min": 60, "total_min": 110, "difficulty": "상",
                  "estimate_basis": "정상까지 약 1시간(놀 여행정보), 가파른 사면·돌계단(비짓제주) 기준 추정",
                  "source": "https://world.nol.com/en/content/pois/3d1ce1bf-a76e-4d8f-85c5-3af7a80b32d8"},
 }
@@ -194,7 +194,7 @@ def main() -> None:
         course = course_from_rel(rel)
         ov = COURSE_OVERRIDES.get(name)
         if ov:
-            course.update({k: v for k, v in ov.items() if k != "source"}, height_unknown=False)
+            course.update({k: v for k, v in ov.items() if k not in ("source", "elevation_m")}, height_unknown=False)
         if "우도면" in addr or name == "비양봉":
             acc["rules"].append("섬에 있어 배편이 필요해요. 운항 시간과 기상 결항 여부를 먼저 확인하세요.")
         out.append({
@@ -202,7 +202,7 @@ def main() -> None:
             "aliases": sorted(set(aliases + ([r["오름명"]] if r and r["오름명"] != name else []))),
             "address": _addr(addr), "area": area_of(addr), "town": town_of(addr),
             "lat": float(r["위도"]) if r else float(t["mapy"]), "lon": float(r["경도"]) if r else float(t["mapx"]),
-            "elevation_m": float(r["표고(m)"]) if r else None, "relative_height_m": rel,
+            "elevation_m": float(r["표고(m)"]) if r else (ov or {}).get("elevation_m"), "relative_height_m": rel,
             "ndvi_id": oid if r else None,
             "tags": tags_from(overview, r["설명"] if r else ""),
             "summary": (r["설명"] if r else re.split(r"(?<=다\.)\s", overview)[0])[:160],

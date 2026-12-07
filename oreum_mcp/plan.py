@@ -48,6 +48,14 @@ def plan_visit(oreum_name: str, d: date, goal: str = "free", course_name: str | 
                now: datetime | None = None, with_alternatives: bool = True) -> dict:
     """한 오름 일정. 불가능하면 같은 날 갈 수 있는 가까운 대안을 붙인다."""
     result = _plan_visit(oreum_name, d, goal, course_name, fitness, start_time, now)
+    if with_alternatives and result.get("possible"):
+        from . import alerts  # 사용자에게 보이는 일정에만 특보 확인(추천 계산 중에는 생략)
+        o = find_oreum(oreum_name)
+        al = alerts.for_oreum(o, d, now=now)
+        msgs = alerts.messages(al, o)
+        if msgs:
+            result["warnings"] = msgs + result["warnings"]
+            result["weather_alert_severity"] = alerts.severity(al)
     if not result["possible"] and with_alternatives:
         from .recommend import alternatives  # 순환 참조 방지
         goal_key = GOALS.get((goal or "").strip().lower(), "free")

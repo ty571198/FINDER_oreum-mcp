@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from . import fire, plan, vegetation, weather
+from . import alerts, fire, plan, vegetation, weather
 from .access import check_access
 from .data import KST, all_oreums, config, drive_minutes, find_oreum, require_detail
 
@@ -102,6 +102,12 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
     limit = max(1, min(limit, 5))
 
     candidates, excluded = [], []
+    alert_status = None
+    if use_weather and 0 <= (d - now.date()).days <= 1:
+        try:
+            alert_status = alerts.fetch_status()
+        except Exception:  # noqa: BLE001
+            alert_status = None
     for o in all_oreums():
         if area and area != "전체" and o["area"] != area:
             continue
@@ -125,6 +131,12 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
             excluded.append({"oreum": o["name"],
                              "reason": f"소요 {p['durations_min']['total']}분이 가용 시간 {max_minutes}분보다 깁니다."})
             continue
+        if alert_status is not None:
+            al = alerts.for_oreum(o, d, now=now, status=alert_status)
+            if alerts.severity(al) == "위험":
+                w = al["active"][0]
+                excluded.append({"oreum": o["name"], "reason": f"기상특보 발효: {w['type']}{w['level']}({', '.join(w['zones'])})"})
+                continue
         candidates.append((o, acc, p))
 
     ndvi = vegetation.latest_for_many([c[0]["ndvi_id"] for c in candidates if c[0]["ndvi_id"]]) \
@@ -236,6 +248,11 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
              "점수: 기본 50점에 목적·난이도·통제·예약·정보 확인 수준·어두운 구간·날씨·산불위험·식생·거리를 가감",
              f"후보 {len(candidates)}곳 중 1차 상위 {min(WEATHER_POOL, len(candidates))}곳만 날씨·산불 반영"]
     basis.append("날씨 반영: " + (f"{len(wx)}곳" if wx else "안 함(3일 뒤까지만 예보 또는 조회 실패)"))
+    if alert_status is None:
+        basis.append("기상특보 반영: " + ("안 함(오늘·내일만 반영)" if use_weather else "안 함"))
+    else:
+        act = [f"{w['type']}{w['level']}" for w in alert_status["active"]]
+        basis.append("기상특보 반영: " + (", ".join(sorted(set(act))) + " 발효 구역 제외" if act else "발효 중인 특보 없음"))
     fire_any = next(iter(fires.values()), None) if fires else None
     if not use_fire:
         basis.append("산불위험 반영: 안 함")

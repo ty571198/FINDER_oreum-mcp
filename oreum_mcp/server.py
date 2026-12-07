@@ -10,7 +10,7 @@ from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from . import access, checklist, fire, plan, recommend, sun, vegetation, weather
+from . import access, alerts, checklist, fire, plan, recommend, sun, vegetation, weather
 from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_counts, data_note, every_oreum,
                    find_oreum, parse_date, require_detail)
 
@@ -159,11 +159,17 @@ def plan_day_route(
 @mcp.tool()
 def get_weather(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
     """오름 위치의 시간별 예보와 강풍·강수·체감온도 위험도, 걷기 좋은 시간대(best_window). 오늘~3일 뒤까지.
+    오늘·내일이면 오름이 걸친 특보구역의 기상특보(주의보·경보, 예비특보)를 weather_alerts로 함께 준다.
     위험이면 바람을 덜 받는 대안 오름(alternatives)을 준다."""
     try:
         o = find_oreum(oreum)
         d = parse_date(date)
         result = weather.get_weather(o, d)
+        al = alerts.for_oreum(o, d)
+        result["weather_alerts"] = {**al, "messages": alerts.messages(al, o), "severity": alerts.severity(al)}
+        if alerts.severity(al) == "위험" and result.get("available"):
+            result["risk"] = {**result["risk"], "level": "위험",
+                              "reasons": ["기상특보 발효"] + list(result["risk"].get("reasons", []))}
         if result.get("available") and result["risk"]["level"] == "위험" and o.get("detail"):
             alts = recommend.calm_alternatives(o, d)
             if alts:

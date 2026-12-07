@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from datetime import date
 
+from .fire import season_of as fire_season_of
+
 BASE = ["물", "편한 운동화(오름은 흙길·계단·송이길)", "휴대폰 충전", "쓰레기 봉투(되가져오기)"]
 SEASON = {
     "겨울": ["방풍 겉옷", "장갑·모자", "핫팩", "미끄럼 방지 아이젠(눈 온 뒤)"],
@@ -31,6 +33,9 @@ def get_checklist(oreum: dict, d: date, goal: str = "free") -> dict:
     items = BASE + SEASON[season] + GOAL.get(goal, [])
     acc = oreum.get("access") or {}
     cautions = list(COMMON_CAUTIONS) + acc.get("rules", [])
+    fs = fire_season_of(d)
+    if fs:
+        cautions.append(f"{fs}: 라이터·버너 등 화기 소지와 흡연 금지, 입산통제 구간 확인")
     if 4 <= d.month <= 10:
         cautions.append("4~10월은 진드기 활동기예요. 풀밭에 앉지 말고 다녀와서 옷을 털어 주세요.")
     if acc.get("fee"):

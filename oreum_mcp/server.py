@@ -10,14 +10,14 @@ from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from . import access, checklist, plan, recommend, sun, vegetation, weather
+from . import access, checklist, fire, plan, recommend, sun, vegetation, weather
 from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_note, every_oreum,
                    find_oreum, parse_date, require_detail)
 
 INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한국시간)로 넘기세요.
 - 어디 갈지 모르면 recommend_oreum(조건 맞춤 추천), 이름·특징으로 찾을 땐 search_oreum
 - 방문일 출입·예약은 check_access, 일정은 plan_visit(한 곳) 또는 plan_day_route(여러 곳)
-- 날씨와 걷기 좋은 시간대는 get_weather, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
+- 날씨와 걷기 좋은 시간대는 get_weather, 산불 위험은 get_fire_risk, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
 결과의 warnings, alternatives, basis(기준 시각·출처)는 사용자에게 꼭 전달하세요."""
 
 mcp = FastMCP(
@@ -43,7 +43,7 @@ def _err(exc: Exception) -> dict[str, Any]:
 @mcp.tool()
 def recommend_oreum(
     date: DateStr = "",
-    purpose: Annotated[str, Field(description="'일출','일몰','억새','숲','조망','바다','분화구','가볍게','자유' 중 하나")] = "자유",
+    purpose: Annotated[str, Field(description="'일출','일몰','억새','숲','조망','바다','분화구','가볍게','자유' 중 하나. '숲이 울창한 곳·그늘·초록'은 '숲'(위성 식생 순위로 정렬)")] = "자유",
     area: Annotated[str, Field(description="'동부','서부','서남부','전체'(비우면 전체)")] = "",
     fitness: Fitness = "보통",
     max_minutes: Annotated[int, Field(description="탐방에 쓸 수 있는 최대 시간(분). 0이면 제한 없음")] = 0,
@@ -52,7 +52,7 @@ def recommend_oreum(
     limit: Annotated[int, Field(description="추천 개수(1~5)")] = 3,
 ) -> dict[str, Any]:
     """조건에 맞는 오름을 점수로 추천한다. 휴무·예약 마감·시간 초과 오름은 이유와 함께 제외하고,
-    목적·난이도·통제·예약·날씨(3일 이내)·식생·거리를 가감한 점수와 이유(reasons)를 준다."""
+    목적·난이도·통제·예약·날씨(3일 이내)·산불위험(2일 이내)·식생·거리를 가감한 점수와 이유(reasons)를 준다."""
     try:
         return recommend.recommend(parse_date(date), purpose=purpose, area=area, fitness=fitness,
                                    max_minutes=max_minutes, with_kids=with_kids, near=near, limit=limit)
@@ -169,6 +169,16 @@ def get_weather(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
 
 
 @mcp.tool()
+def get_fire_risk(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
+    """오름이 속한 시(제주시·서귀포시)의 산불위험지수·등급(국립산림과학원, 오늘~2일 뒤)과
+    산불조심기간 여부, 화기·입산통제 주의사항."""
+    try:
+        return fire.get_fire_risk(find_oreum(oreum), parse_date(date))
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
 def get_vegetation(oreum: OreumName) -> dict[str, Any]:
     """FINDER 위성 식생(NDVI) 관측으로 오름의 초록 정도, 최근 추이, 제주 오름 90곳 대비 위치를 알려 준다."""
     try:
@@ -195,7 +205,8 @@ def get_checklist(
 async def health(_: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "oreums_detail": len(all_oreums()), "oreums_total": len(every_oreum()),
                          "checked_on": checked_on(), "kma_key": bool(os.environ.get("KMA_SERVICE_KEY")),
-                         "ndvi_api": vegetation.configured()})
+                         "ndvi_api": vegetation.configured(),
+                         "forest_key": bool(os.environ.get("FOREST_SERVICE_KEY") or os.environ.get("KMA_SERVICE_KEY"))})
 
 
 def main() -> None:

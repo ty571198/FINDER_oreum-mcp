@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from . import plan, vegetation, weather
+from . import fire, plan, vegetation, weather
 from .access import check_access
 from .data import KST, all_oreums, config, drive_minutes, find_oreum, require_detail
 
@@ -27,8 +27,15 @@ AREAS = {"동부", "서부", "서남부", "전체", ""}
 GOAL_LABEL = {"sunrise": "일출", "sunset": "일몰", "free": "자유"}
 
 
+ALIASES = {"울창": "숲", "그늘": "숲", "녹음": "숲", "숲길": "숲", "노을": "일몰", "해돋이": "일출",
+           "해넘이": "일몰", "쉬운": "가볍게", "초보": "가볍게", "짧은": "가볍게", "경치": "조망", "전망": "조망"}
+
+
 def _purpose(p: str) -> tuple[str, dict]:
     p = (p or "자유").strip()
+    for alias, target in ALIASES.items():
+        if alias in p and not any(k in p for k in PURPOSES if k != target):
+            return target, PURPOSES[target]
     for k, v in PURPOSES.items():
         if k in p:
             return k, v
@@ -64,7 +71,7 @@ def calm_alternatives(oreum: dict, d: date, now: datetime | None = None) -> list
 
 def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "보통",
               max_minutes: int = 0, with_kids: bool = False, near: str = "", limit: int = 3,
-              use_weather: bool = True, use_vegetation: bool = True,
+              use_weather: bool = True, use_vegetation: bool = True, use_fire: bool | None = None,
               now: datetime | None = None) -> dict:
     now = now or datetime.now(KST)
     pkey, pinfo = _purpose(purpose)
@@ -101,6 +108,9 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
     wx = weather.risk_for_many([c[0] for c in candidates], d, now=now) if use_weather else {}
     ndvi = vegetation.latest_for_many([c[0]["ndvi_id"] for c in candidates if c[0]["ndvi_id"]]) \
         if use_vegetation else {}
+    if use_fire is None:
+        use_fire = use_weather
+    fires = fire.risk_for_cities([c[0] for c in candidates], d, now=now) if use_fire else {}
     green_purpose = pkey in ("숲", "초록")
     ranks = vegetation.green_ranks() if (use_vegetation and green_purpose and ndvi) else {}
 
@@ -153,6 +163,10 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
             lv = w["risk"]["level"]
             add({"양호": 10, "주의": -5, "위험": -40}[lv], f"탐방 시간({start_t}~{finish_t}) 날씨 {lv}" +
                 (f": {w['risk']['flags'][0]}" if w["risk"]["flags"] else ""))
+        fr = fires.get(o["id"])
+        if fr and fr.get("available") and fr["level"] in ("다소높음", "높음", "매우높음"):
+            add({"다소높음": -5, "높음": -15, "매우높음": -30}[fr["level"]],
+                f"산불위험 {fr['level']}({fr['city']} 지수 {fr['index']})")
         if origin:
             dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
             add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
@@ -162,6 +176,8 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
                 "summary": o["summary"], "ndvi_id": o["ndvi_id"]}
         if v is not None:
             item["vegetation"] = {"ndvi": round(v, 3), "state": vegetation.describe(v)}
+        if fr:
+            item["fire"] = {k: fr.get(k) for k in ("available", "level", "index", "fire_season")}
         if w:
             item["weather"] = {"level": w["risk"]["level"], "window": w["risk"]["window"],
                                "best_window": w["best_window"], "source": w["source"]}
@@ -169,8 +185,15 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
 
     scored.sort(key=lambda x: (-x["score"], x["total_min"], x["oreum"]))
     basis = [f"날짜 {d.isoformat()} · 목적 {pkey}({GOAL_LABEL[goal]}) · 체력 {fitness}",
-             "점수: 기본 50점에 목적·난이도·통제·예약·날씨·식생·거리를 가감"]
+             "점수: 기본 50점에 목적·난이도·통제·예약·날씨·산불위험·식생·거리를 가감"]
     basis.append("날씨 반영: " + (f"{len(wx)}곳" if wx else "안 함(3일 뒤까지만 예보 또는 조회 실패)"))
+    fire_any = next(iter(fires.values()), None) if fires else None
+    if not use_fire:
+        basis.append("산불위험 반영: 안 함")
+    elif fire_any and fire_any.get("available"):
+        basis.append("산불위험 반영: " + ", ".join(sorted({f"{v['city']} {v['level']}" for v in fires.values()})))
+    else:
+        basis.append("산불위험 반영: 안 함(" + ((fire_any or {}).get("message") or "후보 없음") + ")")
     if not use_vegetation:
         veg_note = "안 함"
     elif ndvi:

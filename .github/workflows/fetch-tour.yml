@@ -1,0 +1,30 @@
+name: fetch-tour
+
+# 한국관광공사 관광정보에서 제주 오름 데이터를 한 번 수집해 data/에 커밋한다.
+# 수동 실행만 가능(Actions 탭 → fetch-tour → Run workflow). 키는 Secret TOUR_SERVICE_KEY.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch KTO oreum data
+        env:
+          TOUR_SERVICE_KEY: ${{ secrets.TOUR_SERVICE_KEY }}
+        run: python scripts/fetch_tour.py
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tour_oreums.json data/tour_fetch_log.json
+          git diff --cached --quiet && echo "변경 없음" || git commit -m "data: 한국관광공사 오름 관광정보 수집"
+          git push

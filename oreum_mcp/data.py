@@ -198,3 +198,17 @@ def drive_minutes(a: dict, b: dict) -> int:
     cfg = config()
     km = haversine_km(a["lat"], a["lon"], b["lat"], b["lon"]) * cfg["road_factor"]
     return max(5, round(km / cfg["drive_speed_kmh"] * 60))
+
+
+def needs_ferry(o: dict) -> bool:
+    """섬(우도·비양도)에 있어 배편이 필요한 오름."""
+    return any("배편" in r for r in (o.get("access") or {}).get("rules", []))
+
+
+def trip(a: dict, b: dict) -> dict:
+    """a→b 이동 추정. 섬 오름이면 배편이 필요해 차량 시간만으로는 갈 수 없음을 표시."""
+    out = {"drive_min": drive_minutes(a, b)}
+    if needs_ferry(b) != needs_ferry(a):
+        out["ferry_required"] = True
+        out["note"] = "배편 필요: 차량 이동시간에 배 시간·대기는 빠져 있어요"
+    return out

@@ -165,6 +165,24 @@ def severity(alert: dict) -> str | None:
     return None
 
 
+def status_or_none(d: date, now: datetime | None = None) -> dict | None:
+    """오늘·내일 방문이면 특보 현황(한 번만 조회), 아니면 None."""
+    now = now or datetime.now(KST)
+    if not 0 <= (d - now.date()).days <= 1:
+        return None
+    try:
+        return fetch_status()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def blocked(oreum: dict, d: date, now: datetime | None = None, status: dict | None = None) -> bool:
+    """위험 특보(탐방 자제) 구역이면 True. status가 None이면 확인하지 않음(False)."""
+    if status is None:
+        return False
+    return severity(for_oreum(oreum, d, now=now, status=status)) == "위험"
+
+
 def messages(alert: dict, oreum: dict) -> list[str]:
     msgs = []
     for w in alert.get("active", []):

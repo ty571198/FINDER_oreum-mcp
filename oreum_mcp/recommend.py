@@ -8,7 +8,7 @@ from datetime import date, datetime
 
 from . import alerts, fire, places, plan, vegetation, weather
 from .access import check_access
-from .data import KST, all_oreums, config, drive_minutes, find_oreum, require_detail
+from .data import KST, all_oreums, config, drive_minutes, find_oreum, needs_ferry, require_detail
 
 PURPOSES = {
     "일출": {"tags": {"일출"}, "goal": "sunrise"},
@@ -47,16 +47,19 @@ def alternatives(oreum: dict, d: date, goal: str = "free", limit: int = 3,
                  now: datetime | None = None, exclude: set[str] | None = None) -> list[dict]:
     """같은 날 같은 목적으로 갈 수 있는 가까운 오름."""
     exclude = (exclude or set()) | {oreum["id"]}
+    status = alerts.status_or_none(d, now)
     out = []
     pool = sorted((o for o in all_oreums() if o["id"] not in exclude and o["access"]["kind"] not in ("unknown", "closed")),
                   key=lambda o: (drive_minutes(oreum, o), o["name"]))
     for o in pool:
+        if needs_ferry(o) and not needs_ferry(oreum):
+            continue
         p = plan.plan_visit(o["name"], d, goal=goal, now=now, with_alternatives=False)
-        if not p["possible"]:
+        if not p["possible"] or alerts.blocked(o, d, now, status):
             continue
         out.append({"oreum": o["name"], "drive_min": drive_minutes(oreum, o),
                     "start": p["timeline"][1]["time"], "course": p["course"],
-                    "note": o["summary"]})
+                    "note": o["summary"], "map_url": places.map_link(o)})
         if len(out) >= limit:
             break
     return sorted(out, key=lambda x: (x["drive_min"], x["oreum"]))[:limit]
@@ -64,11 +67,15 @@ def alternatives(oreum: dict, d: date, goal: str = "free", limit: int = 3,
 
 def calm_alternatives(oreum: dict, d: date, now: datetime | None = None) -> list[dict]:
     """강풍·강수 위험일 때: 숲길·짧은 코스 위주의 대안."""
+    status = alerts.status_or_none(d, now)
     picks = [o for o in all_oreums() if o["id"] != oreum["id"]
              and ({"숲길", "짧은 코스"} & set(o["tags"])) and o["access"]["kind"] not in ("unknown", "closed")
-             and not check_access(o, d, now=now)["closed_reasons"]]
+             and not needs_ferry(o)
+             and not check_access(o, d, now=now)["closed_reasons"]
+             and not alerts.blocked(o, d, now, status)]
     return [{"oreum": o["name"], "drive_min": drive_minutes(oreum, o),
-             "why": "숲길이라 바람을 덜 받음" if "숲길" in o["tags"] else "짧아서 노출 시간이 적음"}
+             "why": "숲길이라 바람을 덜 받음" if "숲길" in o["tags"] else "짧아서 노출 시간이 적음",
+             "map_url": places.map_link(o)}
             for o in sorted(picks, key=lambda o: drive_minutes(oreum, o))[:5]]
 
 
@@ -83,7 +90,11 @@ def dark_minutes(p: dict) -> int:
     if finish < start:
         finish += 24 * 60
     dawn, dusk = _mins(p["sun"]["civil_dawn"]), _mins(p["sun"]["civil_dusk"])
-    return max(0, dawn - start) + max(0, finish - max(dusk, start))
+
+    def overlap(a: int, b: int) -> int:
+        return max(0, min(finish, b) - max(start, a))
+    # 밤 구간: 0시~새벽 박명, 저녁 박명~다음날 새벽 박명 (탐방 시간과 겹치는 만큼만)
+    return overlap(0, dawn) + overlap(dusk, 24 * 60 + dawn)
 
 
 def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "보통",
@@ -203,8 +214,11 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
                 start_t, finish_t = p["timeline"][1]["time"], p["timeline"][-1]["time"]
                 w = {**w, "risk": weather.assess_between(w["hours"], start_t, finish_t)}
                 lv = w["risk"]["level"]
-                add({"양호": 10, "주의": -5, "위험": -40}[lv], f"탐방 시간({start_t}~{finish_t}) 날씨 {lv}" +
-                    (f": {w['risk']['flags'][0]}" if w["risk"]["flags"] else ""))
+                if w["risk"]["window"].startswith("하루 전체"):
+                    reasons.append(f"참고: 탐방 시간({start_t}~{finish_t}) 예보가 없어 날씨 점수 미반영(하루 전체 {lv})")
+                else:
+                    add({"양호": 10, "주의": -5, "위험": -40}[lv], f"탐방 시간({start_t}~{finish_t}) 날씨 {lv}" +
+                        (f": {w['risk']['flags'][0]}" if w["risk"]["flags"] else ""))
             fr = fires.get(o["id"])
             if fr and fr.get("available") and fr["level"] in ("다소높음", "높음", "매우높음"):
                 add({"다소높음": -5, "높음": -15, "매우높음": -30}[fr["level"]],
@@ -215,9 +229,12 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
                     f"어두운 시간 도보 약 {dark}분(박명 {p['sun']['civil_dusk']} 후) · 난이도 {diff}")
             elif goal == "free" and _mins(p["timeline"][-1]["time"]) > _mins(p["sun"]["sunset"]):
                 add(-5, f"일몰({p['sun']['sunset']}) 뒤 하산")
+            ferry = bool(origin) and needs_ferry(o) and not needs_ferry(origin)
             if origin:
                 dm = drive_minutes(origin, o) if origin.get("id") != o["id"] else 0
                 add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
+                if ferry:
+                    add(-20, "섬 오름이라 배편 필요(배 시간·대기 별도)")
             item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"], "dark_walk_min": dark,
                     "course": p["course"], "difficulty": diff, "total_min": p["durations_min"]["total"],
                     "start": p["timeline"][1]["time"], "finish": p["timeline"][-1]["time"],
@@ -225,6 +242,9 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
                     "map_url": places.map_link(o)}
             if origin:
                 item["drive_min_from_origin"] = drive_minutes(origin, o) if origin.get("id") != o["id"] else 0
+            if needs_ferry(o):
+                item["ferry_required"] = True
+                item["ferry_note"] = "섬 오름: 배편 필요(차량 이동시간에 배 시간·대기는 빠져 있어요)"
             if v is not None:
                 item["vegetation"] = {"ndvi": round(v, 3), "state": vegetation.describe(v)}
             if fr:

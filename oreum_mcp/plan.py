@@ -5,7 +5,7 @@ import math
 from datetime import date, datetime, time, timedelta
 
 from .access import check_access, hours_for
-from .data import KST, config, drive_minutes, find_course, find_oreum, parse_hhmm, require_detail
+from .data import KST, config, drive_minutes, find_course, find_oreum, needs_ferry, parse_hhmm, require_detail
 from .sun import sun_times
 
 GOALS = {"일출": "sunrise", "sunrise": "sunrise", "일몰": "sunset", "노을": "sunset",
@@ -56,7 +56,7 @@ def plan_visit(oreum_name: str, d: date, goal: str = "free", course_name: str | 
         if msgs:
             result["warnings"] = msgs + result["warnings"]
             result["weather_alert_severity"] = alerts.severity(al)
-    if not result["possible"] and with_alternatives:
+    if with_alternatives and (not result["possible"] or result.get("weather_alert_severity") == "위험"):
         from .recommend import alternatives  # 순환 참조 방지
         goal_key = GOALS.get((goal or "").strip().lower(), "free")
         alts = alternatives(find_oreum(oreum_name), d, goal=goal_key, now=now)
@@ -199,6 +199,8 @@ def plan_day_route(oreum_names: list[str], d: date, start_time: str = "08:00", f
         o = require_detail(find_oreum(name))
         is_last = i == len(oreum_names) - 1
         drive = drive_minutes(prev, o) if prev else 0
+        if prev and needs_ferry(o) != needs_ferry(prev):
+            warnings.append(f"{prev['name']}→{o['name']}: 배편이 필요해요. 이동시간 {drive}분에 배 시간·대기는 빠져 있어요.")
         ready = clock + timedelta(minutes=drive)
         goal = "sunset" if (end_with_sunset and is_last) else "free"
         p = plan_visit(o["name"], d, goal=goal, fitness=fitness, with_alternatives=False,

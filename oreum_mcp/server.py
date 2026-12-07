@@ -48,7 +48,7 @@ def recommend_oreum(
     fitness: Fitness = "보통",
     max_minutes: Annotated[int, Field(description="탐방에 쓸 수 있는 최대 시간(분). 0이면 제한 없음")] = 0,
     with_kids: Annotated[bool, Field(description="아이 동반 여부")] = False,
-    near: Annotated[str, Field(description="이 오름(또는 숙소 근처 오름)에서 가까운 순으로 가산(선택)")] = "",
+    near: Annotated[str, Field(description="현재 위치·숙소 기준으로 가까운 순 가산(선택). 오름 이름, 주요 장소(제주공항·협재·중문·성산항 등), 읍면동(애월읍·노형동), '위도,경도', 그 밖의 장소명(카카오 장소 검색)")] = "",
     limit: Annotated[int, Field(description="추천 개수(1~5)")] = 3,
     start_time: Annotated[str, Field(description="출발 시각 HH:MM(목적이 일출·일몰이 아닐 때). 비우면 09:00. 저녁 출발이면 어두운 구간을 감점")] = "",
 ) -> dict[str, Any]:
@@ -225,6 +225,7 @@ async def health(_: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "oreums_detail": len(all_oreums()), "data_levels": data_counts(), "oreums_total": len(every_oreum()),
                          "checked_on": checked_on(), "kma_key": bool(os.environ.get("KMA_SERVICE_KEY")),
                          "ndvi_api": vegetation.configured(),
+                         "kakao_key": bool(os.environ.get("KAKAO_REST_API_KEY")),
                          "forest_key": bool(os.environ.get("FOREST_SERVICE_KEY") or os.environ.get("KMA_SERVICE_KEY"))})
 
 

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from . import alerts, fire, plan, vegetation, weather
+from . import alerts, fire, places, plan, vegetation, weather
 from .access import check_access
 from .data import KST, all_oreums, config, drive_minutes, find_oreum, require_detail
 
@@ -98,7 +98,7 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         raise ValueError("지역은 '동부', '서부', '서남부', '북부'(제주시 시내권), '남부'(서귀포 시내권), '전체' 중 하나로 입력하세요.")
     if fitness not in config()["fitness_multiplier"]:
         raise ValueError("체력은 '초보', '보통', '숙련' 중 하나로 입력하세요.")
-    origin = require_detail(find_oreum(near)) if near else None
+    origin = places.resolve(near) if near else None
     limit = max(1, min(limit, 5))
 
     candidates, excluded = [], []
@@ -216,12 +216,15 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
             elif goal == "free" and _mins(p["timeline"][-1]["time"]) > _mins(p["sun"]["sunset"]):
                 add(-5, f"일몰({p['sun']['sunset']}) 뒤 하산")
             if origin:
-                dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
+                dm = drive_minutes(origin, o) if origin.get("id") != o["id"] else 0
                 add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
             item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"], "dark_walk_min": dark,
                     "course": p["course"], "difficulty": diff, "total_min": p["durations_min"]["total"],
                     "start": p["timeline"][1]["time"], "finish": p["timeline"][-1]["time"],
-                    "summary": o["summary"], "ndvi_id": o["ndvi_id"]}
+                    "summary": o["summary"], "ndvi_id": o["ndvi_id"],
+                    "map_url": places.map_link(o)}
+            if origin:
+                item["drive_min_from_origin"] = drive_minutes(origin, o) if origin.get("id") != o["id"] else 0
             if v is not None:
                 item["vegetation"] = {"ndvi": round(v, 3), "state": vegetation.describe(v)}
             if fr:
@@ -253,6 +256,8 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
     else:
         act = [f"{w['type']}{w['level']}" for w in alert_status["active"]]
         basis.append("기상특보 반영: " + (", ".join(sorted(set(act))) + " 발효 구역 제외" if act else "발효 중인 특보 없음"))
+    if origin:
+        basis.append(f"기준 위치: {origin['name']} ({origin['kind']} · {origin['source']}), 이동시간은 직선거리 기반 추정")
     fire_any = next(iter(fires.values()), None) if fires else None
     if not use_fire:
         basis.append("산불위험 반영: 안 함")

@@ -581,18 +581,15 @@
    "id": "getgeoli",
    "name": "갯거리오름",
    "aliases": [],
-   "address": "서귀포시 대포동",
-   "area": "남부",
-   "town": "서귀포시 대포동",
+   "address": "제주시 한림읍 명월리",
+   "area": "서부",
+   "town": "제주시 한림읍 명월리",
    "lat": 33.376663,
    "lon": 126.292931,
    "elevation_m": 253.5,
    "relative_height_m": 69.0,
    "ndvi_id": "getgeoli",
-   "tags": [
-    "바다 조망",
-    "조망"
-   ],
+   "tags": [],
    "summary": "비고 69m의 말굽형(서향) 화구를 지닌 화산체이다. 오름의 형세를 두고 개가 꼬리를 끌고 누워있는 모습과 같다고 하여 붙여진 명칭이다.",
    "courses": [
     {
@@ -606,6 +603,61 @@
      "estimate": true,
      "estimate_basis": "비고 69m 기준 추정",
      "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1889833",
+   "name": "갯거리오름(대포동)",
+   "aliases": [],
+   "address": "서귀포시 대포동",
+   "area": "남부",
+   "town": "서귀포시 대포동",
+   "lat": 33.3100812681,
+   "lon": 126.4578347739,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "조망"
+   ],
+   "summary": "갯거리오름은 도로변에 위치한 거린사슴 동측으로 이어져 있는 오름으로, 거린사슴과 가파른 고갯길을 사이에 두고 갈리어 있는 별개의 원추형 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
     }
    ],
    "access": {
@@ -627,8 +679,7 @@
     "verified": true
    },
    "sources": [
-    "한국관광공사 국문 관광정보(KorService2) contentId=1889833 (2026-12-07 수집)",
-    "https://www.data.go.kr/data/15096996/fileData.do"
+    "한국관광공사 국문 관광정보(KorService2) contentId=1889833 (2026-12-07 수집)"
    ],
    "data_level": "tour",
    "checked_on": "2026-12-07"
@@ -6537,9 +6588,9 @@
    "id": "cheona",
    "name": "천아오름",
    "aliases": [],
-   "address": "제주시 애월읍 산록서로 678-207",
+   "address": "제주시 한림읍 상대리",
    "area": "서부",
-   "town": "제주시 애월읍 산록서로",
+   "town": "제주시 한림읍 상대리",
    "lat": 33.404919,
    "lon": 126.298607,
    "elevation_m": 133.6,
@@ -6559,6 +6610,58 @@
      "estimate": true,
      "estimate_basis": "비고 49m 기준 추정",
      "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1895611",
+   "name": "천아오름(애월)",
+   "aliases": [],
+   "address": "제주시 애월읍 산록서로 678-207",
+   "area": "서부",
+   "town": "제주시 애월읍 산록서로",
+   "lat": 33.3956228393,
+   "lon": 126.4448101909,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [],
+   "summary": "어승생악 서쪽 지점 신엄공동목장 안에 위치한 오름으로, 남쪽 봉우리를 중심으로 북서쪽으로 패어있는 소규모 말굽형 화구를 이루고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
     }
    ],
    "access": {
@@ -6582,8 +6685,7 @@
     "verified": true
    },
    "sources": [
-    "한국관광공사 국문 관광정보(KorService2) contentId=1895611 (2026-12-07 수집)",
-    "https://www.data.go.kr/data/15096996/fileData.do"
+    "한국관광공사 국문 관광정보(KorService2) contentId=1895611 (2026-12-07 수집)"
    ],
    "data_level": "tour",
    "checked_on": "2026-12-07"

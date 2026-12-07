@@ -25,24 +25,38 @@ def test_city_mapping():
     assert fire.city_of(find_oreum("따라비")) == "서귀포시"
 
 
-@pytest.mark.parametrize("item,expected", [
-    ({"meanavg": "64", "maxi": "80"}, 64.0),
-    ({"d0": "30"}, 30.0),
-    ({"meanAvg": 88}, 88.0),
-])
-def test_parse_variants(item, expected):
-    body = {"response": {"body": {"items": {"item": [item]}}}}
-    assert fire.parse_items(body)["index"] == expected
+def _row(t, mean, d=(100, 0, 0, 0)):
+    return {"analdate": t, "meanavg": mean, "maxi": mean + 10, "mini": 4,
+            "d1": d[0], "d2": d[1], "d3": d[2], "d4": d[3], "area": "97,748"}
 
 
-def test_parse_unknown_fields_reports_keys():
-    body = {"response": {"body": {"items": {"item": {"foo": "1", "bar": "2"}}}}}
-    r = fire.parse_items(body)
-    assert r["index"] is None and r["fields_seen"] == ["bar", "foo"]
+BODY = {"response": {"body": {"items": {"item": [
+    _row("2026-12-07 19", 15), _row("2026-12-08 03", 70, (20, 30, 50, 0)), _row("2026-12-08 09", 40),
+    _row("2026-12-08 15", 55, (50, 50, 0, 0)), _row("2026-12-09 00", 20)]}}}}
+
+
+def test_parse_rows():
+    rows = fire.parse_items(BODY)
+    assert len(rows) == 5 and rows[0]["mean"] == 15 and rows[1]["share"] == [20, 30, 50, 0]
+
+
+def test_summarize_uses_daytime_peak():
+    s = fire.summarize_day(fire.parse_items(BODY), date(2026, 12, 8))
+    assert s["index"] == 55 and s["level"] == "다소높음" and s["peak_time"] == "15시"  # 03시 70은 밤이라 제외
+    assert s["area_share"]["다소높음"] == 50
+
+
+def test_summarize_missing_day():
+    assert fire.summarize_day(fire.parse_items(BODY), date(2026, 12, 12)) is None
+
+
+def test_summarize_falls_back_to_whole_day():
+    s = fire.summarize_day(fire.parse_items(BODY), date(2026, 12, 9))
+    assert s["index"] == 20
 
 
 def test_out_of_range_gives_season_only():
-    r = fire.get_fire_risk(find_oreum("새별"), date(2026, 12, 12), now=NOW)
+    r = fire.get_fire_risk(find_oreum("새별"), date(2026, 12, 13), now=NOW)
     assert r["available"] is False and r["fire_season"] and r["cautions"]
 
 

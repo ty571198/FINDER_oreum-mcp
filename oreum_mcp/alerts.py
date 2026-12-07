@@ -23,6 +23,10 @@ _cache: dict[str, tuple[float, dict]] = {}
 
 ZONES = ["제주도산지", "제주시중산간", "서귀포시중산간", "제주시서부", "제주시동부", "제주시북부",
          "서귀포시서부", "서귀포시동부", "서귀포시남부", "제주시(산지 제외)", "서귀포시(산지 제외)", "추자도", "제주도"]
+# 해상 구역명(육지 구역으로 잘못 읽지 않도록 먼저 걸러 냄)
+MARINE = ["제주도북부앞바다", "제주도동부앞바다", "제주도남부앞바다", "제주도서부앞바다", "제주도앞바다",
+          "제주도남쪽바깥먼바다", "제주도남동쪽안쪽먼바다", "제주도남서쪽안쪽먼바다", "남해서부서쪽먼바다"]
+MARINE_TYPES = ("풍랑", "폭풍해일")
 SEVERE = ("강풍", "호우", "대설", "태풍")  # 오름 탐방에 직접 위험한 특보
 MANAGED_KINDS = ("hours", "reservation", "paid")
 
@@ -82,9 +86,11 @@ def parse_status(body: dict) -> dict:
 def _zones_in(text: str) -> list[str]:
     """구역명을 긴 것부터 찾아 겹치지 않게 뽑는다('제주도산지' 안의 '제주도'는 제외)."""
     t = text.replace(" ", "")
+    # '제주도(제주도산지,추자도)'는 괄호 안 구역만 해당 — 바깥 '제주도'는 묶음 이름
+    t = re.sub(r"제주도\(", "(", t)
     taken = [False] * len(t)
     found = set()
-    for z in sorted(ZONES, key=len, reverse=True):
+    for z in sorted(MARINE + ZONES, key=len, reverse=True):
         zz = z.replace(" ", "")
         start = 0
         while (i := t.find(zz, start)) >= 0:
@@ -93,7 +99,7 @@ def _zones_in(text: str) -> list[str]:
                 for k in range(i, i + len(zz)):
                     taken[k] = True
             start = i + 1
-    return sorted(found)
+    return sorted(found - set(MARINE))
 
 
 def _parse_lines(text: str) -> list[dict]:
@@ -104,6 +110,8 @@ def _parse_lines(text: str) -> list[dict]:
         if not m:
             continue
         kind, level, rest = m.group(1).strip(), m.group(2), m.group(3)
+        if kind in MARINE_TYPES:
+            continue
         found = _zones_in(rest)
         if found:
             out.append({"type": kind, "level": "예비특보" if pre else level, "zones": found})

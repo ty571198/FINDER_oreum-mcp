@@ -1,5 +1,5 @@
 {
- "calls": 34,
+ "calls": 312,
  "log": [
   {
    "op": "areaBasedList2",
@@ -40,6 +40,44 @@
    "total": 9
   },
   {
+   "op": "areaBasedList2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "lDongRegnCd": 50,
+    "contentTypeId": 12,
+    "cat1": "A01",
+    "cat2": "A0101",
+    "cat3": "A01010400"
+   },
+   "ok": true,
+   "count": 9,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 9
+  },
+  {
+   "op": "areaBasedList2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "lDongRegnCd": 50,
+    "contentTypeId": 12,
+    "lclsSystm1": "NA",
+    "lclsSystm2": "NA01",
+    "lclsSystm3": "NA010100"
+   },
+   "ok": true,
+   "count": 91,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 91
+  },
+  {
    "op": "searchKeyword2",
    "params": {
     "numOfRows": 100,
@@ -55,6 +93,23 @@
     "resultMsg": "OK"
    },
    "total": 8
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "keyword": "오름",
+    "lDongRegnCd": 50,
+    "contentTypeId": 12
+   },
+   "ok": true,
+   "count": 67,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 67
   },
   {
    "op": "searchKeyword2",
@@ -78,6 +133,23 @@
    "params": {
     "numOfRows": 100,
     "pageNo": 1,
+    "keyword": "봉",
+    "lDongRegnCd": 50,
+    "contentTypeId": 12
+   },
+   "ok": true,
+   "count": 22,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 22
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
     "keyword": "악",
     "areaCode": 39,
     "contentTypeId": 12
@@ -89,6 +161,23 @@
     "resultMsg": "OK"
    },
    "total": 0
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "keyword": "악",
+    "lDongRegnCd": 50,
+    "contentTypeId": 12
+   },
+   "ok": true,
+   "count": 9,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 9
   },
   {
    "op": "searchKeyword2",
@@ -112,6 +201,23 @@
    "params": {
     "numOfRows": 100,
     "pageNo": 1,
+    "keyword": "굼부리",
+    "lDongRegnCd": 50,
+    "contentTypeId": 12
+   },
+   "ok": true,
+   "count": 1,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 1
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
     "keyword": "산",
     "areaCode": 39,
     "contentTypeId": 12
@@ -123,6 +229,39 @@
     "resultMsg": "OK"
    },
    "total": 2
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "keyword": "산",
+    "lDongRegnCd": 50,
+    "contentTypeId": 12
+   },
+   "ok": true,
+   "count": 54,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 54
+  },
+  {
+   "op": "searchKeyword2",
+   "params": {
+    "numOfRows": 100,
+    "pageNo": 1,
+    "keyword": "오름",
+    "contentTypeId": 12
+   },
+   "ok": true,
+   "count": 72,
+   "header": {
+    "resultCode": "0000",
+    "resultMsg": "OK"
+   },
+   "total": 72
   },
   {
    "op": "detailIntro2",
@@ -311,7 +450,7 @@
   {
    "op": "detailIntro2",
    "params": {
-    "contentId": "127055",
+    "contentId": "1884191",
     "contentTypeId": 12
    },
    "ok": true
@@ -319,14 +458,152 @@
   {
    "op": "detailCommon2",
    "params": {
-    "contentId": "127055"
+    "contentId": "1884191"
    },
    "ok": true
   },
   {
    "op": "detailInfo2",
    "params": {
-    "contentId": "127055",
+    "contentId": "1884191",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1884505",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1884505"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1884505",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1884521",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1884521"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1884521",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1885746",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1885746"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1885746",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1885754",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1885754"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1885754",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1887368",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1887368"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1887368",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailIntro2",
+   "params": {
+    "contentId": "1887493",
+    "contentTypeId": 12
+   },
+   "ok": true
+  },
+  {
+   "op": "detailCommon2",
+   "params": {
+    "contentId": "1887493"
+   },
+   "ok": true
+  },
+  {
+   "op": "detailInfo2",
+   "params": {
+    "contentId": "1887493",
     "contentTypeId": 12
    },
    "ok": true

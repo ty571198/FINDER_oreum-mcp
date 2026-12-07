@@ -1,0 +1,7034 @@
+{
+ "checked_on": "2026-12-07",
+ "note": "운영 정보는 한국관광공사 관광정보, 위치·높이는 제주도 공식 오름 요약 데이터 기준. 소요시간은 비고 높이로 추정.",
+ "oreums": [
+  {
+   "id": "gama",
+   "name": "가마오름",
+   "aliases": [],
+   "address": "제주시 한경면 청수리",
+   "area": "서부",
+   "town": "제주시 한경면 청수리",
+   "lat": 33.305321,
+   "lon": 126.246628,
+   "elevation_m": 140.5,
+   "relative_height_m": 51.0,
+   "ndvi_id": "gama",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 51m 말굽형(북동향) 화구를 지닌 화산체. 일제시대 일본군이 주둔했던 곳으로 현재도 인공적으로 파인 수직굴이 존재한다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 51m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 출입이 제한되거나 통제되므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 출입이 제한되거나 통제되므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1884191 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1884505",
+   "name": "가문이오름",
+   "aliases": [
+    "감은이오름"
+   ],
+   "address": "서귀포시 표선면 가시리 산158-2",
+   "area": "동부",
+   "town": "서귀포시 표선면 가시리",
+   "lat": 33.4018,
+   "lon": 126.6876,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "가문이오름은 제주특별자치도 제주시 구좌읍 송당리에 있는 봉우리이며, 성불오름 바로 서쪽에 나지막하게 자리한 오름을 이른다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "서귀포종합관광안내소 064-732-1330",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1884505 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1884521",
+   "name": "가새기오름",
+   "aliases": [],
+   "address": "제주시 오라삼동",
+   "area": "북부",
+   "town": "제주시 오라삼동",
+   "lat": 33.48934,
+   "lon": 126.50385,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길"
+   ],
+   "summary": "가새기오름은 오라동 연미마을 북서쪽에 가로누운 자그마한 화구 없는 원추형 화산체로서, 남북으로 긴 등성이에 해송이 우거져 숲을 이루고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1884521 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gase",
+   "name": "가세오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 녹산로 554",
+   "area": "동부",
+   "town": "서귀포시 표선면 녹산로",
+   "lat": 33.331295,
+   "lon": 126.78109,
+   "elevation_m": 200.5,
+   "relative_height_m": 101.0,
+   "ndvi_id": "gase",
+   "tags": [
+    "조망"
+   ],
+   "summary": "비고 101m의 말굽형(남서향) 화구를 지닌 화산체이다. 오름의 형세가 가세(가위)를 닮았다고 해서 붙여진 명칭이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 101m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-787-3307",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1885746 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gasi",
+   "name": "가시오름",
+   "aliases": [],
+   "address": "서귀포시 대정읍 동일리 1706",
+   "area": "서남부",
+   "town": "서귀포시 대정읍 동일리",
+   "lat": 33.247208,
+   "lon": 126.243866,
+   "elevation_m": 106.0,
+   "relative_height_m": 77.0,
+   "ndvi_id": "gasi",
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "비고 77m의 말굽형(남서향) 화구를 지닌 화산체이다. 오름사면에 가시나무가 많이 자생하여 붙여진 명칭이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 77m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "대정읍사무소 064-760-4051",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1885754 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1887368",
+   "name": "각시바위오름",
+   "aliases": [],
+   "address": "서귀포시 호근동",
+   "area": "남부",
+   "town": "서귀포시 호근동",
+   "lat": 33.277699,
+   "lon": 126.525981,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "분화구",
+    "숲길",
+    "조망"
+   ],
+   "summary": "각시바위오름은 기생화산으로 분화구의 형태는 원추형이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "064-710-6032",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1887368 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gamnang",
+   "name": "감낭오름",
+   "aliases": [],
+   "address": "서귀포시 안덕면 동광리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 동광리",
+   "lat": 33.324684,
+   "lon": 126.350502,
+   "elevation_m": 439.8,
+   "relative_height_m": 45.0,
+   "ndvi_id": "gamnang",
+   "tags": [
+    "숲길",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "비고 45m의 말굽형 화구를 지닌 화산체. 지금은 아니지만. 이전에 오름 주변에 감나무가 많아 지어진 명칭이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 45m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-760-4351",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1887493 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gabseon-i",
+   "name": "갑선이오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 가시리",
+   "area": "동부",
+   "town": "서귀포시 표선면 가시리",
+   "lat": 33.359951,
+   "lon": 126.781845,
+   "elevation_m": 188.2,
+   "relative_height_m": 83.0,
+   "ndvi_id": "gabseon-i",
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "비고 83m의 말굽형 화구를 지닌 화산체이다. 껍질을 미처 벗지 못한 매미의 굼벵이와 그 모습이 닮아 붙여진 명칭이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 83m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1887866 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gae",
+   "name": "개오름",
+   "aliases": [
+    "개오름(성읍)"
+   ],
+   "address": "서귀포시 표선면 성읍이리로57번길 162",
+   "area": "동부",
+   "town": "서귀포시 표선면 성읍이리로57번길",
+   "lat": 33.423016,
+   "lon": 126.772675,
+   "elevation_m": 344.7,
+   "relative_height_m": 130.0,
+   "ndvi_id": "gae",
+   "tags": [
+    "숲길",
+    "조망"
+   ],
+   "summary": "비고 130m의 원추형 화구를 지닌 화산체이다. 전망권이 괜찮은 편이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 130m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open_limited",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "상시 개방※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1887873 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1889809",
+   "name": "개오리오름",
+   "aliases": [],
+   "address": "제주시 봉개동",
+   "area": "북부",
+   "town": "제주시 봉개동",
+   "lat": 33.4262,
+   "lon": 126.6125,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길"
+   ],
+   "summary": "개오리오름은 제주시 조랑말 목장 동쪽의 방송중계탑이 설치되어 있는 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1889809 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "getgeoli",
+   "name": "갯거리오름",
+   "aliases": [],
+   "address": "서귀포시 대포동",
+   "area": "남부",
+   "town": "서귀포시 대포동",
+   "lat": 33.376663,
+   "lon": 126.292931,
+   "elevation_m": 253.5,
+   "relative_height_m": 69.0,
+   "ndvi_id": "getgeoli",
+   "tags": [
+    "바다 조망",
+    "조망"
+   ],
+   "summary": "비고 69m의 말굽형(서향) 화구를 지닌 화산체이다. 오름의 형세를 두고 개가 꼬리를 끌고 누워있는 모습과 같다고 하여 붙여진 명칭이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 69m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방※ 자세한 사항은 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "서귀포종합관광안내소 064-732-1330",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1889833 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1890152",
+   "name": "거린사슴",
+   "aliases": [],
+   "address": "서귀포시 대포동 산 2-1",
+   "area": "남부",
+   "town": "서귀포시 대포동 산",
+   "lat": 33.3102,
+   "lon": 126.4539,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "분화구",
+    "숲길",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "거린사슴은 기생화산으로 분화구는 서쪽으로 벌어진 말굽형의 형태이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1890152 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "geolin",
+   "name": "거린오름",
+   "aliases": [],
+   "address": "서귀포시 안덕면 동광리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 동광리",
+   "lat": 33.304913,
+   "lon": 126.332619,
+   "elevation_m": 298.0,
+   "relative_height_m": 68.0,
+   "ndvi_id": "geolin",
+   "tags": [],
+   "summary": "비고 68m의 원추형 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 68m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1918646",
+   "name": "거슨새미오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.4521,
+   "lon": 126.761,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길",
+    "한라산 조망"
+   ],
+   "summary": "거슨세미오름은 제주시 구좌읍 대천동 사거리에서 송당을 잇는 비자림로에 위치해 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-728-7743",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918646 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "geoseunsemi",
+   "name": "거슨세미",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.450577,
+   "lon": 126.759544,
+   "elevation_m": 380.0,
+   "relative_height_m": 125.0,
+   "ndvi_id": "geoseunsemi",
+   "tags": [
+    "억새"
+   ],
+   "summary": "비고 125m의 말굽형(서향) 형태의 오름. 늦가을 은빛 물결의 억새 경관을 볼 수 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 125m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "geolli",
+   "name": "걸리오름",
+   "aliases": [],
+   "address": "서귀포시 성산읍 신풍리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 신풍리",
+   "lat": 33.376331,
+   "lon": 126.815575,
+   "elevation_m": 123.8,
+   "relative_height_m": 14.0,
+   "ndvi_id": "geolli",
+   "tags": [
+    "산책로 정비"
+   ],
+   "summary": "비고가 14m 밖에 되지 않는 화산체로 오름이라 부르기 어렵지만. 산책로 정비는 잘 되어있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 10,
+     "total_min": 25,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 14m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1918965",
+   "name": "걸서악",
+   "aliases": [
+    "걸세오름"
+   ],
+   "address": "서귀포시 남원읍 하례리 산 127-2",
+   "area": "동부",
+   "town": "서귀포시 남원읍 하례리",
+   "lat": 33.282155,
+   "lon": 126.619945,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "조망"
+   ],
+   "summary": "걸서악(걸세오름)은 산 모양이 마치 문을 걸어 잠그는 걸세(걸쇠) 모양으로 생겼다 하여 걸세오름이라 하고, 오름이 일대가 마치 살쾡이와 닮았다 하여 연유한 이름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": null,
+    "phone": "제주관광정보센터 064-740-6000\n제주시청 녹색환경과 064-728-3123",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918965 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gogeunsan",
+   "name": "고근산",
+   "aliases": [],
+   "address": "서귀포시 서호동",
+   "area": "남부",
+   "town": "서귀포시 서호동",
+   "lat": 33.268082,
+   "lon": 126.514198,
+   "elevation_m": 396.0,
+   "relative_height_m": 171.0,
+   "ndvi_id": "gogeunsan",
+   "tags": [
+    "바다 조망",
+    "분화구",
+    "숲길",
+    "억새",
+    "올레길",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "비고 171m의 원형 화구를 지닌 화산체이다. 제주 올레 7-1코스 중간 지점 위치해 있다. 억새 군락을 이루고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 30,
+     "total_min": 60,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 171m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open_limited",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 출입이 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "상시 개방※ 일부 출입이 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-760-3031",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=127051 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2819599",
+   "name": "고배기동산",
+   "aliases": [],
+   "address": "서귀포시 안덕면 광평리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 광평리",
+   "lat": 33.3307998722,
+   "lon": 126.381699714,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "한라산 조망"
+   ],
+   "summary": "서귀포 안덕면 광평리에 위치한 고배기 동산은 제주 4·3 사건 당시 사라졌던 광평리 마을을 1955년 재건하면서 한라산 아래 첫 마을 사람들에게 삶의 터를 내어준 자연에 감사하는 마음을 담아 만든 숲이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2819599 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1918950",
+   "name": "괴오름",
+   "aliases": [],
+   "address": "제주시 애월읍 봉성리 산41",
+   "area": "서부",
+   "town": "제주시 애월읍 봉성리",
+   "lat": 33.3575,
+   "lon": 126.3731,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "괴오름은 제주시 애월읍 봉성리에 위치한 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918950 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1918984",
+   "name": "구두리오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 가시리",
+   "area": "동부",
+   "town": "서귀포시 표선면 가시리",
+   "lat": 33.4098,
+   "lon": 126.6882,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "구두리오름은 가시리와 교래리의 경계에 있는 오름으로, 한자어로 구두리(九斗里)로 쓰이며, 구돌악(狗乭岳)으로도 표기하는데, 모양새가 개(狗)의 머리와 비슷하여 구두악이란 이름이 붙었다고도 한다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918984 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gunsan",
+   "name": "군산오름",
+   "aliases": [
+    "군산"
+   ],
+   "address": "서귀포시 안덕면 창천리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 창천리",
+   "lat": 33.251938,
+   "lon": 126.370857,
+   "elevation_m": 334.0,
+   "relative_height_m": 280.0,
+   "ndvi_id": "gunsan",
+   "tags": [
+    "바다 조망",
+    "올레길",
+    "일출",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "비고 280m의 원추형(라바돔) 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 45,
+     "total_min": 85,
+     "difficulty": "상",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 280m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능 (군산오름주차장)",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1945768 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "gungdaeak",
+   "name": "궁대악",
+   "aliases": [],
+   "address": "서귀포시 성산읍 수산리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 수산리",
+   "lat": 33.435707,
+   "lon": 126.823044,
+   "elevation_m": 238.8,
+   "relative_height_m": 54.0,
+   "ndvi_id": "gungdaeak",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 54m의 복합형 화구를 지닌 화산체이다. 전 사면을 따라 삼나무와 소나무가 숲을 이루고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 54m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2765234",
+   "name": "궷물오름",
+   "aliases": [],
+   "address": "제주시 애월읍 유수암리",
+   "area": "서부",
+   "town": "제주시 애월읍 유수암리",
+   "lat": 33.3970759047,
+   "lon": 126.4074985985,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "산책로 정비",
+    "억새"
+   ],
+   "summary": "제주시 애월읍 유수암리에 있는 궷물오름은 산이 높지 않고 둘러보는 게 오랜 시간이 걸리지도 않아 가벼운 마음으로 걸을 수 있는 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2765234 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "geuglak",
+   "name": "극락오름",
+   "aliases": [],
+   "address": "제주시 애월읍 고성리",
+   "area": "서부",
+   "town": "제주시 애월읍 고성리",
+   "lat": 33.436234,
+   "lon": 126.414978,
+   "elevation_m": 313.5,
+   "relative_height_m": 64.0,
+   "ndvi_id": "geuglak",
+   "tags": [],
+   "summary": "비고 64m의 말굽형(북서향) 화구를 가진 화산체이다. 정상 부근을 비롯해 사면에 걸쳐 소나무가 군락을 이룬다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 64m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "namsanbong",
+   "name": "남산봉",
+   "aliases": [],
+   "address": "서귀포시 성산읍 신풍리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 신풍리",
+   "lat": 33.384289,
+   "lon": 126.810814,
+   "elevation_m": 178.8,
+   "relative_height_m": 54.0,
+   "ndvi_id": "namsanbong",
+   "tags": [
+    "봉수대"
+   ],
+   "summary": "비고 54m의 원형 화구를 지닌 화산체이다. 과거 오름 정상에 봉수대가 있었고 아직도 봉수대 터 자리가 뚜렷하게 남아있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 54m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "nangkki",
+   "name": "낭끼오름",
+   "aliases": [],
+   "address": "서귀포시 성산읍 수산리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 수산리",
+   "lat": 33.435303,
+   "lon": 126.841972,
+   "elevation_m": 185.1,
+   "relative_height_m": 40.0,
+   "ndvi_id": "nangkki",
+   "tags": [
+    "조망"
+   ],
+   "summary": "비고 40m의 원형 화구를 지닌 화산체이다. 정상에 전망대가 있으며 비고가 낮아 오르는데 큰 어려움이 없고. 전망도 좋은 편이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 40m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "neoksiak",
+   "name": "넉시악",
+   "aliases": [],
+   "address": "서귀포시 남원읍 의귀리",
+   "area": "동부",
+   "town": "서귀포시 남원읍 의귀리",
+   "lat": 33.305565,
+   "lon": 126.7146,
+   "elevation_m": 146.2,
+   "relative_height_m": 56.0,
+   "ndvi_id": "neoksiak",
+   "tags": [
+    "산책로 정비",
+    "숲길"
+   ],
+   "summary": "비고 56m의 말굽형 화구를 지닌 화산체이다. 기슭 아래와 주변이 밀감밭으로 개간되었지만 산책로를 따라 깊은 숲을 이루고 있어 탐방하기 좋다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 56m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "nopeun",
+   "name": "높은오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.457088,
+   "lon": 126.792419,
+   "elevation_m": 405.3,
+   "relative_height_m": 175.0,
+   "ndvi_id": "nopeun",
+   "tags": [
+    "분화구",
+    "조망"
+   ],
+   "summary": "비고 175m의 오름. 주변 일대에서 유일하게 고도가 400m 이상되는 오름이다. 넓은 원형의 분화구와 둘레가 500m에 달한다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 30,
+     "total_min": 60,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 175m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1965800 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2740127",
+   "name": "느지리오름",
+   "aliases": [],
+   "address": "제주시 한림읍 봉수대길 5",
+   "area": "서부",
+   "town": "제주시 한림읍 봉수대길",
+   "lat": 33.3659,
+   "lon": 126.2615,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "봉수대",
+    "분화구",
+    "숲길",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "느지리오름은 어린이나 어르신들도 가볍게 오를 수 있는 오름으로, 상명리의 옛 이름인 느지리에서 유래된 이름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2740127 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "neubseoli",
+   "name": "늡서리",
+   "aliases": [],
+   "address": "제주시 조천읍 교래리",
+   "area": "동부",
+   "town": "제주시 조천읍 교래리",
+   "lat": 33.441711,
+   "lon": 126.66494,
+   "elevation_m": 488.9,
+   "relative_height_m": 59.0,
+   "ndvi_id": "neubseoli",
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "비고 59m. 말굽형(북동향)형태의 오름. 분화구 외부 경사진 곳에 자연림이 무성하게 숲을 이루고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 59m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dansan",
+   "name": "단산",
+   "aliases": [],
+   "address": "서귀포시 대정읍 인성리",
+   "area": "서남부",
+   "town": "서귀포시 대정읍 인성리",
+   "lat": 33.243938,
+   "lon": 126.288719,
+   "elevation_m": 158.0,
+   "relative_height_m": 113.0,
+   "ndvi_id": "dansan",
+   "tags": [],
+   "summary": "비고 113m의 원추형 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 113m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dalsanbong",
+   "name": "달산봉",
+   "aliases": [],
+   "address": "서귀포시 표선면 하천리",
+   "area": "동부",
+   "town": "서귀포시 표선면 하천리",
+   "lat": 33.345638,
+   "lon": 126.832405,
+   "elevation_m": 136.5,
+   "relative_height_m": 87.0,
+   "ndvi_id": "dalsanbong",
+   "tags": [],
+   "summary": "비고 87m의 말굽형(동향) 화구를 지닌 화산체이다. 산 체는 세 개의 봉우리가 능선으로 연결되어 길게 누워있는 형태이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 87m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dangsanbong",
+   "name": "당산봉",
+   "aliases": [],
+   "address": "제주시 한경면 고산리",
+   "area": "서부",
+   "town": "제주시 한경면 고산리",
+   "lat": 33.308826,
+   "lon": 126.172981,
+   "elevation_m": 148.0,
+   "relative_height_m": 118.0,
+   "ndvi_id": "dangsanbong",
+   "tags": [
+    "바다 조망",
+    "올레길",
+    "조망"
+   ],
+   "summary": "비고 118m의 복합형 화구를 지닌 화산체이다. 동남쪽 사면은 둥그스름하면서 가파르고. 곳곳에 암층이 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 118m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 출입 통제 구역이 있어 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 출입 통제 구역이 있어 방문 시 전화문의 요망",
+    "restdate_text": "※ 출입 통제 구역이 있어 방문 시 전화문의 요망",
+    "parking": "불가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2704703 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dang",
+   "name": "당오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.468353,
+   "lon": 126.777916,
+   "elevation_m": 274.1,
+   "relative_height_m": 69.0,
+   "ndvi_id": "dang",
+   "tags": [],
+   "summary": "비고 69m의 오름. 말굽형 화구를 지닌 화산체이다. 전체적으로 나직하고 둥그스름한 몸집의 모양이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 69m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "daebyeongak",
+   "name": "대병악",
+   "aliases": [],
+   "address": "서귀포시 안덕면 상창리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 상창리",
+   "lat": 33.306248,
+   "lon": 126.367577,
+   "elevation_m": 491.9,
+   "relative_height_m": 132.0,
+   "ndvi_id": "daebyeongak",
+   "tags": [],
+   "summary": "비고 132m의 말굽형 화구를 지닌 화산체이다. 소병악과 나란히 위치해있고 크기에 따라 대. 소병악이라 명칭되었다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 132m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "daesusanbong",
+   "name": "대수산봉",
+   "aliases": [],
+   "address": "서귀포시 성산읍 서성일로1168번길 89-17",
+   "area": "동부",
+   "town": "서귀포시 성산읍 서성일로1168번길",
+   "lat": 33.438522,
+   "lon": 126.902069,
+   "elevation_m": 137.3,
+   "relative_height_m": 97.0,
+   "ndvi_id": "daesusanbong",
+   "tags": [
+    "봉수대",
+    "분화구",
+    "숲길"
+   ],
+   "summary": "비고 97m의 원형 화구를 지닌 화산체이다. 과거 봉수대 흔적이 어렴풋이 남아있다. 산정부를 제외한 전 사면이 삼나무와 해송으로 숲을 이룬다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 97m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=3559716 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "daewangsan",
+   "name": "대왕산",
+   "aliases": [],
+   "address": "서귀포시 성산읍 수산리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 수산리",
+   "lat": 33.455917,
+   "lon": 126.872673,
+   "elevation_m": 157.6,
+   "relative_height_m": 83.0,
+   "ndvi_id": "daewangsan",
+   "tags": [],
+   "summary": "비고 83m의 말굽형(북서향) 화구를 지닌 화산체이다. 오름 사면으로 연결된 형세가 왕(王)자 형으로 생겼다하여 붙여진 명칭이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 83m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1928430",
+   "name": "도너리오름",
+   "aliases": [],
+   "address": "서귀포시 안덕면 한창로 775",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 한창로",
+   "lat": 33.3243694814,
+   "lon": 126.3320768718,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "안덕면 동광리와 한림읍 금악리의 경계에 걸쳐져 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "closed",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [
+     {
+      "reason": "자연휴식년제(전 구역 출입 금지, 무단 출입 시 과태료 최대 200만원)",
+      "until": "2026-12-31",
+      "source": "https://www.seoul.co.kr/news/society/enviroment/2024/12/26/20241226500035"
+     }
+    ],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1928430 (2026-12-07 수집)",
+    "https://www.seoul.co.kr/news/society/enviroment/2024/12/26/20241226500035"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2738665",
+   "name": "도두봉",
+   "aliases": [],
+   "address": "제주시 도두항길 4-17 (도두일동)",
+   "area": "북부",
+   "town": "제주시 도두항길 4-17",
+   "lat": 33.5082,
+   "lon": 126.4688,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "숲길"
+   ],
+   "summary": "도두봉은 제주공항 북쪽 도두동 해안가에 있는 오름으로, 경사가 완만하여 오르기 쉬운 편에 속한다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 상황에 따라 출입이 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 상황에 따라 출입이 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2738665 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1899959",
+   "name": "도리미오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.4287,
+   "lon": 126.7665,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "도리미오름은 비치미오름과 자락을 맞대어 이어진 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1899959 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "docheong",
+   "name": "도청오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 표선리",
+   "area": "동부",
+   "town": "서귀포시 표선면 표선리",
+   "lat": 33.315445,
+   "lon": 126.814339,
+   "elevation_m": 136.7,
+   "relative_height_m": 70.0,
+   "ndvi_id": "docheong",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 70m의 말굽형(남동향) 화구를 지닌 화산체이다. 전 사면에 걸쳐 소나무를 비롯한 잡목들이 깊은 숲을 이루고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 70m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dokjabong",
+   "name": "독자봉",
+   "aliases": [],
+   "address": "서귀포시 성산읍 신산리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 신산리",
+   "lat": 33.387119,
+   "lon": 126.854477,
+   "elevation_m": 159.3,
+   "relative_height_m": 79.0,
+   "ndvi_id": "dokjabong",
+   "tags": [
+    "봉수대",
+    "올레길"
+   ],
+   "summary": "비고 79m의 말굽형(남동향) 화구를 지닌 화산체이다. 정상부 한 쪽에 봉수대 터가 남아있다. 제주올레 3코스를 지난다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 79m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dombae",
+   "name": "돔배오름",
+   "aliases": [],
+   "address": "제주시 조천읍 교래리",
+   "area": "동부",
+   "town": "제주시 조천읍 교래리",
+   "lat": 33.429062,
+   "lon": 126.668571,
+   "elevation_m": 466.0,
+   "relative_height_m": 36.0,
+   "ndvi_id": "dombae",
+   "tags": [],
+   "summary": "비고 36m. 원형 화구를 가진 화산체. 돔배는 제주 방언으로 도마를 말하는데 오름 모양새가 도마의 모양과 닮아 명칭되었다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 36m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1890177",
+   "name": "동검은이오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 종달리 산70",
+   "area": "동부",
+   "town": "제주시 구좌읍 종달리",
+   "lat": 33.4494,
+   "lon": 126.8047,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [],
+   "summary": "제주시 구좌읍 종달리에 있는 동검은이오름은 동거문오름, 동거문이오름, 거미오름으로도 불린다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1890177 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dot",
+   "name": "돛오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.48107138,
+   "lon": 126.8015166,
+   "elevation_m": 284.2,
+   "relative_height_m": 129.0,
+   "ndvi_id": "dot",
+   "tags": [],
+   "summary": "비고 129m의 원형 화구를 지닌 화산체이다. 비자림 서남쪽으로 이어져 있으며 천연기념물 제374호로서 비자나무 대군락을 이룬다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 129m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dusanbong",
+   "name": "두산봉",
+   "aliases": [],
+   "address": "서귀포시 성산읍 시흥리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 시흥리",
+   "lat": 33.481148,
+   "lon": 126.885353,
+   "elevation_m": 126.5,
+   "relative_height_m": 101.0,
+   "ndvi_id": "dusanbong",
+   "tags": [
+    "분화구",
+    "숲길",
+    "억새"
+   ],
+   "summary": "비고 101m의 복합형 화구를 지닌 화산체이다. 이중식 화산체. 동남사면에 이르는 화구륜은 침식되어 절벽을 이루고. 북서쪽 사면에는 풀밭이 평지를 이룬다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 101m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open_limited",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 오름은 사유지로, 출입이 제한되거나 통제될 수 있으므로 오름 방문 시 전화 문의 요망"
+    ],
+    "usetime_text": "상시 개방※ 일부 오름은 사유지로, 출입이 제한되거나 통제될 수 있으므로 오름 방문 시 전화 문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "시흥리사무소 064-782-3180\n제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=3057219 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "dunjibong",
+   "name": "둔지봉",
+   "aliases": [],
+   "address": "제주시 구좌읍 한동리",
+   "area": "동부",
+   "town": "제주시 구좌읍 한동리",
+   "lat": 33.502773,
+   "lon": 126.795341,
+   "elevation_m": 282.2,
+   "relative_height_m": 152.0,
+   "ndvi_id": "dunjibong",
+   "tags": [
+    "숲길",
+    "억새",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "비고 152m의 말굽형(남향) 화구를 가진 화산체이다. 소나무. 삼나무. 편백나무 군락으로 이루어져 있으며 해송과 억새 또한 넓게 분포되어 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 30,
+     "total_min": 60,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 152m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1933208 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1890872",
+   "name": "뒤굽은이오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리 산38",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.4792,
+   "lon": 126.7671,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길",
+    "조망"
+   ],
+   "summary": "뒤꾸부니오름, 후곡악(後曲岳) 등 여러 별칭이 있는 뒤굽은이오름은 뒷부분이 구부러진 오름이라는 데에서 유래했다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open_limited",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "상시 개방※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1890872 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "myeongwol",
+   "name": "명월오름",
+   "aliases": [],
+   "address": "제주시 한림읍 명월리",
+   "area": "서부",
+   "town": "제주시 한림읍 명월리",
+   "lat": 33.382324,
+   "lon": 126.279259,
+   "elevation_m": 148.5,
+   "relative_height_m": 39.0,
+   "ndvi_id": "myeongwol",
+   "tags": [],
+   "summary": "비고 39m의 말굽형 화산체. 애초에 산체가 낮고. 세월이 흘러 개간과 변화로 인해 아쉽지만 오름으로서의 매력은 낮다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 39m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "moguli",
+   "name": "모구리오름",
+   "aliases": [],
+   "address": "서귀포시 성산읍 난산리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 난산리",
+   "lat": 33.408043,
+   "lon": 126.8284,
+   "elevation_m": 232.0,
+   "relative_height_m": 82.0,
+   "ndvi_id": "moguli",
+   "tags": [
+    "분화구",
+    "산책로 정비",
+    "숲길"
+   ],
+   "summary": "비고 82m의 말굽형(남동향) 화구를 지닌 화산체이다. 어미 개가 새-끼를 껴안은 모습이라 해서 모구리라 명칭되었다. 굼부리 중심에 다시 알오름이라는 새-끼오름이 자리하고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 82m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 출입이 제한되거나 통제되므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 출입이 제한되거나 통제되므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1926601 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "moji",
+   "name": "모지오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 성읍리",
+   "area": "동부",
+   "town": "서귀포시 표선면 성읍리",
+   "lat": 33.393829,
+   "lon": 126.767769,
+   "elevation_m": 305.8,
+   "relative_height_m": 86.0,
+   "ndvi_id": "moji",
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "비고 86m의 말굽형 화산체이다. 굼부리안에 알오름이 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 86m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-760-2913",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1928045 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "myosanbong",
+   "name": "묘산봉",
+   "aliases": [],
+   "address": "제주시 구좌읍 서김녕리",
+   "area": "동부",
+   "town": "제주시 구좌읍 서김녕리",
+   "lat": 33.543922,
+   "lon": 126.744804,
+   "elevation_m": 116.3,
+   "relative_height_m": 81.0,
+   "ndvi_id": "myosanbong",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 81m의 말굽형 화구를 지닌 화산체. 전 사면에 소나무를 비롯한 잡목들이 빽빽히 숲을 이룬다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 81m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "muak",
+   "name": "무악",
+   "aliases": [
+    "무악(개오름)"
+   ],
+   "address": "서귀포시 안덕면 상천리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 상천리",
+   "lat": 33.315536,
+   "lon": 126.369118,
+   "elevation_m": 496.1,
+   "relative_height_m": 126.0,
+   "ndvi_id": "muak",
+   "tags": [],
+   "summary": "비고 126m의 오름. 오름 모양이 개가 누워있는 모습과 비슷하다하여 개오름이라고도 불린다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 126m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2433925",
+   "name": "물영아리오름",
+   "aliases": [],
+   "address": "서귀포시 남원읍 태수로 552",
+   "area": "동부",
+   "town": "서귀포시 남원읍 태수로",
+   "lat": 33.3268525509,
+   "lon": 126.716996389,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "물영아리는 신령스러운 산이란 뜻이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000 \n물영아리오름 064-728-6200",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2433925 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2765223",
+   "name": "미악산",
+   "aliases": [],
+   "address": "서귀포시 인정오름로 387-63",
+   "area": "남부",
+   "town": "서귀포시 인정오름로 387-63",
+   "lat": 33.3005644659,
+   "lon": 126.5542065975,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "미악산은 한라산과 서귀포 시내권을 함께 조망할 수 있는 제주오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-760-4701",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2765223 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "banong",
+   "name": "바농오름",
+   "aliases": [],
+   "address": "제주시 조천읍 교래리",
+   "area": "동부",
+   "town": "제주시 조천읍 교래리",
+   "lat": 33.45377549,
+   "lon": 126.6538018,
+   "elevation_m": 552.1,
+   "relative_height_m": 142.0,
+   "ndvi_id": "banong",
+   "tags": [],
+   "summary": "비고 142m의 복합형 화구를 지닌 화산체이다. 바농은 바늘의 제주 방언을 말하며 과거 오름 주변에 유난히 가시덤불이 많아 명칭되었다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 142m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1933217",
+   "name": "바늘오름",
+   "aliases": [],
+   "address": "제주시 조천읍 교래리",
+   "area": "동부",
+   "town": "제주시 조천읍 교래리",
+   "lat": 33.453675,
+   "lon": 126.653999,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "억새",
+    "한라산 조망"
+   ],
+   "summary": "제주시 조천읍 교래리에 위치한 이 오름은 주변에 가시덤불이 많아 바늘오름 또는 제주 사투리로 바늘을 이르는 바농오름이라고도 한다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1933217 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2765227",
+   "name": "바리메오름",
+   "aliases": [],
+   "address": "제주시 애월읍 어음리 산 21",
+   "area": "서부",
+   "town": "제주시 애월읍 어음리",
+   "lat": 33.3771308148,
+   "lon": 126.3880197641,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구"
+   ],
+   "summary": "바리메 오름은 제주시 애월읍 어음리에 있는 오름으로 오름 중 높고 경사가 가파른 오름에 속한다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주시청 녹색환경과 064-728-3123",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2765227 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "balgeun",
+   "name": "밝은오름",
+   "aliases": [],
+   "address": "제주시 한림읍 상명리",
+   "area": "서부",
+   "town": "제주시 한림읍 상명리",
+   "lat": 33.360935,
+   "lon": 126.265854,
+   "elevation_m": 182.5,
+   "relative_height_m": 43.0,
+   "ndvi_id": "balgeun",
+   "tags": [
+    "분화구"
+   ],
+   "summary": "비고 43m의 북향 말굽형 굼부리를 지닌 화산체. 비고도 낮고 규모도 작은 편이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 43m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "botdol",
+   "name": "밧돌오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.460716,
+   "lon": 126.76297,
+   "elevation_m": 352.8,
+   "relative_height_m": 103.0,
+   "ndvi_id": "botdol",
+   "tags": [],
+   "summary": "비고 103m의 오름. 동쪽 봉우리와 서쪽 봉우리에 바윗돌이 박혀 있고. 양쪽 봉우리 사이 북사면으로 패인 골짜기가 북동쪽으로 벌어진 말굽형 화구를 이룬다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 103m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2796715",
+   "name": "베릿네오름",
+   "aliases": [],
+   "address": "서귀포시 중문동 2314-2",
+   "area": "남부",
+   "town": "서귀포시 중문동 2314-2",
+   "lat": 33.2474490878,
+   "lon": 126.4219978444,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "산책로 정비",
+    "숲길",
+    "올레길"
+   ],
+   "summary": "베릿네 오름은 중문 관광단지의 천제연 계곡 동쪽에 있는 언덕 일대를 말하는 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "서귀포 관광안내소 064-732-1330",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2796715 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1069292",
+   "name": "별도봉",
+   "aliases": [],
+   "address": "제주시 선반로 화북일동",
+   "area": "북부",
+   "town": "제주시 선반로 화북일동",
+   "lat": 33.5192,
+   "lon": 126.5531,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "산책로 정비"
+   ],
+   "summary": "별도봉은 화북악이라고 부르는 곳으로 제주항과 제주 앞바다가 한눈에 내려다보이는 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-728-3605",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1069292 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1895633",
+   "name": "비양봉",
+   "aliases": [],
+   "address": "제주시 한림읍 협재리",
+   "area": "서부",
+   "town": "제주시 한림읍 협재리",
+   "lat": 33.408546,
+   "lon": 126.227103,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "노을",
+    "바다 조망",
+    "분화구",
+    "조망"
+   ],
+   "summary": "비양봉은 한림읍 협재리 앞바다 비양도에 있는 기생화산이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "hours",
+    "always_open": false,
+    "hours": [
+     {
+      "months": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "open": "08:30",
+      "close": "17:30",
+      "last_entry": "17:30"
+     }
+    ],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": "대인 12,000원소인(만 11세 이하) 6,000원장애인복지카드/국가유공자 50%",
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "섬에 있어 배편이 필요해요. 운항 시간과 기상 결항 여부를 먼저 확인하세요."
+    ],
+    "usetime_text": "08:30~17:30",
+    "restdate_text": "연중무휴 ※전화문의바람",
+    "parking": "가능",
+    "phone": "064-796-2730",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1895633 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "bichimi",
+   "name": "비치미오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.426395,
+   "lon": 126.76329,
+   "elevation_m": 344.1,
+   "relative_height_m": 109.0,
+   "ndvi_id": "bichimi",
+   "tags": [],
+   "summary": "비고 109m의 말굽형 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 109m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1069144",
+   "name": "사라봉",
+   "aliases": [],
+   "address": "제주시 사라봉동길 61",
+   "area": "북부",
+   "town": "제주시 사라봉동길 61",
+   "lat": 33.5175946428,
+   "lon": 126.5461385165,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "노을",
+    "바다 조망",
+    "한라산 조망"
+   ],
+   "summary": "사라봉은 제주항 동쪽으로 바닷가를 접해 위치한 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open_limited",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 방문 전 통제 구역 확인 등 전화 문의 요망"
+    ],
+    "usetime_text": "상시 개방  ※ 방문 전 통제 구역 확인 등 전화 문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1069144 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto126474",
+   "name": "산굼부리",
+   "aliases": [],
+   "address": "제주시 조천읍 비자림로 768",
+   "area": "동부",
+   "town": "제주시 조천읍 비자림로",
+   "lat": 33.4322819348,
+   "lon": 126.6928046167,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구"
+   ],
+   "summary": "산굼부리는 천연기념물로 둘레가 2㎞가 넘는 화구이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "hours",
+    "always_open": false,
+    "hours": [
+     {
+      "months": [
+       3,
+       4,
+       5,
+       6,
+       9,
+       10
+      ],
+      "open": "09:00",
+      "close": "18:40",
+      "last_entry": "18:00"
+     },
+     {
+      "months": [
+       1,
+       2,
+       7,
+       8,
+       11,
+       12
+      ],
+      "open": "09:00",
+      "close": "17:40",
+      "last_entry": "17:00"
+     }
+    ],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": "[개인]\n- 성인 7,000원\n- 청소년, 어린이(민4세 이상) 6,000원\n[단체]\n- 성인 6,000원\n- 청소년, 어린이(민4세 이상) 5,000원\n※ 만 65세 이상, 도민, 국가유공자, 장애인 : 5,000원(신분증 지참 필수)",
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "[3~6월 / 9~10월]- 09:00~18:40 (입장마감 18:00)\n[7~8월 / 11월~2월]- 09:00~17:40 (입장마감 17:00)\n※ 마감시간은 기후 및 날씨에 따라 변경될 수 있음",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-783-9900",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=126474 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "sammaebong",
+   "name": "삼매봉",
+   "aliases": [],
+   "address": "서귀포시 남성로115번길 83 (서홍동)",
+   "area": "남부",
+   "town": "서귀포시 남성로115번길 83",
+   "lat": 33.244247,
+   "lon": 126.54631,
+   "elevation_m": 153.0,
+   "relative_height_m": 104.0,
+   "ndvi_id": "sammaebong",
+   "tags": [
+    "바다 조망",
+    "봉수대",
+    "분화구",
+    "올레길"
+   ],
+   "summary": "비고 104m의 복합형 화구를 지닌 화산체이다. 제주올레 6코스의 종점이자 7코스의 시작점에 위치해 있다. 서쪽으로 마라도와 가파도를 볼 수 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 104m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=127049 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1941153",
+   "name": "삼의악오름",
+   "aliases": [],
+   "address": "제주시 아라일동",
+   "area": "북부",
+   "town": "제주시 아라일동",
+   "lat": 33.4394,
+   "lon": 126.5622,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구"
+   ],
+   "summary": "제주특별자치도 제주시 산천단 인근에 위치한 삼의악오름은 세미오름, 삼의양오름으로도 불린다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1941153 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "sesin",
+   "name": "새신오름",
+   "aliases": [],
+   "address": "제주시 한경면 청수리",
+   "area": "서부",
+   "town": "제주시 한경면 청수리",
+   "lat": 33.297661,
+   "lon": 126.238441,
+   "elevation_m": 141.2,
+   "relative_height_m": 41.0,
+   "ndvi_id": "sesin",
+   "tags": [],
+   "summary": "비고 41m의 원형 화산체.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 41m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1945414 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "sengili",
+   "name": "생길이오름",
+   "aliases": [],
+   "address": "서귀포시 남원읍 신례리",
+   "area": "동부",
+   "town": "서귀포시 남원읍 신례리",
+   "lat": 33.305759,
+   "lon": 126.642708,
+   "elevation_m": 260.0,
+   "relative_height_m": 65.0,
+   "ndvi_id": "sengili",
+   "tags": [],
+   "summary": "비고 65m의 말굽형 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 65m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "seogeolse",
+   "name": "서걸세",
+   "aliases": [],
+   "address": "서귀포시 남원읍 하례리",
+   "area": "동부",
+   "town": "서귀포시 남원읍 하례리",
+   "lat": 33.280914,
+   "lon": 126.618401,
+   "elevation_m": 150.0,
+   "relative_height_m": 50.0,
+   "ndvi_id": "seogeolse",
+   "tags": [],
+   "summary": "비고 50m의 원추형 화구를 지닌 화산체이다. 현재 오름 대분분이 밀감 밭으로 개간이 되어있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 50m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "seoubong",
+   "name": "서우봉",
+   "aliases": [],
+   "address": "제주시 조천읍 함덕리",
+   "area": "동부",
+   "town": "제주시 조천읍 함덕리",
+   "lat": 33.54575,
+   "lon": 126.677505,
+   "elevation_m": 111.0,
+   "relative_height_m": 106.0,
+   "ndvi_id": "seoubong",
+   "tags": [
+    "바다 조망"
+   ],
+   "summary": "비고 106m의 오름. 원추형 화산체이다. 해안과 인접해 있어 오름을 오르며 푸른 바다를 함께 볼 수 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 106m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "seol",
+   "name": "설오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 가시리",
+   "area": "동부",
+   "town": "서귀포시 표선면 가시리",
+   "lat": 33.370998,
+   "lon": 126.769951,
+   "elevation_m": 238.0,
+   "relative_height_m": 98.0,
+   "ndvi_id": "seol",
+   "tags": [],
+   "summary": "비고 98m의 말굽형 화구를 지닌 화산체이다. 가시리를 통과하는 가마천이 오름 서측 화구를 휘돌아 흐른다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 98m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "seot-al",
+   "name": "섯알오름",
+   "aliases": [],
+   "address": "서귀포시 대정읍 상모리 1618",
+   "area": "서남부",
+   "town": "서귀포시 대정읍 상모리",
+   "lat": 33.20594,
+   "lon": 126.281504,
+   "elevation_m": 40.0,
+   "relative_height_m": 21.0,
+   "ndvi_id": "seot-al",
+   "tags": [],
+   "summary": "비고 21m의 말굽형(서향) 화구를 지닌 화산체이다. 송악산 둘레에 줄지어 분포된 여러 개의 말굽형 알오름들 중 하나이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 10,
+     "total_min": 25,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 21m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": "가능",
+    "phone": "제주 관광정보센터 064-740-6000",
+    "verified": false
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2715651 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "seongbul",
+   "name": "성불오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 중산간동로 2532",
+   "area": "동부",
+   "town": "제주시 구좌읍 중산간동로",
+   "lat": 33.423302,
+   "lon": 126.749092,
+   "elevation_m": 361.7,
+   "relative_height_m": 97.0,
+   "ndvi_id": "seongbul",
+   "tags": [
+    "분화구",
+    "산책로 정비"
+   ],
+   "summary": "비고 97m의 말굽형 화산체이다. 탐방로 정비가 잘 되어 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 97m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2704232 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto598696",
+   "name": "소머리오름",
+   "aliases": [
+    "우도봉"
+   ],
+   "address": "제주시 우도면 연평리",
+   "area": "북부",
+   "town": "제주시 우도면 연평리",
+   "lat": 33.491532,
+   "lon": 126.965127,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "분화구"
+   ],
+   "summary": "제주시 구좌읍 종달리에서 조금 떨어진 우도(소섬)는 유인도로 소가 머리를 들고 누워있는 형태를 띠고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "섬에 있어 배편이 필요해요. 운항 시간과 기상 결항 여부를 먼저 확인하세요."
+    ],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=598696 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "sobyeongak",
+   "name": "소병악",
+   "aliases": [],
+   "address": "서귀포시 안덕면 상창리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 상창리",
+   "lat": 33.308426,
+   "lon": 126.373634,
+   "elevation_m": 473.0,
+   "relative_height_m": 93.0,
+   "ndvi_id": "sobyeongak",
+   "tags": [],
+   "summary": "비고 93m의 말굽형 화구를 지닌 화산체이다. 대병악과 나란히 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 93m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1945394",
+   "name": "손지오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 종달리",
+   "area": "동부",
+   "town": "제주시 구좌읍 종달리",
+   "lat": 33.456443,
+   "lon": 126.819528,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "억새",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "손지오름은 제주시 구좌읍 종달리에 위치한 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1945394 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1945592",
+   "name": "송아오름",
+   "aliases": [],
+   "address": "제주시 한경면 조수리 134",
+   "area": "서부",
+   "town": "제주시 한경면 조수리",
+   "lat": 33.3359,
+   "lon": 126.2384,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "송아오름은 제주시 한경면 조수리 한양동 사거리 남쪽 도로변에 있으며 완만한 사면의 등성마루는 심한 침식을 받아 원래의 형태를 정확히 파악할 수는 없으나 화구 남쪽이 터진 말굽형 분화구로 추정된다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시청 녹색환경과 064-728-3123",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1945592 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "susanbong",
+   "name": "수산봉",
+   "aliases": [
+    "수산봉(물메)"
+   ],
+   "address": "제주시 애월읍 수산리 산1-1",
+   "area": "서부",
+   "town": "제주시 애월읍 수산리",
+   "lat": 33.473545,
+   "lon": 126.388649,
+   "elevation_m": 121.5,
+   "relative_height_m": 92.0,
+   "ndvi_id": "susanbong",
+   "tags": [
+    "봉수대",
+    "분화구",
+    "올레길"
+   ],
+   "summary": "비고 92m. 원추형 분화구를 지니고 정상에 물이 고인 작은 연못이 있어 '물메' 혹은 정상에 봉수가 있어 '수산봉'이라 부른다. 제주올레 16코스에 포함되어 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 92m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2714826 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1945208",
+   "name": "수악",
+   "aliases": [
+    "물오름"
+   ],
+   "address": "서귀포시 남원읍 516로 1042",
+   "area": "동부",
+   "town": "서귀포시 남원읍 516로",
+   "lat": 33.3246375972,
+   "lon": 126.6094817273,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "한라산 조망"
+   ],
+   "summary": "수악은 원추형 측화산이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1945208 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto126434",
+   "name": "수월봉",
+   "aliases": [],
+   "address": "제주시 한경면 고산리 3760",
+   "area": "서부",
+   "town": "제주시 한경면 고산리",
+   "lat": 33.2947589554,
+   "lon": 126.1634097074,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "노을",
+    "바다 조망"
+   ],
+   "summary": "제주의 가장 서쪽 끝머리에 있는 한경면 고산리에 가면 제주에서 가장 넓은 들이 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000\n수월봉탐방안내소 064-772-3334",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=126434 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "sigsanbong",
+   "name": "식산봉",
+   "aliases": [],
+   "address": "서귀포시 성산읍 오조리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 오조리",
+   "lat": 33.465843,
+   "lon": 126.919968,
+   "elevation_m": 60.2,
+   "relative_height_m": 55.0,
+   "ndvi_id": "sigsanbong",
+   "tags": [],
+   "summary": "비고 55m의 원추형 화구를 지닌 화산체이다. 기슭과 등성에 유독 바위가 많아 바위오름으로 잘 알려져 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 55m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "sigeuni",
+   "name": "식은이오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 덕천리",
+   "area": "동부",
+   "town": "제주시 구좌읍 덕천리",
+   "lat": 33.473301,
+   "lon": 126.747414,
+   "elevation_m": 286.0,
+   "relative_height_m": 45.0,
+   "ndvi_id": "sigeuni",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 45m. 말굽형(남서향) 화구를 지닌 화산체이다. 기슭과 능선으로 이어지는 곳에 잡목들과 가시덤불 등이 빽빽히 숲을 이룸.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 45m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "akkeundalangswi",
+   "name": "아끈다랑쉬오름",
+   "aliases": [
+    "아끈다랑쉬"
+   ],
+   "address": "제주시 구좌읍 세화리 2593",
+   "area": "동부",
+   "town": "제주시 구좌읍 세화리",
+   "lat": 33.47413717,
+   "lon": 126.8306516,
+   "elevation_m": 198.0,
+   "relative_height_m": 58.0,
+   "ndvi_id": "akkeundalangswi",
+   "tags": [
+    "분화구",
+    "억새",
+    "일출"
+   ],
+   "summary": "비고 58m의 원형 화구를 지닌 화산체이다. 잡목들이 거의 없어 그늘을 찾기 어렵지만 짧은 시간 안에 큰 무리없이 탐방이 가능하다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 58m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2740133 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto3026668",
+   "name": "안덕 월라봉",
+   "aliases": [],
+   "address": "서귀포시 안덕면 감산리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 감산리",
+   "lat": 33.243644,
+   "lon": 126.349773,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "바다 조망",
+    "조망"
+   ],
+   "summary": "월라봉은 제주특별자치도 서귀포시 안덕면 감산리에 위치한 오름으로, 달이 떠오르는 모습을 닮아 이름 붙여졌으며 다래나무가 많아 다래오름이라고도 불린다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=3026668 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "andol",
+   "name": "안돌오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리 산 66-2",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.455814,
+   "lon": 126.757126,
+   "elevation_m": 368.1,
+   "relative_height_m": 93.0,
+   "ndvi_id": "andol",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 93m의 말굽형 형태의 오름이다. 오름 전체에 초지가 있고. 소나무. 청미래덩굴 등이 자생한다. 계절별로 여러 종류의 야생화를 볼 수 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 93m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2724387 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "ansemi",
+   "name": "안세미",
+   "aliases": [],
+   "address": "제주시 봉개동",
+   "area": "북부",
+   "town": "제주시 봉개동",
+   "lat": 33.467098,
+   "lon": 126.608124,
+   "elevation_m": 396.4,
+   "relative_height_m": 91.0,
+   "ndvi_id": "ansemi",
+   "tags": [],
+   "summary": "비고 91m. 말굽형(북동향) 형태의 오름. 오름 기슭 아래에 있는 샘터를 중심으로 안쪽과 바깥쪽에 있는 두 화산체를 두고 안새미와 밧새미라고 부른다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 91m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto4063885",
+   "name": "안친오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 송당리 880-1",
+   "area": "동부",
+   "town": "제주시 구좌읍 송당리",
+   "lat": 33.478751,
+   "lon": 126.785714,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구"
+   ],
+   "summary": "제주에 위치한 안친오름은 아진오름, 좌악(座岳), 좌치악(座置岳), 아친악(雅親岳) 등 여러 별칭이 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": "5,000원",
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "010-3692-2423",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=4063885 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "albam",
+   "name": "알밤오름",
+   "aliases": [],
+   "address": "제주시 조천읍 선흘리",
+   "area": "동부",
+   "town": "제주시 조천읍 선흘리",
+   "lat": 33.480757,
+   "lon": 126.885675,
+   "elevation_m": 393.6,
+   "relative_height_m": 154.0,
+   "ndvi_id": "albam",
+   "tags": [],
+   "summary": "비고 154m. 말굽형 형태의 오름. 산체가 밤알을 닮아 알밤오름이라 명칭되었다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 30,
+     "total_min": 60,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 154m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "al",
+   "name": "알오름",
+   "aliases": [],
+   "address": "서귀포시 성산읍 시흥리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 시흥리",
+   "lat": 33.489746,
+   "lon": 126.713135,
+   "elevation_m": 145.9,
+   "relative_height_m": 51.0,
+   "ndvi_id": "al",
+   "tags": [],
+   "summary": "비고 51m의 원추형 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 51m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "eodae",
+   "name": "어대오름",
+   "aliases": [],
+   "address": "제주시 구좌읍 덕천리",
+   "area": "동부",
+   "town": "제주시 구좌읍 덕천리",
+   "lat": 33.49564978,
+   "lon": 126.7608417,
+   "elevation_m": 210.5,
+   "relative_height_m": 55.0,
+   "ndvi_id": "eodae",
+   "tags": [],
+   "summary": "비고 55m의 말굽형(북서향) 화구를 가진 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 55m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "eodo",
+   "name": "어도오름",
+   "aliases": [],
+   "address": "제주시 애월읍 봉성리",
+   "area": "서부",
+   "town": "제주시 애월읍 봉성리",
+   "lat": 33.421005,
+   "lon": 126.307381,
+   "elevation_m": 143.0,
+   "relative_height_m": 73.0,
+   "ndvi_id": "eodo",
+   "tags": [
+    "산책로 정비"
+   ],
+   "summary": "비고 73m의 말굽형(북향) 화구를 가진 화산체. 경사가 완만하고 산책로가 잘 정비되어있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 73m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "yeol-anji",
+   "name": "열안지오름",
+   "aliases": [],
+   "address": "제주시 봉개동 산778-1",
+   "area": "북부",
+   "town": "제주시 봉개동 산778-1",
+   "lat": 33.47307434,
+   "lon": 126.605356,
+   "elevation_m": 328.0,
+   "relative_height_m": 54.0,
+   "ndvi_id": "yeol-anji",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 54m의 말굽형(북향) 화구를 가진 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 54m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시청 봉개동사무소 064-728-4742",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1925369 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1925366",
+   "name": "열안지오름(오라동)",
+   "aliases": [],
+   "address": "제주시 오라이동 산92",
+   "area": "북부",
+   "town": "제주시 오라이동 산92",
+   "lat": 33.4265659455,
+   "lon": 126.5207040706,
+   "elevation_m": null,
+   "relative_height_m": 113.0,
+   "ndvi_id": null,
+   "tags": [
+    "숲길"
+   ],
+   "summary": "열안지오름은 제주과학고등학교 서쪽 편에 위치하고 있는 표고 583m인 오라동을 대표하는 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 113m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": null,
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1925366 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "yeongjusan",
+   "name": "영주산",
+   "aliases": [],
+   "address": "서귀포시 표선면 성읍리",
+   "area": "동부",
+   "town": "서귀포시 표선면 성읍리",
+   "lat": 33.40456816,
+   "lon": 126.7962446,
+   "elevation_m": 326.4,
+   "relative_height_m": 176.0,
+   "ndvi_id": "yeongjusan",
+   "tags": [
+    "분화구",
+    "일출",
+    "조망"
+   ],
+   "summary": "비고 176m의 말굽형 화구를 지닌 화산체이다. 높은 비고를 가졌기 때문에 정상에서의 조망권이 매우 좋다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 30,
+     "total_min": 60,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 176m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-760-4413",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2704351 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "yeongcheonak",
+   "name": "영천악",
+   "aliases": [],
+   "address": "서귀포시 상효동",
+   "area": "남부",
+   "town": "서귀포시 상효동",
+   "lat": 33.295338,
+   "lon": 126.600677,
+   "elevation_m": 277.0,
+   "relative_height_m": 97.0,
+   "ndvi_id": "yeongcheonak",
+   "tags": [
+    "산책로 정비"
+   ],
+   "summary": "비고 97m의 원형 화구를 지닌 화산체이다. 잘 정리된 산책로가 5.16도로까지 이어져있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 97m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2713585",
+   "name": "왕이메오름",
+   "aliases": [],
+   "address": "서귀포시 안덕면 광평리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 광평리",
+   "lat": 33.3421787614,
+   "lon": 126.3750562608,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "분화구",
+    "숲길"
+   ],
+   "summary": "서귀포시에 위치한 왕이메오름은 오름을 찾아가는 길도 쉽고 오르기에 그리 힘이 들지도 않으면서 제주의 숲길과 오름의 진수를 모두 만끽할 수 있는 오름이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2713585 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "ujinjebi",
+   "name": "우진제비",
+   "aliases": [],
+   "address": "제주시 조천읍 선흘리",
+   "area": "동부",
+   "town": "제주시 조천읍 선흘리",
+   "lat": 33.467384,
+   "lon": 126.698135,
+   "elevation_m": 410.0,
+   "relative_height_m": 126.0,
+   "ndvi_id": "ujinjebi",
+   "tags": [],
+   "summary": "비고 126m의 오름. 둥글고 통통한 산체에 서쪽 봉우리가 주봉이며 북동쪽으로 벌어진 말굽형 화구체를 가진 화산체.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 126m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "wonmul",
+   "name": "원물오름",
+   "aliases": [],
+   "address": "서귀포시 안덕면 동광리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 동광리",
+   "lat": 33.322323,
+   "lon": 126.344551,
+   "elevation_m": 458.5,
+   "relative_height_m": 98.0,
+   "ndvi_id": "wonmul",
+   "tags": [
+    "조망"
+   ],
+   "summary": "비고 80m의 말굽형 화구를 지닌 화산체. 비교적 완만한 경사이고 조망권 또한 괜찮은 편이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 98m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "wollangji",
+   "name": "월랑지",
+   "aliases": [],
+   "address": "서귀포시 표선면 성읍리",
+   "area": "동부",
+   "town": "서귀포시 표선면 성읍리",
+   "lat": 33.438665,
+   "lon": 126.809734,
+   "elevation_m": 260.2,
+   "relative_height_m": 35.0,
+   "ndvi_id": "wollangji",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 35m의 말굽형(북향) 화구를 지닌 화산체이다. 외부에서는 낮고 앙증맞은 모습이지만 산체 내부는 깊은 숲을 이루고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 35m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "yugeone",
+   "name": "유건에오름",
+   "aliases": [],
+   "address": "서귀포시 성산읍 난산리",
+   "area": "동부",
+   "town": "서귀포시 성산읍 난산리",
+   "lat": 33.413563,
+   "lon": 126.847069,
+   "elevation_m": 190.2,
+   "relative_height_m": 75.0,
+   "ndvi_id": "yugeone",
+   "tags": [
+    "분화구"
+   ],
+   "summary": "비고 75m의 원형 화구를 지닌 화산체이다. 세 개의 봉우리가 능선을 따라 이어지면서 원형의 굼부리를 형성하고 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 75m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "eunwolbong",
+   "name": "은월봉",
+   "aliases": [
+    "은월봉(윤드리오름)"
+   ],
+   "address": "제주시 구좌읍 종달리",
+   "area": "동부",
+   "town": "제주시 구좌읍 종달리",
+   "lat": 33.46896,
+   "lon": 126.854477,
+   "elevation_m": 179.6,
+   "relative_height_m": 75.0,
+   "ndvi_id": "eunwolbong",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 75m의 말굽형(북동향) 화구를 지닌 화산체이다. 남동쪽에 소나무와 삼나무가 조림되어 깊은 숲을 이룬다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 75m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "idalbong",
+   "name": "이달봉",
+   "aliases": [],
+   "address": "제주시 애월읍 봉성리",
+   "area": "서부",
+   "town": "제주시 애월읍 봉성리",
+   "lat": 33.363838,
+   "lon": 126.348381,
+   "elevation_m": 488.0,
+   "relative_height_m": 119.0,
+   "ndvi_id": "idalbong",
+   "tags": [],
+   "summary": "비고 119m의 원추형 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 119m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "idari-chotdaebong",
+   "name": "이달이촛대봉",
+   "aliases": [],
+   "address": "제주시 애월읍 봉성리",
+   "area": "서부",
+   "town": "제주시 애월읍 봉성리",
+   "lat": 33.366447,
+   "lon": 126.347038,
+   "elevation_m": 456.0,
+   "relative_height_m": 86.0,
+   "ndvi_id": "idari-chotdaebong",
+   "tags": [],
+   "summary": "비고 86m의 원추형 화구를 가진 화산체. 이달봉과 쌍둥이 화산체이다. 유난히 봉긋하게 솟은 봉우리 모습을 촛대에 비유하여 명칭하였다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 86m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2740123",
+   "name": "이승이오름",
+   "aliases": [
+    "이승악"
+   ],
+   "address": "서귀포시 남원읍 신례리 산2-1",
+   "area": "동부",
+   "town": "서귀포시 남원읍 신례리",
+   "lat": 33.3402,
+   "lon": 126.6229,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "한라산 조망"
+   ],
+   "summary": "이승이오름은 살쾡이를 닮아서 이승이란 이름을 갖게 되었지만 정확한 생김새를 확인하기는 수월치 않다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2740123 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "injeong",
+   "name": "인정오름",
+   "aliases": [],
+   "address": "서귀포시 토평동",
+   "area": "남부",
+   "town": "서귀포시 토평동",
+   "lat": 33.283649,
+   "lon": 126.585411,
+   "elevation_m": 232.5,
+   "relative_height_m": 49.0,
+   "ndvi_id": "injeong",
+   "tags": [],
+   "summary": "비고 49m의 원형 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 49m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "jabaebong",
+   "name": "자배봉",
+   "aliases": [],
+   "address": "서귀포시 남원읍 위미리",
+   "area": "동부",
+   "town": "서귀포시 남원읍 위미리",
+   "lat": 33.299992,
+   "lon": 126.675797,
+   "elevation_m": 211.3,
+   "relative_height_m": 111.0,
+   "ndvi_id": "jabaebong",
+   "tags": [
+    "산책로 정비"
+   ],
+   "summary": "비고 111m의 원형 화구를 지닌 화산체이다. 비고가 꽤 높지만 중간 능선을 따라 한 바퀴를 돌아볼 수 있는 산책로가 잘 정비되어있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 111m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "jeoji",
+   "name": "저지오름",
+   "aliases": [
+    "닥몰오름",
+    "새오름"
+   ],
+   "address": "제주시 한경면 중산간서로",
+   "area": "서부",
+   "town": "제주시 한경면 중산간서로",
+   "lat": 33.334156,
+   "lon": 126.2509,
+   "elevation_m": 239.0,
+   "relative_height_m": 104.0,
+   "ndvi_id": "jeoji",
+   "tags": [
+    "분화구",
+    "숲길",
+    "올레길",
+    "조망",
+    "한라산 조망"
+   ],
+   "summary": "비고 104m의 원형 화구를 지닌 화산체이다. 제주올레 13코스의 종점에 위치해 있다. 전망대에서 한라산을 포함. 주변 오름들을 한눈에 볼 수 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 104m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "064-728-7952",
+    "verified": false
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1351196 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1926369",
+   "name": "정물알오름",
+   "aliases": [],
+   "address": "제주시 한림읍 금악리",
+   "area": "서부",
+   "town": "제주시 한림읍 금악리",
+   "lat": 33.3399,
+   "lon": 126.3249,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길"
+   ],
+   "summary": "정물알오름은 정물오름에 딸린 오름이란 뜻으로 붙여진 이름으로 금악 이시돌목장 내에 있는 정물오름의 서쪽 기슭에 위치해 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1926369 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "jeongmul",
+   "name": "정물오름",
+   "aliases": [],
+   "address": "제주시 한림읍 금악리",
+   "area": "서부",
+   "town": "제주시 한림읍 금악리",
+   "lat": 33.339428,
+   "lon": 126.329353,
+   "elevation_m": 466.0,
+   "relative_height_m": 151.0,
+   "ndvi_id": "jeongmul",
+   "tags": [],
+   "summary": "비고 151m의 말굽형(북서향) 화구를 지닌 화산체이다. 기슭에 샘이 있어 정물오름이라 명칭되었다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 30,
+     "total_min": 60,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 151m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open_limited",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 출입이 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "상시 개방※ 일부 출입이 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1926379 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "jeseok",
+   "name": "제석오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 하천리",
+   "area": "동부",
+   "town": "서귀포시 표선면 하천리",
+   "lat": 33.347694,
+   "lon": 126.835685,
+   "elevation_m": 87.5,
+   "relative_height_m": 48.0,
+   "ndvi_id": "jeseok",
+   "tags": [
+    "숲길"
+   ],
+   "summary": "비고 48m의 원추형 화구를 지닌 화산체이다. 전 사면에 걸쳐 소나무를 비롯한 잡목들이 숲을 이루며 오름의 기슭까지 밀감 밭으로 되어있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 48m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "jejigi",
+   "name": "제지기오름",
+   "aliases": [],
+   "address": "서귀포시 보목동",
+   "area": "남부",
+   "town": "서귀포시 보목동",
+   "lat": 33.241749,
+   "lon": 126.609947,
+   "elevation_m": 94.8,
+   "relative_height_m": 85.0,
+   "ndvi_id": "jejigi",
+   "tags": [
+    "숲길",
+    "억새",
+    "올레길"
+   ],
+   "summary": "비고 85m의 원추형 화산체. 올레길 6코스를 지난다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 85m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918417 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto4078062",
+   "name": "족은노꼬메오름",
+   "aliases": [],
+   "address": "제주시 애월읍 유수암리 산138",
+   "area": "서부",
+   "town": "제주시 애월읍 유수암리",
+   "lat": 33.3937,
+   "lon": 126.418,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "조망"
+   ],
+   "summary": "족은노꼬메오름은 제주 오름 중 숲길과 오름을 함께 즐길 수 있는 곳이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=4078062 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "jwabomi",
+   "name": "좌보미",
+   "aliases": [],
+   "address": "서귀포시 표선면 성읍리",
+   "area": "동부",
+   "town": "서귀포시 표선면 성읍리",
+   "lat": 33.43609516,
+   "lon": 126.8067627,
+   "elevation_m": 342.0,
+   "relative_height_m": 112.0,
+   "ndvi_id": "jwabomi",
+   "tags": [],
+   "summary": "비고 112m의 말굽형(남향) 화구를 지닌 화산체이다. 5개의 큰 봉우리가 서로 연결되어 하나의 기형적 형태의 커다란 산체를 형성한 형태이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 25,
+     "total_min": 50,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 112m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "jimibong",
+   "name": "지미봉",
+   "aliases": [],
+   "address": "제주시 구좌읍 종달리 산3-1",
+   "area": "동부",
+   "town": "제주시 구좌읍 종달리",
+   "lat": 33.495327,
+   "lon": 126.901497,
+   "elevation_m": 165.8,
+   "relative_height_m": 160.0,
+   "ndvi_id": "jimibong",
+   "tags": [
+    "바다 조망",
+    "봉수대",
+    "분화구",
+    "올레길",
+    "일출",
+    "조망"
+   ],
+   "summary": "비고 160m 말굽형 화산체. 제주 동부 해안가에 위치해 있어 일출봉과 우도를 전망하기에 좋다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 30,
+     "total_min": 60,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 160m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918413 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "cheona",
+   "name": "천아오름",
+   "aliases": [],
+   "address": "제주시 애월읍 산록서로 678-207",
+   "area": "서부",
+   "town": "제주시 애월읍 산록서로",
+   "lat": 33.404919,
+   "lon": 126.298607,
+   "elevation_m": 133.6,
+   "relative_height_m": 49.0,
+   "ndvi_id": "cheona",
+   "tags": [],
+   "summary": "비고 49m의 말굽형(서남향) 화구를 지닌 화산체이다. 초낭(참나무)가 많아 붙여진 명칭이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 49m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1895611 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "chik",
+   "name": "칡오름",
+   "aliases": [],
+   "address": "서귀포시 상효동",
+   "area": "남부",
+   "town": "서귀포시 상효동",
+   "lat": 33.283329,
+   "lon": 126.603737,
+   "elevation_m": 271.0,
+   "relative_height_m": 96.0,
+   "ndvi_id": "chik",
+   "tags": [],
+   "summary": "비고 96m의 원형 화구를 지닌 화산체이다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 96m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2738712",
+   "name": "큰노꼬메오름",
+   "aliases": [],
+   "address": "제주시 애월읍 유수암리",
+   "area": "서부",
+   "town": "제주시 애월읍 유수암리",
+   "lat": 33.38944,
+   "lon": 126.410403,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "노을",
+    "산책로 정비",
+    "조망"
+   ],
+   "summary": "제주시 서쪽 애월읍에 있는 큰노꼬메오름은 큰녹고메라고도 불린다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2738712 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto2767695",
+   "name": "큰사슴이오름",
+   "aliases": [],
+   "address": "서귀포시 표선면 가시리",
+   "area": "동부",
+   "town": "서귀포시 표선면 가시리",
+   "lat": 33.3987,
+   "lon": 126.7292,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "억새"
+   ],
+   "summary": "대록산은 전반적으로 가파르고 둥근 모습이 사슴 모양을 닮았다고 하여 큰사슴이오름으로 불린다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open_limited",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 입산 통제되는 곳이 있으므로 전화 문의 요망"
+    ],
+    "usetime_text": "상시 개방※ 일부 입산 통제되는 곳이 있으므로 전화 문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주시 관광정보센터 064-740-6000\n서귀포시청 공원녹지과 064-760-3395",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=2767695 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "tosanbong",
+   "name": "토산봉",
+   "aliases": [],
+   "address": "서귀포시 표선면 토산리",
+   "area": "동부",
+   "town": "서귀포시 표선면 토산리",
+   "lat": 33.32391,
+   "lon": 126.773849,
+   "elevation_m": 175.4,
+   "relative_height_m": 75.0,
+   "ndvi_id": "tosanbong",
+   "tags": [
+    "산책로 정비",
+    "올레길"
+   ],
+   "summary": "비고 75m의 복합형 화구를 지닌 화산체이다. 마을과 인접해있고 산책로 정비가 잘 되어있으며 제주올레 4코스를 지난다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 75m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "unknown",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": null,
+    "restdate_text": null,
+    "parking": null,
+    "phone": null,
+    "verified": false
+   },
+   "sources": [
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "official_csv",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "tong",
+   "name": "통오름",
+   "aliases": [],
+   "address": "서귀포시 성산읍 독자봉로 281",
+   "area": "동부",
+   "town": "서귀포시 성산읍 독자봉로",
+   "lat": 33.39328,
+   "lon": 126.855972,
+   "elevation_m": 143.1,
+   "relative_height_m": 43.0,
+   "ndvi_id": "tong",
+   "tags": [
+    "분화구",
+    "숲길",
+    "억새"
+   ],
+   "summary": "비고 43m의 말굽형(서향) 화구를 지닌 화산체이다. 굼부리 안은 농경지로 개간이 되어 있다. 제주오름에 포함된 곳이기도 하다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 15,
+     "total_min": 30,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 43m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=3559736 (2026-12-07 수집)",
+    "https://www.data.go.kr/data/15096996/fileData.do"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1918421",
+   "name": "폭낭오름",
+   "aliases": [],
+   "address": "제주시 애월읍 봉성리 산43",
+   "area": "서부",
+   "town": "제주시 애월읍 봉성리",
+   "lat": 33.3521218118,
+   "lon": 126.3819476663,
+   "elevation_m": null,
+   "relative_height_m": 76.0,
+   "ndvi_id": null,
+   "tags": [],
+   "summary": "폭낭오름은 제주도 제주시 애월읍 봉성리에 있는 오름으로, 효명 목장 진입로 근처에 있다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "하",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "비고 76m 기준 추정",
+     "height_unknown": false
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시청 애월읍사무소 064-728-8866",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918421 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1923590",
+   "name": "하늬복이오름",
+   "aliases": [],
+   "address": "서귀포시 안덕면 상천리",
+   "area": "서남부",
+   "town": "서귀포시 안덕면 상천리",
+   "lat": 33.32659,
+   "lon": 126.393208,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길"
+   ],
+   "summary": "하늬복이오름은 제주특별자치도 서귀포시 안덕면 상천리에 있는 오름으로 하늬바람이 많이 불어온다고 하여 하늬복이라고 붙여졌다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "limited",
+    "always_open": false,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [
+     "관광공사 안내: 일부 통제될 수 있으므로 방문 시 전화문의 요망"
+    ],
+    "usetime_text": "※ 일부 통제될 수 있으므로 방문 시 전화문의 요망",
+    "restdate_text": "연중무휴",
+    "parking": "불가능",
+    "phone": "제주시 관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1923590 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "id": "kto1918643",
+   "name": "한대오름",
+   "aliases": [],
+   "address": "제주시 애월읍 봉성리 산 1",
+   "area": "서부",
+   "town": "제주시 애월읍 봉성리",
+   "lat": 33.3563301244,
+   "lon": 126.4244500997,
+   "elevation_m": null,
+   "relative_height_m": null,
+   "ndvi_id": null,
+   "tags": [
+    "숲길",
+    "한라산 조망"
+   ],
+   "summary": "한대악이라고도 불리는 기생화산으로 이름의 유래는 전해지지 않았다.",
+   "courses": [
+    {
+     "id": "main",
+     "name": "정상 왕복(추정)",
+     "distance_km": null,
+     "up_min": 20,
+     "total_min": 40,
+     "difficulty": "중",
+     "loop": false,
+     "estimate": true,
+     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
+     "height_unknown": true
+    }
+   ],
+   "access": {
+    "kind": "open",
+    "always_open": true,
+    "hours": [],
+    "weekly_closed": [],
+    "monthly_closed": null,
+    "holiday_closed": [],
+    "fee": {},
+    "reservation": null,
+    "restrictions": [],
+    "closures": [],
+    "rules": [],
+    "usetime_text": "상시 개방",
+    "restdate_text": "연중무휴",
+    "parking": "가능",
+    "phone": "제주관광정보센터 064-740-6000",
+    "verified": true
+   },
+   "sources": [
+    "한국관광공사 국문 관광정보(KorService2) contentId=1918643 (2026-12-07 수집)"
+   ],
+   "data_level": "tour",
+   "checked_on": "2026-12-07"
+  }
+ ]
+}

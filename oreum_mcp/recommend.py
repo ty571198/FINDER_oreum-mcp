@@ -117,6 +117,10 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         if not p["possible"]:
             excluded.append({"oreum": o["name"], "reason": p["reason"]})
             continue
+        close_warn = next((w for w in p.get("warnings", []) if w.startswith("폐장(")), None)
+        if close_warn:
+            excluded.append({"oreum": o["name"], "reason": close_warn.replace(" 전에 나오도록 일정을 앞당기세요.", " 이후에 끝나는 일정")})
+            continue
         if max_minutes and p["durations_min"]["total"] > max_minutes:
             excluded.append({"oreum": o["name"],
                              "reason": f"소요 {p['durations_min']['total']}분이 가용 시간 {max_minutes}분보다 깁니다."})

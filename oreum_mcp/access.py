@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
+from functools import lru_cache
 
 import holidays
 
@@ -14,6 +15,7 @@ KIND_LABEL = {"open": "상시 개방", "open_limited": "상시 개방(일부 통
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 
 
+@lru_cache(maxsize=8)
 def kr_holidays(year: int) -> dict:
     return holidays.KR(years=[year - 1, year, year + 1])
 

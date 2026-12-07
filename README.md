@@ -84,3 +84,7 @@ python -m oreum_mcp.server   # http://localhost:8000/mcp
 
 - 소요시간은 full 외에는 비고 높이로 추정(`estimate`), 높이 미상은 `height_unknown`
 - 갱신: Actions → fetch-tour 실행(Secret `TOUR_SERVICE_KEY`) → `python scripts/build_extra.py`
+
+## 기상특보
+- 기상청 기상특보 조회서비스(특보현황, 기존 공공데이터포털 키 사용 — 활용신청 필요)
+- 오늘·내일 방문만 반영(특보는 현재 상태). 경보 또는 강풍·호우·대설·태풍 주의보 → 탐방 자제·추천 제외, 그 외(건조·한파 등) → 주의

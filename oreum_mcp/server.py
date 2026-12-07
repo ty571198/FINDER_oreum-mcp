@@ -50,12 +50,14 @@ def recommend_oreum(
     with_kids: Annotated[bool, Field(description="아이 동반 여부")] = False,
     near: Annotated[str, Field(description="이 오름(또는 숙소 근처 오름)에서 가까운 순으로 가산(선택)")] = "",
     limit: Annotated[int, Field(description="추천 개수(1~5)")] = 3,
+    start_time: Annotated[str, Field(description="출발 시각 HH:MM(목적이 일출·일몰이 아닐 때). 비우면 09:00. 저녁 출발이면 어두운 구간을 감점")] = "",
 ) -> dict[str, Any]:
     """조건에 맞는 오름을 점수로 추천한다. 휴무·예약 마감·시간 초과 오름은 이유와 함께 제외하고,
-    목적·난이도·통제·예약·날씨(3일 이내)·산불위험(3일 이내)·식생·거리를 가감한 점수와 이유(reasons)를 준다."""
+    목적·난이도·통제·예약·날씨(3일 이내)·산불위험(3일 이내)·식생·어두운 구간·거리를 가감한 점수와 이유(reasons)를 준다."""
     try:
         return recommend.recommend(parse_date(date), purpose=purpose, area=area, fitness=fitness,
-                                   max_minutes=max_minutes, with_kids=with_kids, near=near, limit=limit)
+                                   max_minutes=max_minutes, with_kids=with_kids, near=near, limit=limit,
+                                   start_time=start_time or None)
     except KNOWN as exc:
         return _err(exc)
 

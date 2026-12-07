@@ -69,10 +69,24 @@ def calm_alternatives(oreum: dict, d: date, now: datetime | None = None) -> list
             for o in sorted(picks, key=lambda o: drive_minutes(oreum, o))]
 
 
+def _mins(hm: str) -> int:
+    h, m = hm.split(":")[:2]
+    return int(h) * 60 + int(m)
+
+
+def dark_minutes(p: dict) -> int:
+    """탐방(시작~종료) 중 시민박명 밖(어두운 시간)에 걷는 분."""
+    start, finish = _mins(p["timeline"][1]["time"]), _mins(p["timeline"][-1]["time"])
+    if finish < start:
+        finish += 24 * 60
+    dawn, dusk = _mins(p["sun"]["civil_dawn"]), _mins(p["sun"]["civil_dusk"])
+    return max(0, dawn - start) + max(0, finish - max(dusk, start))
+
+
 def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "보통",
               max_minutes: int = 0, with_kids: bool = False, near: str = "", limit: int = 3,
               use_weather: bool = True, use_vegetation: bool = True, use_fire: bool | None = None,
-              now: datetime | None = None) -> dict:
+              start_time: str | None = None, now: datetime | None = None) -> dict:
     now = now or datetime.now(KST)
     pkey, pinfo = _purpose(purpose)
     goal = pinfo["goal"]
@@ -95,7 +109,8 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         if acc.get("reservation", {}).get("booking_state", "").startswith("예약 마감"):
             excluded.append({"oreum": o["name"], "reason": "예약 마감(탐방 전날 17:00까지 예약)"})
             continue
-        p = plan.plan_visit(o["name"], d, goal=goal, fitness=fitness, now=now, with_alternatives=False)
+        p = plan.plan_visit(o["name"], d, goal=goal, fitness=fitness, now=now, with_alternatives=False,
+                            start_time=start_time if goal == "free" else None)
         if not p["possible"]:
             excluded.append({"oreum": o["name"], "reason": p["reason"]})
             continue
@@ -168,10 +183,16 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         if fr and fr.get("available") and fr["level"] in ("다소높음", "높음", "매우높음"):
             add({"다소높음": -5, "높음": -15, "매우높음": -30}[fr["level"]],
                 f"탐방 시간 산불위험 {fr['level']}({fr['city']} 지수 {fr['index']}, {fr['peak_time']})")
+        dark = dark_minutes(p)
+        if goal == "free" and dark > 0:
+            add({"하": -10, "중": -20, "상": -35}[diff],
+                f"어두운 시간 도보 약 {dark}분(박명 {p['sun']['civil_dusk']} 후) · 난이도 {diff}")
+        elif goal == "free" and _mins(p["timeline"][-1]["time"]) > _mins(p["sun"]["sunset"]):
+            add(-5, f"일몰({p['sun']['sunset']}) 뒤 하산")
         if origin:
             dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
             add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
-        item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"],
+        item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"], "dark_walk_min": dark,
                 "course": p["course"], "difficulty": diff, "total_min": p["durations_min"]["total"],
                 "start": p["timeline"][1]["time"], "finish": p["timeline"][-1]["time"],
                 "summary": o["summary"], "ndvi_id": o["ndvi_id"]}
@@ -185,7 +206,8 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         scored.append(item)
 
     scored.sort(key=lambda x: (-x["score"], x["total_min"], x["oreum"]))
-    basis = [f"날짜 {d.isoformat()} · 목적 {pkey}({GOAL_LABEL[goal]}) · 체력 {fitness}",
+    basis = [f"날짜 {d.isoformat()} · 목적 {pkey}({GOAL_LABEL[goal]}) · 체력 {fitness}"
+             + (f" · 출발 {start_time}" if goal == "free" and start_time else (" · 출발 09:00 가정" if goal == "free" else "")),
              "점수: 기본 50점에 목적·난이도·통제·예약·날씨·산불위험·식생·거리를 가감"]
     basis.append("날씨 반영: " + (f"{len(wx)}곳" if wx else "안 함(3일 뒤까지만 예보 또는 조회 실패)"))
     fire_any = next(iter(fires.values()), None) if fires else None

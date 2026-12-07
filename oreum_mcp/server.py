@@ -52,7 +52,7 @@ def recommend_oreum(
     limit: Annotated[int, Field(description="추천 개수(1~5)")] = 3,
 ) -> dict[str, Any]:
     """조건에 맞는 오름을 점수로 추천한다. 휴무·예약 마감·시간 초과 오름은 이유와 함께 제외하고,
-    목적·난이도·통제·예약·날씨(3일 이내)·산불위험(2일 이내)·식생·거리를 가감한 점수와 이유(reasons)를 준다."""
+    목적·난이도·통제·예약·날씨(3일 이내)·산불위험(3일 이내)·식생·거리를 가감한 점수와 이유(reasons)를 준다."""
     try:
         return recommend.recommend(parse_date(date), purpose=purpose, area=area, fitness=fitness,
                                    max_minutes=max_minutes, with_kids=with_kids, near=near, limit=limit)
@@ -170,7 +170,7 @@ def get_weather(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
 
 @mcp.tool()
 def get_fire_risk(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
-    """오름이 속한 시(제주시·서귀포시)의 산불위험지수·등급(국립산림과학원, 오늘~2일 뒤)과
+    """오름이 속한 시(제주시·서귀포시)의 산불위험지수·등급(국립산림과학원, 오늘~3일 뒤, 방문일 낮 시간 최고값)과
     산불조심기간 여부, 화기·입산통제 주의사항."""
     try:
         return fire.get_fire_risk(find_oreum(oreum), parse_date(date))

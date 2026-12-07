@@ -19,7 +19,6 @@ CACHE_SEC = 1800
 SGG = {"제주시": "50110", "서귀포시": "50130"}
 # 국립산림과학원 등급 기준: 낮음 <51, 다소높음 51~66, 높음 66~86, 매우높음 86 이상
 LEVELS = [(86, "매우높음"), (66, "높음"), (51, "다소높음"), (0, "낮음")]
-INDEX_FIELDS = ("meanavg", "meanAvg", "d0", "today", "maxi", "maxAvg")
 _cache: dict[str, tuple[float, dict]] = {}
 
 
@@ -48,45 +47,66 @@ def _key() -> str | None:
     return os.environ.get("FOREST_SERVICE_KEY") or os.environ.get("KMA_SERVICE_KEY")
 
 
-def parse_items(body: dict) -> dict | None:
-    """응답에서 지수 하나를 고른다. 필드명이 바뀌어도 후보 필드를 차례로 본다."""
+def _num(v):
+    try:
+        return float(str(v).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_items(body: dict) -> list[dict]:
+    """응답 → 시각별 목록. analdate('YYYY-MM-DD HH')는 3시간 간격 예보 시각,
+    meanavg/maxi/mini는 시 전체 평균·최대·최소 지수, d1~d4는 등급별(낮음~매우높음) 면적 비율(%)."""
     items = (((body.get("response") or {}).get("body") or {}).get("items") or {}).get("item")
     if not items:
-        return None
+        return []
     if isinstance(items, dict):
         items = [items]
-    first = items[0]
-    for f in INDEX_FIELDS:
-        v = first.get(f)
+    out = []
+    for it in items:
         try:
-            if v not in (None, ""):
-                idx = float(v)
-                out = {"index": round(idx, 1), "field": f, "level": level_of(idx)}
-                for extra in ("maxi", "mini", "analdate", "analDate", "doname", "sigun"):
-                    if first.get(extra) not in (None, ""):
-                        out[extra] = first[extra]
-                return out
-        except (TypeError, ValueError):
+            t = datetime.strptime(str(it.get("analdate", "")).strip(), "%Y-%m-%d %H")
+        except ValueError:
             continue
-    return {"index": None, "fields_seen": sorted(first.keys())[:20]}
+        mean = _num(it.get("meanavg", it.get("meanAvg")))
+        if mean is None:
+            continue
+        out.append({"time": t, "mean": mean, "max": _num(it.get("maxi")), "min": _num(it.get("mini")),
+                    "share": [_num(it.get(f"d{i}")) or 0 for i in range(1, 5)]})
+    return sorted(out, key=lambda x: x["time"])
 
 
-def fetch_city(city: str) -> dict:
+def fetch_city(city: str) -> list[dict]:
     hit = _cache.get(city)
     if hit and time.time() - hit[0] < CACHE_SEC:
         return hit[1]
     key = _key()
     if not key:
         raise RuntimeError("산림청 API 키 미설정")
-    params = {"ServiceKey": key, "_type": "json", "numOfRows": 10, "pageNo": 1,
+    params = {"ServiceKey": key, "_type": "json", "numOfRows": 60, "pageNo": 1,
               "localAreas": SGG[city], "excludeForecast": 0}
     r = httpx.get(FIRE_URL, params=params, timeout=TIMEOUT)
     r.raise_for_status()
-    parsed = parse_items(r.json())
-    if parsed is None:
+    rows = parse_items(r.json())
+    if not rows:
         raise RuntimeError("응답에 자료 없음")
-    _cache[city] = (time.time(), parsed)
-    return parsed
+    _cache[city] = (time.time(), rows)
+    return rows
+
+
+def summarize_day(rows: list[dict], d: date) -> dict | None:
+    """방문일 낮(06~18시) 값 중 가장 위험한 시각 기준. 낮 자료가 없으면 그날 전체."""
+    day = [r for r in rows if r["time"].date() == d]
+    if not day:
+        return None
+    daytime = [r for r in day if 6 <= r["time"].hour <= 18] or day
+    peak = max(daytime, key=lambda r: r["mean"])
+    names = ["낮음", "다소높음", "높음", "매우높음"]
+    return {"index": round(peak["mean"], 1), "level": level_of(peak["mean"]),
+            "peak_time": peak["time"].strftime("%H시"),
+            "max_in_city": max((r["max"] for r in daytime if r["max"] is not None), default=None),
+            "area_share": {n: v for n, v in zip(names, peak["share"])},
+            "hours": [f"{r['time']:%H}시 {r['mean']:g}" for r in day]}
 
 
 def _safe(exc: Exception) -> str:
@@ -109,20 +129,21 @@ def get_fire_risk(oreum: dict, d: date, now: datetime | None = None) -> dict:
         out["cautions"] += ["산불조심기간입니다. 라이터·버너 등 화기 소지와 흡연을 하지 마세요.",
                             "산림 인접 지역 입산통제 구간이 지정될 수 있으니 현장 안내판을 확인하세요."]
     days_ahead = (d - now.date()).days
-    if days_ahead < 0 or days_ahead > 2:
-        out.update(available=False, message="산불위험지수는 오늘~2일 뒤까지만 제공돼요. 기간 안내만 참고하세요.")
+    if days_ahead < 0 or days_ahead > 3:
+        out.update(available=False, message="산불위험지수는 오늘~3일 뒤까지만 제공돼요. 기간 안내만 참고하세요.")
         return out
     try:
-        res = fetch_city(city)
+        rows = fetch_city(city)
     except Exception as exc:  # noqa: BLE001
         out.update(available=False, message="지금은 산불위험지수를 불러오지 못했습니다.", error=_safe(exc))
         return out
-    if res.get("index") is None:
-        out.update(available=False, message="산불위험지수 응답 형식을 해석하지 못했습니다.",
-                   fields_seen=res.get("fields_seen"))
+    res = summarize_day(rows, d)
+    if res is None:
+        out.update(available=False, message="해당 날짜의 산불위험 예보가 아직 없습니다.")
         return out
-    out.update(available=True, index=res["index"], level=res["level"],
-               source=f"국립산림과학원 산불위험예보 ({city}, {res['field']})",
+    out.update(available=True, **res,
+               basis="방문일 06~18시 예보 중 시 평균지수가 가장 높은 시각",
+               source=f"국립산림과학원 산불위험예보 ({city}, {rows[0]['time']:%m-%d %H}시 발표분부터)",
                checked_at=now.strftime("%Y-%m-%d %H:%M"),
                scale="낮음 <51 · 다소높음 51~66 · 높음 66~86 · 매우높음 86 이상")
     if res["level"] in ("높음", "매우높음"):

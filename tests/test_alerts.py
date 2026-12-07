@@ -31,6 +31,16 @@ def test_parse_status():
     assert st["preliminary"] and st["preliminary"][0]["zones"] == ["제주도산지"]
 
 
+def test_grouped_and_marine():
+    body = {"response": {"body": {"items": {"item": [{"tmFc": 1, "t6":
+            "o 강풍주의보 : 제주도(제주도산지, 추자도)\no 풍랑주의보 : 제주도남쪽바깥먼바다, 제주도앞바다"}]}}}}
+    st = alerts.parse_status(body)
+    assert st["active"] == [{"type": "강풍", "level": "주의보", "zones": ["제주도산지", "추자도"]}]
+    dal = alerts.for_oreum(find_oreum("다랑쉬"), TODAY, now=NOW, status=st)
+    assert alerts.severity(dal) is None
+    assert alerts.severity(alerts.for_oreum(find_oreum("큰노꼬메"), TODAY, now=NOW, status=st)) == "위험"
+
+
 def test_for_oreum_severity():
     st = alerts.parse_status(BODY)
     dal = alerts.for_oreum(find_oreum("다랑쉬"), TODAY, now=NOW, status=st)

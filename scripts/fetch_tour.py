@@ -74,26 +74,40 @@ def main() -> int:
         print("TOUR_SERVICE_KEY 미설정", file=sys.stderr)
         return 1
     found: dict[str, dict] = {}
-    for kw in KEYWORDS:
+
+    def add(row: dict, via: str, need_title: bool) -> None:
+        title = str(row.get("title", "")).strip()
+        if EXCLUDE_RE.search(title) or (need_title and not TITLE_RE.search(title)):
+            return
+        cid = str(row["contentid"])
+        if cid in found:
+            return
+        found[cid] = {"contentid": cid, "title": title, "addr1": row.get("addr1"), "addr2": row.get("addr2"),
+                      "mapx": row.get("mapx"), "mapy": row.get("mapy"), "cat3": row.get("cat3"),
+                      "lclsSystm3": row.get("lclsSystm3"), "modifiedtime": row.get("modifiedtime"), "via": via}
+
+    def paged(op: str, via: str, need_title: bool, **params) -> None:
         page = 1
         while True:
-            d = get("searchKeyword2", keyword=kw, areaCode=39, contentTypeId=12, numOfRows=200, pageNo=page)
+            d = get(op, numOfRows=100, pageNo=page, **params)
             rows = items(d)
             log[-1]["count"] = len(rows)
             log[-1]["header"] = header(d)
             for row in rows:
-                title = str(row.get("title", "")).strip()
-                if TITLE_RE.search(title) and not EXCLUDE_RE.search(title):
-                    found[str(row["contentid"])] = {
-                        "contentid": str(row["contentid"]), "title": title,
-                        "addr1": row.get("addr1"), "addr2": row.get("addr2"),
-                        "mapx": row.get("mapx"), "mapy": row.get("mapy"),
-                        "cat3": row.get("cat3"), "lclsSystm3": row.get("lclsSystm3"),
-                        "modifiedtime": row.get("modifiedtime"), "keyword": kw}
-            total = int(((d.get("response") or {}).get("body") or {}).get("totalCount") or 0) if d else 0
-            if page * 200 >= total or not rows:
+                add(row, via, need_title)
+            total = int((((d or {}).get("response") or {}).get("body") or {}).get("totalCount") or 0)
+            log[-1]["total"] = total
+            if page * 100 >= total or not rows:
                 break
             page += 1
+
+    # 1) 분류 기준: 자연관광지 > 산(오름 포함) — 옛 분류(cat)와 새 분류(lclsSystm) 둘 다
+    paged("areaBasedList2", "cat3", False, areaCode=39, contentTypeId=12, cat1="A01", cat2="A0101", cat3="A01010400")
+    paged("areaBasedList2", "lcls", False, areaCode=39, contentTypeId=12,
+          lclsSystm1="NA", lclsSystm2="NA01", lclsSystm3="NA010100")
+    # 2) 보충: 이름 검색 (다른 분류로 등록된 오름)
+    for kw in KEYWORDS:
+        paged("searchKeyword2", f"keyword:{kw}", True, keyword=kw, areaCode=39, contentTypeId=12)
     print(f"후보 {len(found)}곳")
 
     for cid, o in found.items():

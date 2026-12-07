@@ -40,19 +40,26 @@ def test_parse_rows():
     assert len(rows) == 5 and rows[0]["mean"] == 15 and rows[1]["share"] == [20, 30, 50, 0]
 
 
-def test_summarize_uses_daytime_peak():
+def test_no_window_uses_whole_day_max():
     s = fire.summarize_day(fire.parse_items(BODY), date(2026, 12, 8))
-    assert s["index"] == 55 and s["level"] == "다소높음" and s["peak_time"] == "15시"  # 03시 70은 밤이라 제외
-    assert s["area_share"]["다소높음"] == 50
+    assert s["index"] == 70 and s["peak_time"] == "03시" and "미지정" in s["basis"]
+
+
+def test_window_uses_trip_hours():
+    rows = fire.parse_items(BODY)
+    s = fire.summarize_day(rows, date(2026, 12, 8), "14:00", "16:30")
+    assert s["index"] == 55 and s["level"] == "다소높음" and s["area_share"]["다소높음"] == 50
+    s2 = fire.summarize_day(rows, date(2026, 12, 8), "08:30", "10:00")
+    assert s2["index"] == 40
+
+
+def test_window_without_slot_takes_nearest():
+    s = fire.summarize_day(fire.parse_items(BODY), date(2026, 12, 8), "20:00", "20:40")
+    assert s["peak_time"] == "15시" and s["index"] == 55
 
 
 def test_summarize_missing_day():
     assert fire.summarize_day(fire.parse_items(BODY), date(2026, 12, 12)) is None
-
-
-def test_summarize_falls_back_to_whole_day():
-    s = fire.summarize_day(fire.parse_items(BODY), date(2026, 12, 9))
-    assert s["index"] == 20
 
 
 def test_out_of_range_gives_season_only():
@@ -61,9 +68,9 @@ def test_out_of_range_gives_season_only():
 
 
 def test_recommend_penalizes_high_fire(monkeypatch):
-    def fake(os_, d, now=None):
+    def fake(os_, d, now=None, windows=None):
         return {o["id"]: {"available": True, "level": "매우높음" if o["town"].startswith("제주시") else "낮음",
-                          "index": 90 if o["town"].startswith("제주시") else 20,
+                          "index": 90 if o["town"].startswith("제주시") else 20, "peak_time": "15시",
                           "city": fire.city_of(o), "fire_season": None} for o in os_}
     monkeypatch.setattr(fire, "risk_for_cities", fake)
     r = recommend.recommend(date(2026, 12, 7), purpose="일출", fitness="초보",

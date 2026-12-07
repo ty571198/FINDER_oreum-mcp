@@ -6663,13 +6663,13 @@
      "id": "main",
      "name": "정상 왕복(추정)",
      "distance_km": null,
-     "up_min": 20,
-     "total_min": 40,
-     "difficulty": "중",
+     "up_min": 60,
+     "total_min": 110,
+     "difficulty": "상",
      "loop": false,
      "estimate": true,
-     "estimate_basis": "높이 정보 없음 — 일반 오름 기준 추정",
-     "height_unknown": true
+     "estimate_basis": "정상까지 약 1시간(놀 여행정보), 가파른 사면·돌계단(비짓제주) 기준 추정",
+     "height_unknown": false
     }
    ],
    "access": {
@@ -6693,7 +6693,8 @@
     "verified": true
    },
    "sources": [
-    "한국관광공사 국문 관광정보(KorService2) contentId=2738712 (2026-12-07 수집)"
+    "한국관광공사 국문 관광정보(KorService2) contentId=2738712 (2026-12-07 수집)",
+    "https://world.nol.com/en/content/pois/3d1ce1bf-a76e-4d8f-85c5-3af7a80b32d8"
    ],
    "data_level": "tour",
    "checked_on": "2026-12-07"

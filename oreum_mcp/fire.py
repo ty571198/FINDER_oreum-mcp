@@ -94,18 +94,40 @@ def fetch_city(city: str) -> list[dict]:
     return rows
 
 
-def summarize_day(rows: list[dict], d: date) -> dict | None:
-    """방문일 낮(06~18시) 값 중 가장 위험한 시각 기준. 낮 자료가 없으면 그날 전체."""
+def _hm(v) -> float | None:
+    if v in (None, ""):
+        return None
+    h, m = str(v).strip().split(":")[:2]
+    return int(h) + int(m) / 60
+
+
+def summarize_day(rows: list[dict], d: date, start: str | None = None, end: str | None = None) -> dict | None:
+    """방문일 탐방 시간대(start~end, 'HH:MM')에 걸친 3시간 예보 중 가장 위험한 값.
+    시간을 모르면 그날 전체 중 최고값(보수적)."""
     day = [r for r in rows if r["time"].date() == d]
     if not day:
         return None
-    daytime = [r for r in day if 6 <= r["time"].hour <= 18] or day
-    peak = max(daytime, key=lambda r: r["mean"])
+    s_h, e_h = _hm(start), _hm(end)
+    if s_h is not None and e_h is None:
+        e_h = s_h + 2
+    if s_h is not None:
+        if e_h < s_h:
+            e_h = 24
+        pick = [r for r in day if s_h - 1.5 <= r["time"].hour <= e_h + 1.5]
+        if not pick:
+            mid = (s_h + e_h) / 2
+            pick = [min(day, key=lambda r: abs(r["time"].hour - mid))]
+        basis = f"탐방 시간({start}~{end or ''}) 전후 예보 중 시 평균지수 최고값"
+    else:
+        pick = day
+        basis = "탐방 시간 미지정: 방문일 전체 예보 중 시 평균지수 최고값"
+    peak = max(pick, key=lambda r: r["mean"])
     names = ["낮음", "다소높음", "높음", "매우높음"]
     return {"index": round(peak["mean"], 1), "level": level_of(peak["mean"]),
             "peak_time": peak["time"].strftime("%H시"),
-            "max_in_city": max((r["max"] for r in daytime if r["max"] is not None), default=None),
+            "max_in_city": max((r["max"] for r in pick if r["max"] is not None), default=None),
             "area_share": {n: v for n, v in zip(names, peak["share"])},
+            "basis": basis,
             "hours": [f"{r['time']:%H}시 {r['mean']:g}" for r in day]}
 
 
@@ -119,7 +141,8 @@ def _safe(exc: Exception) -> str:
     return msg.replace(k, "***") if k else msg
 
 
-def get_fire_risk(oreum: dict, d: date, now: datetime | None = None) -> dict:
+def get_fire_risk(oreum: dict, d: date, now: datetime | None = None,
+                  start_time: str | None = None, end_time: str | None = None) -> dict:
     now = now or datetime.now(KST)
     city = city_of(oreum)
     season = season_of(d)
@@ -137,12 +160,11 @@ def get_fire_risk(oreum: dict, d: date, now: datetime | None = None) -> dict:
     except Exception as exc:  # noqa: BLE001
         out.update(available=False, message="지금은 산불위험지수를 불러오지 못했습니다.", error=_safe(exc))
         return out
-    res = summarize_day(rows, d)
+    res = summarize_day(rows, d, start_time, end_time)
     if res is None:
         out.update(available=False, message="해당 날짜의 산불위험 예보가 아직 없습니다.")
         return out
     out.update(available=True, **res,
-               basis="방문일 06~18시 예보 중 시 평균지수가 가장 높은 시각",
                source=f"국립산림과학원 산불위험예보 ({city}, {rows[0]['time']:%m-%d %H}시 발표분부터)",
                checked_at=now.strftime("%Y-%m-%d %H:%M"),
                scale="낮음 <51 · 다소높음 51~66 · 높음 66~86 · 매우높음 86 이상")
@@ -151,13 +173,12 @@ def get_fire_risk(oreum: dict, d: date, now: datetime | None = None) -> dict:
     return out
 
 
-def risk_for_cities(oreums: list[dict], d: date, now: datetime | None = None) -> dict[str, dict]:
-    """추천용: 오름별 산불 위험(시 단위라 최대 2번 호출)."""
-    by_city: dict[str, dict] = {}
+def risk_for_cities(oreums: list[dict], d: date, now: datetime | None = None,
+                    windows: dict[str, tuple[str, str]] | None = None) -> dict[str, dict]:
+    """추천용: 오름별 산불 위험. API는 시 단위라 최대 2번 호출(캐시), 시간대는 오름별로 따로 본다."""
+    windows = windows or {}
     out = {}
     for o in oreums:
-        c = city_of(o)
-        if c not in by_city:
-            by_city[c] = get_fire_risk(o, d, now)
-        out[o["id"]] = by_city[c]
+        st, en = windows.get(o["id"], (None, None))
+        out[o["id"]] = get_fire_risk(o, d, now, st, en)
     return out

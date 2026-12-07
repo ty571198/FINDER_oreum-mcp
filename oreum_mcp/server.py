@@ -169,11 +169,18 @@ def get_weather(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
 
 
 @mcp.tool()
-def get_fire_risk(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
-    """오름이 속한 시(제주시·서귀포시)의 산불위험지수·등급(국립산림과학원, 오늘~3일 뒤, 방문일 낮 시간 최고값)과
-    산불조심기간 여부, 화기·입산통제 주의사항."""
+def get_fire_risk(
+    oreum: OreumName,
+    date: DateStr = "",
+    start_time: Annotated[str, Field(description="탐방 시작 HH:MM(예: 16:30). 비우면 하루 전체 최고값")] = "",
+    end_time: Annotated[str, Field(description="탐방 종료 HH:MM. 비우면 시작 후 2시간")] = "",
+) -> dict[str, Any]:
+    """오름이 속한 시(제주시·서귀포시)의 산불위험지수·등급(국립산림과학원, 오늘~3일 뒤).
+    탐방 시간대를 주면 그 시간 전후 예보 중 최고값, 없으면 하루 전체 최고값으로 판단한다.
+    산불조심기간 여부와 화기·입산통제 주의사항도 준다. plan_visit 결과의 시작·하산 시각을 넘기면 정확하다."""
     try:
-        return fire.get_fire_risk(find_oreum(oreum), parse_date(date))
+        return fire.get_fire_risk(find_oreum(oreum), parse_date(date),
+                                  start_time=start_time or None, end_time=end_time or None)
     except KNOWN as exc:
         return _err(exc)
 

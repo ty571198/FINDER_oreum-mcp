@@ -110,7 +110,8 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         if use_vegetation else {}
     if use_fire is None:
         use_fire = use_weather
-    fires = fire.risk_for_cities([c[0] for c in candidates], d, now=now) if use_fire else {}
+    fire_windows = {c[0]["id"]: (c[2]["timeline"][1]["time"], c[2]["timeline"][-1]["time"]) for c in candidates}
+    fires = fire.risk_for_cities([c[0] for c in candidates], d, now=now, windows=fire_windows) if use_fire else {}
     green_purpose = pkey in ("숲", "초록")
     ranks = vegetation.green_ranks() if (use_vegetation and green_purpose and ndvi) else {}
 
@@ -166,7 +167,7 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
         fr = fires.get(o["id"])
         if fr and fr.get("available") and fr["level"] in ("다소높음", "높음", "매우높음"):
             add({"다소높음": -5, "높음": -15, "매우높음": -30}[fr["level"]],
-                f"산불위험 {fr['level']}({fr['city']} 지수 {fr['index']})")
+                f"탐방 시간 산불위험 {fr['level']}({fr['city']} 지수 {fr['index']}, {fr['peak_time']})")
         if origin:
             dm = drive_minutes(origin, o) if origin["id"] != o["id"] else 0
             add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")

@@ -1,5 +1,15 @@
 # 변경 기록 (CHANGELOG)
 
+## v0.6.2 — 2026-12-08 · 팀 기능 병합 + 추천 품질 보완
+- **추가** 지형을 반영한 일출·일몰 관측 시각(`get_sun_times`의 `terrain_viewpoint`, `data/sun_viewpoints.json`) — feat/terrain-sun-times
+- **추가** 오름 근처 음식점 도구 `get_nearby_restaurants`(카카오 로컬, 키 없으면 카카오맵 검색 링크) — feat/nearby-restaurants
+- **수정** 알밤오름·알오름 좌표가 서로 바뀌어 있던 문제, 도청오름 해발·새신오름 행정구역·원물오름 비고 설명 — feat/terrain-sun-times
+- **수정** 근처(near) 추천에 차로 100분 넘는 오름이 올라오던 문제 → 거리 감점 한도 제거, 60분 초과는 사실상 제외(`NEAR_MAX_MIN`)
+- **수정** '가볍게'가 직접 조사한 10곳에만 맞던 문제 → 왕복 40분 이하·난이도 하 코스도 '짧은 코스'로 인정. '조망'·'바다'에 바다 조망·한라산 조망 태그 반영
+- **수정** 위험 특보 때 대안에 높고 가파른 오름(예: 바리메)이 섞이던 문제 → `check_access`·`plan_visit`은 숲길·짧은 코스 대안을 쓰고, 난이도 상·해발 600m 이상 제외
+- **추가** 추천 결과에 유료 오름 요금(`fee`)·당일 운영시간(`hours`) 표시(예: 산굼부리)
+- **테스트** `tests/test_fixes_v062.py` (총 110개 통과)
+
 ## v0.6.1 — 2026-12-08 · 에이전트 테스트에서 나온 오답 수정
 - **수정** `check_access`가 기상특보를 보지 않아 특보 중에도 '탐방 가능'으로 읽히던 문제 → `weather_alerts`·`go_today`·`verdict`, 못 가면 같은 날 대안(`alternatives`)
 - **수정** `get_weather`·`plan_visit`·`check_access` 대안에 같은 특보 구역 오름이 섞이던 문제(예: 큰노꼬메 → 족은노꼬메) → 위험 특보 구역 제외

@@ -11,7 +11,7 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 | `recommend_oreum` | 날짜·목적(일출/일몰/억새/숲/조망/바다/분화구/가볍게/자유)·지역(동부/서부/서남부/북부/남부)·체력·가용 시간·아이 동반·**현재 위치/숙소**(오름·주요 장소·읍면동·좌표·카카오 장소 검색)·**출발 시각**으로 점수와 **이유**를 붙여 추천. 휴무·휴식년제·예약 마감·폐장 후 일정·기상특보 구역은 제외 사유와 함께 표시 |
 | `search_oreum` | 이름·지역·특징으로 오름 찾기. 정보 수준(`data_level`)과 소요시간 추정 여부 표시 |
 | `check_access` | 방문일 휴무(요일·월례·명절)·출입 금지 기간, 운영시간, 입장료, 주차, 통제 구간, 예약 오픈·마감 일시 |
-| `get_sun_times` | 오름 위치 기준 일출·일몰·시민박명 |
+| `get_sun_times` | 오름 기준 일출·일몰·시민박명. 수월봉 정상권에서 지형을 반영한 관측 예상 시각과 전망점 도착 목표 제공 |
 | `plan_visit` | 한 오름 일정. 일출·일몰이면 정상 도착 시각에서 거꾸로 출발 시각 계산, 예약 차수 맞춤. 갈 수 없으면 같은 날 가까운 대안. 특보·배편·추정값 경고, 동행인 공유 문구 |
 | `plan_day_route` | 여러 오름(최대 5곳) 하루 동선. 휴무 오름 제외, 마지막 오름 일몰 맞춤, 빈 시간 안내 |
 | `get_weather` | 기상청 단기예보(실패 시 Open-Meteo). 위험도, **걷기 좋은 3시간대**, 오늘·내일 **기상특보**(오름 구역별), 위험하면 숲길·짧은 코스 대안 |
@@ -40,6 +40,16 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 
 - 제외: 휴무·자연휴식년제·예약 마감·폐장 이후 종료·가용 시간 초과·**기상특보**(오늘·내일, 경보 또는 강풍·호우·대설·태풍 주의보 구역)
 - 날씨·산불은 1차 점수 상위 20곳만 조회합니다(API 호출 절약).
+
+### 전망점 일출·일몰
+
+수월봉 정상권의 관광 등록 좌표에서 주변 지형을 반영해 해의 일부가 처음 보이는 시각과 마지막으로 보이는 시각을 추정합니다. 응답의 `terrain_viewpoint`에 전망점 좌표와 관측 예상 시각, 전망점까지의 도착 목표가 들어갑니다. 기본 여유 시간은 일출 15분, 일몰 30분입니다. 도착 목표는 분 단위로 내림해 표시합니다. 다른 오름과 일정 도구는 기존 천문 시각을 사용합니다. 당일 구름·출입 여부는 날씨 및 출입 도구에서 따로 확인합니다.
+
+`data/sun_viewpoints.json`은 [Copernicus GLO-30 제주 타일](https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E126_00_DEM/Copernicus_DSM_COG_10_N33_00_E126_00_DEM.tif)에서 계산한 방향별 지평선입니다. 관측 높이는 해당 셀의 표면 높이에서 1.7m 위로 설정했습니다. 지구 곡률을 반영해 해수면 지평선을 구하고 타일 안의 지표면은 최대 40km까지 계산에 사용했습니다. [Copernicus DEM 라이선스](https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=23)
+
+> produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+>
+> The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
 
 ### 기상특보
 - 기상청 기상특보 조회서비스(특보현황). 특보는 현재 상태이므로 **오늘·내일 방문**에만 반영합니다.

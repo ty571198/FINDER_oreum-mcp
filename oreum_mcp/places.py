@@ -9,6 +9,7 @@ import os
 import re
 import time
 from functools import lru_cache
+from urllib.parse import quote
 
 import httpx
 
@@ -48,6 +49,8 @@ LANDMARKS = {
     "1100고지": (33.3577, 126.4626, ["1100도로"]),
 }
 KAKAO_URL = "https://dapi.kakao.com/v2/local/search/keyword.json"
+KAKAO_CATEGORY_URL = "https://dapi.kakao.com/v2/local/search/category.json"
+RESTAURANT_CATEGORY = "FD6"
 _cache: dict[str, tuple[float, dict | None]] = {}
 
 
@@ -94,8 +97,81 @@ def _kakao(query: str) -> dict | None:
 
 def map_link(o: dict) -> str:
     """카카오맵 길찾기 링크(키 불필요)."""
-    from urllib.parse import quote
     return f"https://map.kakao.com/link/to/{quote(o['name'])},{o['lat']},{o['lon']}"
+
+
+def nearby_restaurants(oreum: dict, keyword: str = "", radius_m: int = 5000, limit: int = 5) -> dict:
+    """등록 오름 좌표 주변의 음식점을 카카오 로컬 API로 찾는다."""
+    keyword = keyword.strip()
+    search = quote(f"{oreum['town']} {oreum['name']} {keyword or '음식점'}", safe="")
+    result = {
+        "oreum": oreum["name"],
+        "oreum_id": oreum["id"],
+        "town": oreum["town"],
+        "center": {"lat": oreum["lat"], "lon": oreum["lon"]},
+        "radius_m": radius_m,
+        "keyword": keyword,
+        "search_url": f"https://map.kakao.com/link/search/{search}",
+        "source": "카카오 로컬 장소 검색",
+        "available": False,
+        "restaurants": [],
+    }
+    key = os.environ.get("KAKAO_REST_API_KEY", "").strip()
+    if not key:
+        return {**result, "message": "카카오 로컬 REST API 키가 설정되지 않았습니다. 카카오맵 검색 링크를 열어 보세요."}
+
+    url = KAKAO_URL if keyword else KAKAO_CATEGORY_URL
+    params = {
+        "category_group_code": RESTAURANT_CATEGORY,
+        "x": oreum["lon"],
+        "y": oreum["lat"],
+        "radius": radius_m,
+        "sort": "distance",
+        "size": limit,
+    }
+    if keyword:
+        params["query"] = keyword
+    try:
+        response = httpx.get(url, params=params, headers={"Authorization": f"KakaoAK {key}"}, timeout=6)
+        response.raise_for_status()
+        data = response.json()
+    except (httpx.HTTPError, ValueError):
+        return {**result, "message": "카카오 로컬 음식점 조회에 실패했습니다. 카카오맵 검색 링크를 열어 보세요."}
+
+    documents = data.get("documents") if isinstance(data, dict) else None
+    invalid_response = {**result, "message": "카카오 로컬 응답을 읽지 못했습니다. 카카오맵 검색 링크를 열어 보세요."}
+    if not isinstance(documents, list):
+        return invalid_response
+    restaurants = [place for doc in documents if (place := _restaurant(doc, radius_m)) is not None]
+    if documents and not restaurants:
+        return invalid_response
+    restaurants.sort(key=lambda place: place["distance_m"])
+    result.update(available=True, restaurants=restaurants[:limit],
+                  basis="오름 등록 좌표와 매장 사이의 직선거리순입니다. 별점·후기·영업시간은 카카오맵 상세에서 확인하세요.")
+    if not restaurants:
+        result["message"] = "검색 조건에 맞는 음식점이 없습니다. 검색 반경이나 메뉴를 바꿔 보세요."
+    return result
+
+
+def _restaurant(doc: object, radius_m: int) -> dict | None:
+    if not isinstance(doc, dict) or doc.get("category_group_code") != RESTAURANT_CATEGORY:
+        return None
+    if not doc.get("place_name") or not doc.get("place_url"):
+        return None
+    try:
+        distance = int(doc["distance"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not 0 <= distance <= radius_m:
+        return None
+    return {
+        "name": doc["place_name"],
+        "category": doc.get("category_name"),
+        "distance_m": distance,
+        "address": doc.get("road_address_name") or doc.get("address_name"),
+        "phone": doc.get("phone") or None,
+        "map_url": doc["place_url"],
+    }
 
 
 def resolve(text: str) -> dict:

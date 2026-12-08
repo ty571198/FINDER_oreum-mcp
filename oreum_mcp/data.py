@@ -129,24 +129,36 @@ def _names(o: dict) -> list[str]:
     return [o["id"], o["name"], *o.get("aliases", [])]
 
 
-def find_oreum(name: str) -> dict:
-    """이름·별칭·ID로 오름 하나를 찾는다(상세 오름 우선). 결과에 detail 여부가 붙는다."""
+def find_oreum(name: str, *, require_unique: bool = False) -> dict:
+    """이름·별칭·ID로 오름을 찾는다. require_unique이면 동명 후보를 안내한다."""
     key = _norm(name)
     if not key:
         raise OreumNotFound("오름 이름이 비어 있습니다.")
     pool = every_oreum()
-    for o in pool:
-        if any(_norm(n) == key for n in _names(o)):
-            return o
-    partial = [o for o in pool if any(key in _norm(n) for n in _names(o)[1:])]
-    detailed = [o for o in partial if o["detail"]]
-    if len(detailed) == 1:
+    if require_unique:
+        by_id = next((o for o in pool if o["id"] == name.strip().lower()), None)
+        if by_id is not None:
+            return by_id
+
+    exact = [
+        o for o in pool
+        if any(_norm(n) == key for n in _names(o))
+        or (require_unique and _norm(o["name"].partition("(")[0]) == key)
+    ]
+    if exact and (not require_unique or len(exact) == 1):
+        return exact[0]
+    candidates = exact or [o for o in pool if any(key in _norm(n) for n in _names(o)[1:])]
+    detailed = [o for o in candidates if o["detail"]]
+    if not require_unique and len(detailed) == 1:
         return detailed[0]
-    if len(partial) == 1:
-        return partial[0]
-    if partial:
-        cands = ", ".join(o["name"] for o in partial[:6])
-        raise OreumNotFound(f"'{name}'에 해당하는 오름이 여러 개입니다: {cands}. 정확한 이름으로 다시 물어보세요.")
+    if len(candidates) == 1:
+        return candidates[0]
+    if candidates:
+        if require_unique:
+            options = ", ".join(f"{o['name']} ({o['town']}, ID: {o['id']})" for o in candidates[:6])
+            raise OreumNotFound(f"'{name}'에 해당하는 오름이 여러 개입니다: {options}. 지역을 확인한 뒤 ID로 조회하세요.")
+        options = ", ".join(o["name"] for o in candidates[:6])
+        raise OreumNotFound(f"'{name}'에 해당하는 오름이 여러 개입니다: {options}. 정확한 이름으로 다시 물어보세요.")
     raise OreumNotFound(f"'{name}'은(는) 등록된 오름 {len(pool)}곳에 없습니다. search_oreum으로 비슷한 이름을 찾아보세요.")
 
 

@@ -17,6 +17,7 @@ from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_co
 INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한국시간)로 넘기세요.
 - 어디 갈지 모르면 recommend_oreum(조건 맞춤 추천), 이름·특징으로 찾을 땐 search_oreum
 - 방문일 출입·예약은 check_access, 일정은 plan_visit(한 곳) 또는 plan_day_route(여러 곳)
+- 오름 근처 맛집·식사 장소는 get_nearby_restaurants. 동명 오름은 지역을 확인하고 ID로 다시 조회
 - 날씨와 걷기 좋은 시간대는 get_weather, 산불 위험은 get_fire_risk, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
 결과의 warnings, alternatives, basis(기준 시각·출처)는 사용자에게 꼭 전달하세요."""
 
@@ -118,6 +119,23 @@ def search_oreum(
     return {"count": len(out), "results": out[:30], "truncated": len(out) > 30,
             "basis": (f"직접 조사 {data_counts().get('full', 0)}곳(확인일 {checked_on()}) + 관광공사 운영정보 {data_counts().get('tour', 0)}곳"
                       f" + 위치·높이만 {data_counts().get('official_csv', 0) + len(every_oreum()) - len(all_oreums())}곳. {data_note()}")}
+
+
+@mcp.tool()
+def get_nearby_restaurants(
+    oreum: Annotated[str, Field(description="등록 오름 이름·별칭 또는 search_oreum이 반환한 오름 ID")],
+    keyword: Annotated[str, Field(description="원하는 메뉴나 상호명. 예: '고기국수', '흑돼지'. 비우면 음식점 전체")] = "",
+    radius_m: Annotated[int, Field(ge=1, le=20000, description="오름 등록 좌표부터 직선 검색 반경(미터). 기본 5000")] = 5000,
+    limit: Annotated[int, Field(ge=1, le=15, description="음식점 후보 수. 기본 5")] = 5,
+) -> dict[str, Any]:
+    """오름 인근 식당·맛집 후보를 카카오맵 직선거리순으로 찾는다.
+    상호·분류·거리·주소·전화와 지도 상세 링크를 반환한다. 별점과 영업시간은 지도 상세에서 확인한다.
+    """
+    try:
+        o = find_oreum(oreum, require_unique=True)
+        return places.nearby_restaurants(o, keyword, radius_m, limit)
+    except KNOWN as exc:
+        return _err(exc)
 
 
 @mcp.tool()

@@ -50,7 +50,7 @@ def _horizon_at(viewpoint: dict, bearing: float) -> float:
     return entries[lo] * (1 - fraction) + entries[(lo + 1) % len(entries)] * fraction
 
 
-def _terrain_crossing(viewpoint: dict, reference: datetime, rising: bool) -> datetime | None:
+def _terrain_crossing(viewpoint: dict, start: datetime, end: datetime) -> datetime | None:
     observer = Observer(viewpoint["lat"], viewpoint["lon"])
     solar_radius_deg = 0.26667
 
@@ -66,50 +66,52 @@ def _terrain_crossing(viewpoint: dict, reference: datetime, rising: bool) -> dat
                 return True
         return False
 
-    window = timedelta(minutes=65)
+    # 새벽 쪽에서 첫 관측을, 저녁 쪽에서 마지막 관측을 찾는다.
+    # 가까운 능선에 가려진 경우를 위해 탐색 범위는 낮 전체를 포함한다.
     step = timedelta(seconds=20)
-    left, end = reference - window, reference + window
-    previous = visible(left)
-    crossing = None
-    while left < end:
-        right = min(left + step, end)
-        current = visible(right)
-        if current != previous and current == rising:
-            low, high = left, right
+    forward = start < end
+    outside = start
+    while outside != end:
+        candidate = min(outside + step, end) if forward else max(outside - step, end)
+        if visible(candidate):
+            inside = candidate
             for _ in range(8):
-                middle = low + (high - low) / 2
-                if visible(middle) == rising:
-                    high = middle
+                middle = outside + (inside - outside) / 2
+                if visible(middle):
+                    inside = middle
                 else:
-                    low = middle
-            crossing = high
-            if rising:
-                break
-        left, previous = right, current
-    return crossing
+                    outside = middle
+            return inside
+        outside = candidate
+    return None
 
 
 def terrain_summary(oreum: dict, d: date) -> dict | None:
     viewpoint = _viewpoints().get(oreum["id"])
-    if viewpoint is None:
+    coordinates = [oreum["lat"], oreum["lon"]]
+    if viewpoint is None or [viewpoint["lat"], viewpoint["lon"]] != coordinates:
         return None
-    reference = sun_times(viewpoint["lat"], viewpoint["lon"], d)
+
+    reference = sun_times(*coordinates, d)
+    morning = reference["dawn"] - timedelta(minutes=30)
+    evening = reference["dusk"] + timedelta(minutes=30)
     settings = config()
-    result = {}
-    for event in ("sunrise", "sunset"):
-        crossing = _terrain_crossing(viewpoint, reference[event], rising=event == "sunrise")
-        if crossing is not None:
-            lead = settings[f"{event}_arrive_before_min"]
-            # 관측 시각은 반올림하고 도착 목표는 늦어지지 않도록 내림한다.
-            result[event] = {
-                "visible_time": (crossing + timedelta(seconds=30)).strftime("%H:%M"),
-                "arrive_by": (crossing - timedelta(minutes=lead)).strftime("%H:%M"),
-                "lead_minutes": lead,
-            }
+    events = {}
+    for event, start, end in (("sunrise", morning, evening), ("sunset", evening, morning)):
+        lead = settings[f"{event}_arrive_before_min"]
+        crossing = _terrain_crossing(viewpoint, start, end)
+        # 관측 시각은 반올림하고 도착 목표는 늦어지지 않도록 내림한다.
+        events[event] = {
+            "visible_time": (crossing + timedelta(seconds=30)).strftime("%H:%M") if crossing else None,
+            "arrive_by": (crossing - timedelta(minutes=lead)).strftime("%H:%M") if crossing else None,
+            "lead_minutes": lead,
+        }
     return {
-        "viewpoint": viewpoint["label"],
-        "coordinates": [viewpoint["lat"], viewpoint["lon"]],
-        "data": "Copernicus GLO-30 제주 타일 내 반경 40km 지표면과 해수면 지평선",
-        "notes": "관광 등록 좌표에서의 지형 기반 추정값입니다. 구름과 현장 출입 조건은 따로 확인하세요.",
-        "events": result,
+        "viewpoint": f"{oreum['name']} 등록 지점",
+        "coordinates": coordinates,
+        "surface_elevation_m": viewpoint["surface_elevation_m"],
+        "sun_visible": any(event["visible_time"] is not None for event in events.values()),
+        "data": "Copernicus GLO-30 제주 타일 내 반경 50km 지표면과 해수면 지평선",
+        "notes": "도착 목표는 표시된 등록 좌표 기준입니다. 등록 지점은 오름에 따라 분화구, 입구 또는 산기슭일 수 있습니다. 구름과 출입 조건은 따로 확인하세요.",
+        "events": events,
     }

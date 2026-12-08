@@ -2,7 +2,7 @@
 
 Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입니다.
 "그 오름에, 그날, 그 시간에 갈 수 있는가"를 판단합니다 — 조건 맞춤 추천, 방문일 출입·예약 확인, 일출·일몰 역산 일정, 하루 동선,
-날씨·기상특보·산불위험, 위성 식생, 준비물까지. 제주 오름 **136곳**을 다룹니다(한라산 제외).
+날씨·기상특보·산불위험, 위성 식생, 준비물까지. 제주 오름 **138곳**을 다룹니다(한라산 제외).
 
 ## 도구 (10개)
 
@@ -41,11 +41,19 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 - 제외: 휴무·자연휴식년제·예약 마감·폐장 이후 종료·가용 시간 초과·**기상특보**(오늘·내일, 경보 또는 강풍·호우·대설·태풍 주의보 구역)
 - 날씨·산불은 1차 점수 상위 20곳만 조회합니다(API 호출 절약).
 
-### 전망점 일출·일몰
+### 등록 지점에서 보는 일출·일몰
 
-수월봉 정상권의 관광 등록 좌표에서 주변 지형을 반영해 해의 일부가 처음 보이는 시각과 마지막으로 보이는 시각을 추정합니다. 응답의 `terrain_viewpoint`에 전망점 좌표와 관측 예상 시각, 전망점까지의 도착 목표가 들어갑니다. 기본 여유 시간은 일출 15분, 일몰 30분입니다. 도착 목표는 분 단위로 내림해 표시합니다. 다른 오름과 일정 도구는 기존 천문 시각을 사용합니다. 당일 구름·출입 여부는 날씨 및 출입 도구에서 따로 확인합니다.
+전체 138곳의 등록 좌표에서 주변 지형을 반영해 해의 일부가 처음 보이는 시각과 마지막으로 보이는 시각을 추정합니다.
+응답의 `terrain_viewpoint`에 기준 좌표, 관측 예상 시각, 도착 목표와 지형 모형에서의 관측 가능 여부가 들어갑니다.
+기본 여유 시간은 일출 15분, 일몰 30분입니다. 도착 목표는 분 단위로 내림합니다.
+등록 좌표는 오름에 따라 정상, 분화구, 입구 또는 산기슭일 수 있습니다.
+일정 도구는 기존 천문 시각을 기준으로 계산합니다. 당일 구름과 출입 여부는 날씨 및 출입 도구에서 따로 확인합니다.
 
-`data/sun_viewpoints.json`은 [Copernicus GLO-30 제주 타일](https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E126_00_DEM/Copernicus_DSM_COG_10_N33_00_E126_00_DEM.tif)에서 계산한 방향별 지평선입니다. 관측 높이는 해당 셀의 표면 높이에서 1.7m 위로 설정했습니다. 지구 곡률을 반영해 해수면 지평선을 구하고 타일 안의 지표면은 최대 40km까지 계산에 사용했습니다. [Copernicus DEM 라이선스](https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=23)
+`data/sun_viewpoints.json`은 [Copernicus GLO-30 제주 타일](https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E126_00_DEM/Copernicus_DSM_COG_10_N33_00_E126_00_DEM.tif)에서 계산한 방향별 지평선입니다.
+관측 높이는 해당 셀의 지표면에서 1.7m 위로 설정했습니다. 지구 곡률을 반영해 해수면 지평선을 구하고 제주 타일의 표고는 반경 50km까지 사용했습니다. [Copernicus DEM 라이선스](https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=23)
+
+등록 좌표나 목록을 갱신한 후에는 위 GeoTIFF를 내려받아 `pip install rasterio`로 생성 도구의 의존성을 설치한 뒤
+`python scripts/build_sun_viewpoints.py <제주 타일 GeoTIFF 경로>`로 지평선을 다시 생성합니다. MCP 서버는 생성된 JSON을 읽습니다.
 
 > produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
 >
@@ -62,13 +70,13 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 - 등급: 낮음 <51 · 다소높음 51~66 · 높음 66~86 · 매우높음 86 이상
 - 탐방 시작~하산 전후 예보 중 최고값(시간을 모르면 하루 최고값). 산불조심기간(2/1~5/15, 11/1~12/15)에는 화기 주의 안내
 
-## 오름 데이터 (136곳)
+## 오름 데이터 (138곳)
 
 | 수준(`data_level`) | 곳 | 출처·내용 |
 |---|---|---|
 | `full` | 10 | 직접 조사: 코스별 소요시간·운영시간·예약 규칙·통제 구간·출처 (거문·백약이·용눈이·다랑쉬·아부·따라비·금오름·송악산·성산일출봉·새별) |
 | `tour` | 75 | 한국관광공사 국문 관광정보(KorService2): 운영시간·휴무·주차·입장료·개요 + 제주도 공식 비고 |
-| `official_csv` | 51 | 제주도 '제주오름요약설명'(공공데이터포털): 위치·비고·설명만 — 운영정보 미확인으로 안내 |
+| `official_csv` | 53 | 제주도 '제주오름요약설명'(공공데이터포털): 위치·비고·설명만 — 운영정보 미확인으로 안내 |
 
 - 출입 금지: 자연휴식년제 도너리오름(2026.12.31까지), 송악산 정상부(2027.7.31까지), 백약이오름 정상 일부 — 제주도 발표 기준
 - 소요시간: `full` 외에는 비고(높이) 기반 추정(`estimate`), 높이 미상은 `height_unknown`. 출처로 확인한 값은 보정표로 반영(예: 큰노꼬메오름)
@@ -77,11 +85,19 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 | 파일 | 내용 |
 |---|---|
 | `data/oreums.json` | 직접 조사 10곳 (확인일 2026-12-06) |
-| `data/oreums_extra.json` | 추가 126곳 (`scripts/build_extra.py`로 생성, 확인일 2026-12-07) |
+| `data/oreums_extra.json` | 추가 128곳 (`scripts/build_extra.py`로 생성, 확인일 2026-12-07) |
 | `data/tour_oreums.json` | 관광공사 원본 수집본 |
-| `data/jeju_oreum_summary_20211130.csv` | 제주도 공식 오름 요약 원본 |
+| `data/jeju_oreum_summary_20211130.csv` | 제주도 공식 오름 요약 CSV (확인된 오류 수정본) |
 | `data/oreums_basic.csv` | 팀 저장소 오름 90곳 위치·면적(식생 ID 매칭용) |
 | `data/config.json` | 체력 배수, 날씨 위험 기준 등 계산 기준값 |
+
+CSV에서 알오름·알밤오름의 좌표와 새신오름의 행정시를 바로잡았습니다.
+도청오름의 해발고도를 100.5m로, 원물오름 설명에 적힌 비고를 98m로 정정했습니다.
+[알오름](https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500422)
+· [알밤오름](https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500418)
+· [새신오름](https://clik.nanet.go.kr/clikr-collection/policyinfo/74/644/2017/CLIKC2001763536685432_attach_2.pdf#page=142)
+· [도청오름](https://www.jeju.go.kr/is/oreum/info/jejuoreum/view.wp?menuId=MENU000000000000261&oreumId=105)
+· [원물오름](https://www.jeju.go.kr/is/oreum/info/jejuoreum/view.wp?menuId=MENU000000000000261&oreumId=301)
 
 갱신: GitHub Actions → `fetch-tour` 실행(Secret `TOUR_SERVICE_KEY`) → `python scripts/build_extra.py`
 

@@ -17,7 +17,7 @@ from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_co
 INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한국시간)로 넘기세요.
 - 어디 갈지 모르면 recommend_oreum(조건 맞춤 추천), 이름·특징으로 찾을 땐 search_oreum
 - 방문일 출입·예약은 check_access, 일정은 plan_visit(한 곳) 또는 plan_day_route(여러 곳)
-- 일출·일몰 관측 시각과 전망점 도착 목표는 get_sun_times. terrain_viewpoint가 있으면 events의 예상 시각과 notes를 함께 안내
+- 일출·일몰 관측 시각과 등록 지점 도착 목표는 get_sun_times. terrain_viewpoint의 sun_visible, events, notes를 함께 안내
 - 날씨와 걷기 좋은 시간대는 get_weather, 산불 위험은 get_fire_risk, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
 결과의 warnings, alternatives, basis(기준 시각·출처)는 사용자에게 꼭 전달하세요."""
 
@@ -152,7 +152,7 @@ def check_access(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
 
 @mcp.tool()
 def get_sun_times(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
-    """오름 위치 기준 일출·일몰과 시민박명 시각을 계산한다. 지형 데이터가 있는 전망점에서는 일출·일몰 관측 예상 시각과 도착 목표도 제공한다."""
+    """오름의 천문 일출·일몰과 시민박명, 등록 좌표에서 지형을 반영한 관측 예상 시각과 도착 목표를 제공한다."""
     try:
         o = find_oreum(oreum)
         d = parse_date(date)

@@ -129,24 +129,12 @@ def _names(o: dict) -> list[str]:
     return [o["id"], o["name"], *o.get("aliases", [])]
 
 
-def find_oreum(name: str, *, exact_only: bool = False) -> dict:
+def find_oreum(name: str) -> dict:
     """이름·별칭·ID로 오름 하나를 찾는다(상세 오름 우선). 결과에 detail 여부가 붙는다."""
     key = _norm(name)
     if not key:
         raise OreumNotFound("오름 이름이 비어 있습니다.")
     pool = every_oreum()
-    if exact_only:
-        literal = name.strip().casefold()
-        for o in pool:
-            if literal in (o["id"].casefold(), o["name"].casefold()):
-                return o
-        exact_matches = [o for o in pool if any(_norm(n) == key for n in _names(o))]
-        if len(exact_matches) == 1:
-            return exact_matches[0]
-        if exact_matches:
-            candidates = ", ".join(o["name"] for o in exact_matches)
-            raise ValueError(f"'{name}'에 해당하는 오름이 여러 개입니다. {candidates} 중에서 선택하세요.")
-        raise OreumNotFound(f"'{name}'과 일치하는 등록 오름이 없습니다.")
     for o in pool:
         if any(_norm(n) == key for n in _names(o)):
             return o

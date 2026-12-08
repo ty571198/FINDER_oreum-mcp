@@ -10,7 +10,7 @@ from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from . import access, alerts, checklist, fire, places, plan, recommend, sun, transit, vegetation, weather
+from . import access, alerts, checklist, fire, places, plan, recommend, sun, vegetation, weather
 from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_counts, data_note, every_oreum,
                    find_oreum, parse_date, require_detail)
 
@@ -18,7 +18,6 @@ INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한
 - 어디 갈지 모르면 recommend_oreum(조건 맞춤 추천), 이름·특징으로 찾을 땐 search_oreum
 - 방문일 출입·예약은 check_access, 일정은 plan_visit(한 곳) 또는 plan_day_route(여러 곳)
 - 일출·일몰 관측 시각과 등록 지점 도착 목표는 get_sun_times. terrain_viewpoint의 sun_visible, events, notes를 함께 안내
-- 제주 내 장소나 오름 사이 버스·도보 경로는 get_transit_route. 날짜·출발 시각을 넘기고 배편 및 탐방 가능 여부는 별도로 확인
 - 날씨와 걷기 좋은 시간대는 get_weather, 산불 위험은 get_fire_risk, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
 결과의 warnings, alternatives, basis(기준 시각·출처)는 사용자에게 꼭 전달하세요."""
 
@@ -204,20 +203,6 @@ def plan_day_route(
 
 
 @mcp.tool()
-def get_transit_route(
-    origin: Annotated[str, Field(description="출발지. 제주 장소명·주소·오름 이름 또는 '위도,경도'")],
-    destination: Annotated[str, Field(description="목적지. 제주 장소명·주소·오름 이름 또는 '위도,경도'")],
-    date: DateStr = "",
-    departure_time: Annotated[str, Field(description="한국시간 출발 희망 시각 HH:MM. 비우면 현재 시각")] = "",
-) -> dict[str, Any]:
-    """카카오모빌리티 제휴 API에서 요청 시각 기준 버스·도보 경로를 최대 3개 조회한다."""
-    try:
-        return transit.find_route(origin, destination, date, departure_time)
-    except KNOWN as exc:
-        return _err(exc)
-
-
-@mcp.tool()
 def get_weather(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
     """오름 위치의 시간별 예보와 강풍·강수·체감온도 위험도, 걷기 좋은 시간대(best_window). 오늘~3일 뒤까지.
     오늘·내일이면 오름이 걸친 특보구역의 기상특보(주의보·경보, 예비특보)를 weather_alerts로 함께 준다.
@@ -292,7 +277,6 @@ async def health(_: Request) -> JSONResponse:
                          "checked_on": checked_on(), "kma_key": bool(os.environ.get("KMA_SERVICE_KEY")),
                          "ndvi_api": vegetation.configured(),
                          "kakao_key": bool(os.environ.get("KAKAO_REST_API_KEY")),
-                         "kakao_transit_key": transit.configured(),
                          "forest_key": bool(os.environ.get("FOREST_SERVICE_KEY") or os.environ.get("KMA_SERVICE_KEY"))})
 
 

@@ -103,7 +103,10 @@ def map_link(o: dict) -> str:
 def nearby_restaurants(oreum: dict, keyword: str = "", radius_m: int = 5000, limit: int = 5) -> dict:
     """등록 오름 좌표 주변의 음식점을 카카오 로컬 API로 찾는다."""
     keyword = keyword.strip()
-    search = quote(f"{oreum['town']} {oreum['name']} {keyword or '음식점'}", safe="")
+    subject = keyword or "음식점"
+    area = " ".join(oreum["town"].split()[:2])
+    search_phrase = f"{area} {subject}"
+    search = quote(search_phrase, safe="")
     result = {
         "oreum": oreum["name"],
         "oreum_id": oreum["id"],
@@ -112,13 +115,19 @@ def nearby_restaurants(oreum: dict, keyword: str = "", radius_m: int = 5000, lim
         "radius_m": radius_m,
         "keyword": keyword,
         "search_url": f"https://map.kakao.com/link/search/{search}",
+        "search_label": f"{search_phrase} 카카오맵 검색",
         "source": "카카오 로컬 장소 검색",
         "available": False,
         "restaurants": [],
     }
     key = os.environ.get("KAKAO_REST_API_KEY", "").strip()
     if not key:
-        return {**result, "message": "카카오 로컬 REST API 키가 설정되지 않았습니다. 카카오맵 검색 링크를 열어 보세요."}
+        return {
+            **result,
+            "source": "카카오맵",
+            "message": "카카오맵에서 음식점 후보를 확인할 수 있습니다.",
+            "basis": "오름이 있는 읍·면·동과 메뉴로 검색합니다. 검색 반경과 결과 수는 API 조회에만 적용됩니다.",
+        }
 
     url = KAKAO_URL if keyword else KAKAO_CATEGORY_URL
     params = {

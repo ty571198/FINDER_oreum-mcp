@@ -18,6 +18,7 @@ INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한
 - 어디 갈지 모르면 recommend_oreum(조건 맞춤 추천), 이름·특징으로 찾을 땐 search_oreum
 - 방문일 출입·예약은 check_access, 일정은 plan_visit(한 곳) 또는 plan_day_route(여러 곳)
 - 오름 근처 맛집·식사 장소는 get_nearby_restaurants. 동명 오름은 지역을 확인하고 ID로 다시 조회
+  이 도구에서 available=false이면 search_label을 제목으로 search_url 링크를 안내. 반경과 후보 수는 API 조회 결과에만 적용
 - 날씨와 걷기 좋은 시간대는 get_weather, 산불 위험은 get_fire_risk, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
 결과의 warnings, alternatives, basis(기준 시각·출처)는 사용자에게 꼭 전달하세요."""
 
@@ -129,7 +130,8 @@ def get_nearby_restaurants(
     limit: Annotated[int, Field(ge=1, le=15, description="음식점 후보 수. 기본 5")] = 5,
 ) -> dict[str, Any]:
     """오름 인근 식당·맛집 후보를 카카오맵 직선거리순으로 찾는다.
-    상호·분류·거리·주소·전화와 지도 상세 링크를 반환한다. 별점과 영업시간은 지도 상세에서 확인한다.
+    API 조회가 가능한 경우 상호·분류·거리·주소·전화와 지도 상세 링크를 반환한다.
+    카카오맵 검색 링크는 지도에서 바로 열 수 있다. 별점과 영업시간은 각 장소의 지도 상세에서 확인한다.
     """
     try:
         o = find_oreum(oreum, require_unique=True)

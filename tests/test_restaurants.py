@@ -107,7 +107,9 @@ def test_missing_key_uses_map_search_without_http(monkeypatch, kakao):
     result = get_nearby_restaurants("새별오름", "고기국수")
     assert not calls
     assert not result["available"] and result["restaurants"] == []
-    assert unquote(result["search_url"]).endswith("새별오름 고기국수")
+    assert unquote(result["search_url"]).endswith("제주시 애월읍 고기국수")
+    assert result["search_label"] == "제주시 애월읍 고기국수 카카오맵 검색"
+    assert "키" not in result["message"]
 
 
 @pytest.mark.parametrize("status,payload", [

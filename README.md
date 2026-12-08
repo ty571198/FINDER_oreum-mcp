@@ -4,16 +4,17 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 "그 오름에, 그날, 그 시간에 갈 수 있는가"를 판단합니다 — 조건 맞춤 추천, 방문일 출입·예약 확인, 일출·일몰 역산 일정, 하루 동선,
 날씨·기상특보·산불위험, 위성 식생, 준비물까지. 제주 오름 **138곳**을 다룹니다(한라산 제외).
 
-## 도구 (10개)
+## 도구 (11개)
 
 | 도구 | 하는 일 |
 |---|---|
 | `recommend_oreum` | 날짜·목적(일출/일몰/억새/숲/조망/바다/분화구/가볍게/자유)·지역(동부/서부/서남부/북부/남부)·체력·가용 시간·아이 동반·**현재 위치/숙소**(오름·주요 장소·읍면동·좌표·카카오 장소 검색)·**출발 시각**으로 점수와 **이유**를 붙여 추천. 휴무·휴식년제·예약 마감·폐장 후 일정·기상특보 구역은 제외 사유와 함께 표시 |
 | `search_oreum` | 이름·지역·특징으로 오름 찾기. 정보 수준(`data_level`)과 소요시간 추정 여부 표시 |
 | `check_access` | 방문일 휴무(요일·월례·명절)·출입 금지 기간, 운영시간, 입장료, 주차, 통제 구간, 예약 오픈·마감 일시 |
-| `get_sun_times` | 오름 기준 일출·일몰·시민박명. 수월봉 정상권에서 지형을 반영한 관측 예상 시각과 전망점 도착 목표 제공 |
+| `get_sun_times` | 오름 기준 일출·일몰·시민박명. 등록 오름 138곳의 지형 보정 관측 예상 시각과 도착 목표 |
 | `plan_visit` | 한 오름 일정. 일출·일몰이면 정상 도착 시각에서 거꾸로 출발 시각 계산, 예약 차수 맞춤. 갈 수 없으면 같은 날 가까운 대안. 특보·배편·추정값 경고, 동행인 공유 문구 |
 | `plan_day_route` | 여러 오름(최대 5곳) 하루 동선. 휴무 오름 제외, 마지막 오름 일몰 맞춤, 빈 시간 안내 |
+| `get_transit_route` | 장소명·주소·오름·좌표 간 버스와 도보 경로, 승하차 시각·환승·소요시간 |
 | `get_weather` | 기상청 단기예보(실패 시 Open-Meteo). 위험도, **걷기 좋은 3시간대**, 오늘·내일 **기상특보**(오름 구역별), 위험하면 숲길·짧은 코스 대안 |
 | `get_fire_risk` | 산불위험지수·등급(국립산림과학원, 제주시·서귀포시, 오늘~3일 뒤). 탐방 시간대 기준, 산불조심기간·화기 주의 |
 | `get_vegetation` | 위성 NDVI로 초록 정도, 최근 추이, 제주 오름 90곳 중 위치 |
@@ -58,6 +59,17 @@ Be My Agent 대회 **오름 탐방 관리 에이전트**가 쓰는 MCP 서버입
 > produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
 >
 > The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
+
+### 제주 대중교통 경로
+
+`get_transit_route`는 카카오모빌리티 제휴 API를 호출해 입력한 출발일·시각의 버스·도보 경로를 최대 3개 제공합니다.
+예를 들어 `origin="제주공항"`, `destination="성산일출봉"`, `date="2026-12-08"`, `departure_time="14:00"`을 전달할 수 있습니다.
+등록 오름은 등록 좌표를 사용합니다. 정확한 입구로 가려면 입구 이름·주소 또는 `위도,경도`를 입력하세요.
+`waiting_min`은 첫 차량에 탑승하기 전의 대기시간을 제외한 공급자 대기시간이며, 날짜를 넘긴 시각은 구간의 `arrival_day_offset`과 `departure_day_offset`으로 구분합니다.
+
+`KAKAO_TRANSIT_REST_API_KEY`에 제휴 권한이 있는 REST API 키를 설정합니다. 장소명과 주소 조회에는 `KAKAO_REST_API_KEY`를 우선 사용합니다.
+`/health`의 `kakao_transit_key`는 키 설정 여부를 나타냅니다. 실제 안내 범위는 제공처의 경로 데이터에 따릅니다.
+[제휴 신청](https://developers.kakaomobility.com/affiliate/publictransit/start.html) · [API 명세](https://developers.kakaomobility.com/affiliate/publictransit/multimodal.html)
 
 ### 기상특보
 - 기상청 기상특보 조회서비스(특보현황). 특보는 현재 상태이므로 **오늘·내일 방문**에만 반영합니다.
@@ -109,6 +121,7 @@ CSV에서 알오름·알밤오름의 좌표와 새신오름의 행정시를 바�
 | 기상특보 | 기상청 기상특보 조회서비스 | `KMA_SERVICE_KEY` (활용신청 필요) |
 | 산불위험 | 산림청 국립산림과학원 산불위험예보정보 V2 | `FOREST_SERVICE_KEY`, 없으면 `KMA_SERVICE_KEY` |
 | 장소 검색('근처' 기준) | 카카오 로컬 키워드 검색 (없으면 내장 장소·읍면동) | `KAKAO_REST_API_KEY` |
+| 대중교통 경로 | 카카오모빌리티 제휴 대중교통 통합 길찾기 | `KAKAO_TRANSIT_REST_API_KEY` |
 | 식생 | FINDER NDVI API ([FINDER_be-my-agent](https://github.com/silv06/FINDER_be-my-agent)) | `NDVI_API_URL`, `NDVI_READ_API_KEY` |
 | 오름 운영정보(수집 시 1회) | 한국관광공사 국문 관광정보 서비스 | Actions Secret `TOUR_SERVICE_KEY` |
 
@@ -126,7 +139,7 @@ CSV에서 알오름·알밤오름의 좌표와 새신오름의 행정시를 바�
 
 ```bash
 pip install -r requirements.txt pytest
-python -m pytest -q          # 87개
+python -m pytest -q
 python -m oreum_mcp.server   # http://localhost:8000/mcp
 ```
 

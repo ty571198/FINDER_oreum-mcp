@@ -4,11 +4,14 @@
 """
 from __future__ import annotations
 
+import re
 from datetime import date, datetime
 
 from . import alerts, fire, places, plan, vegetation, weather
 from .access import check_access
 from .data import KST, all_oreums, config, drive_minutes, find_oreum, needs_ferry, require_detail
+
+NEAR_MAX_MIN = 60  # 기준 위치(near)에서 이 시간보다 멀면 사실상 제외
 
 PURPOSES = {
     "일출": {"tags": {"일출"}, "goal": "sunrise"},
@@ -17,8 +20,8 @@ PURPOSES = {
     "억새": {"tags": {"억새"}, "goal": "free"},
     "숲": {"tags": {"숲길"}, "goal": "free"},
     "초록": {"tags": {"숲길"}, "goal": "free"},
-    "조망": {"tags": {"조망", "우도 조망", "마라도 조망", "해안"}, "goal": "free"},
-    "바다": {"tags": {"해안", "우도 조망", "마라도 조망"}, "goal": "free"},
+    "조망": {"tags": {"조망", "우도 조망", "마라도 조망", "해안", "바다 조망", "한라산 조망"}, "goal": "free"},
+    "바다": {"tags": {"해안", "우도 조망", "마라도 조망", "바다 조망"}, "goal": "free"},
     "분화구": {"tags": {"분화구", "분화구 습지"}, "goal": "free"},
     "가볍게": {"tags": {"초보", "짧은 코스", "완만함"}, "goal": "free"},
     "자유": {"tags": set(), "goal": "free"},
@@ -71,6 +74,8 @@ def calm_alternatives(oreum: dict, d: date, now: datetime | None = None) -> list
     picks = [o for o in all_oreums() if o["id"] != oreum["id"]
              and ({"숲길", "짧은 코스"} & set(o["tags"])) and o["access"]["kind"] not in ("unknown", "closed")
              and not needs_ferry(o)
+             and o["courses"][0]["difficulty"] != "상"
+             and (o.get("elevation_m") or 0) < 600
              and not check_access(o, d, now=now)["closed_reasons"]
              and not alerts.blocked(o, d, now, status)]
     return [{"oreum": o["name"], "drive_min": drive_minutes(oreum, o),
@@ -183,7 +188,10 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
                 if "숲길" in o["tags"]:
                     add(10, "숲길 코스")
             elif pinfo["tags"]:
-                hit = pinfo["tags"] & set(o["tags"])
+                tags = set(o["tags"])
+                if course["total_min"] <= 40 and diff == "하":
+                    tags.add("짧은 코스")  # 추가 오름도 코스가 짧고 쉬우면 '가볍게'에 해당
+                hit = pinfo["tags"] & tags
                 if hit:
                     add(30, f"목적({pkey})에 맞음: {', '.join(sorted(hit))}")
                 else:
@@ -232,7 +240,10 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
             ferry = bool(origin) and needs_ferry(o) and not needs_ferry(origin)
             if origin:
                 dm = drive_minutes(origin, o) if origin.get("id") != o["id"] else 0
-                add(-min(30, dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
+                if dm > NEAR_MAX_MIN:
+                    add(-100, f"{origin['name']}에서 차로 약 {dm}분(근처 기준 {NEAR_MAX_MIN}분 초과)")
+                else:
+                    add(-(dm // 2), f"{origin['name']}에서 차로 약 {dm}분")
                 if ferry:
                     add(-20, "섬 오름이라 배편 필요(배 시간·대기 별도)")
             item = {"oreum": o["name"], "score": score, "reasons": reasons, "area": o["area"], "dark_walk_min": dark,
@@ -240,6 +251,12 @@ def recommend(d: date, purpose: str = "자유", area: str = "", fitness: str = "
                     "start": p["timeline"][1]["time"], "finish": p["timeline"][-1]["time"],
                     "summary": o["summary"], "ndvi_id": o["ndvi_id"],
                     "map_url": places.map_link(o)}
+            fee = acc.get("fee")
+            if isinstance(fee, str) and fee not in ("무료", "확인 안 됨"):
+                m = re.search(r"성인\s*[\d,]+\s*원", fee)
+                item["fee"] = m.group(0) + " 등(유료)" if m else " ".join(fee.split())[:60]
+            if acc.get("hours") and acc["hours"] != "확인 안 됨":
+                item["hours"] = acc["hours"]
             if origin:
                 item["drive_min_from_origin"] = drive_minutes(origin, o) if origin.get("id") != o["id"] else 0
             if needs_ferry(o):

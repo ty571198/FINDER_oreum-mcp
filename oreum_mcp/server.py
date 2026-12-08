@@ -17,6 +17,9 @@ from .data import (DetailMissing, OreumNotFound, all_oreums, checked_on, data_co
 INSTRUCTIONS = """제주 오름 탐방 도구입니다. 날짜는 YYYY-MM-DD(한국시간)로 넘기세요.
 - 어디 갈지 모르면 recommend_oreum(조건 맞춤 추천), 이름·특징으로 찾을 땐 search_oreum
 - 방문일 출입·예약은 check_access, 일정은 plan_visit(한 곳) 또는 plan_day_route(여러 곳)
+- 일출·일몰 관측 시각과 등록 지점 도착 목표는 get_sun_times. terrain_viewpoint의 sun_visible, events, notes를 함께 안내
+- 오름 근처 맛집·식사 장소는 get_nearby_restaurants. 동명 오름은 지역을 확인하고 ID로 다시 조회
+  이 도구에서 available=false이면 search_label을 제목으로 search_url 링크를 안내. 반경과 후보 수는 API 조회 결과에만 적용
 - 날씨와 걷기 좋은 시간대는 get_weather, 산불 위험은 get_fire_risk, 식생(초록·억새) 상태는 get_vegetation, 준비물은 get_checklist
 결과의 warnings, alternatives, basis(기준 시각·출처)는 사용자에게 꼭 전달하세요."""
 
@@ -121,6 +124,24 @@ def search_oreum(
 
 
 @mcp.tool()
+def get_nearby_restaurants(
+    oreum: Annotated[str, Field(description="등록 오름 이름·별칭 또는 search_oreum이 반환한 오름 ID")],
+    keyword: Annotated[str, Field(description="원하는 메뉴나 상호명. 예: '고기국수', '흑돼지'. 비우면 음식점 전체")] = "",
+    radius_m: Annotated[int, Field(ge=1, le=20000, description="오름 등록 좌표부터 직선 검색 반경(미터). 기본 5000")] = 5000,
+    limit: Annotated[int, Field(ge=1, le=15, description="음식점 후보 수. 기본 5")] = 5,
+) -> dict[str, Any]:
+    """오름 인근 식당·맛집 후보를 카카오맵 직선거리순으로 찾는다.
+    API 조회가 가능한 경우 상호·분류·거리·주소·전화와 지도 상세 링크를 반환한다.
+    카카오맵 검색 링크는 지도에서 바로 열 수 있다. 별점과 영업시간은 각 장소의 지도 상세에서 확인한다.
+    """
+    try:
+        o = find_oreum(oreum, require_unique=True)
+        return places.nearby_restaurants(o, keyword, radius_m, limit)
+    except KNOWN as exc:
+        return _err(exc)
+
+
+@mcp.tool()
 def check_access(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
     """방문일 기준 휴무·운영시간·입장료·통제 구간과 예약 필요 여부, 예약 오픈/마감 일시를 확인한다.
     오늘·내일이면 기상특보도 함께 본다. weather_alerts.severity가 '위험'이면 출입 규칙상 열려 있어도 탐방을 미루라는 뜻이고,
@@ -135,7 +156,7 @@ def check_access(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
         if sev == "위험":
             result["go_today"] = False
             result["verdict"] = "출입 규칙상 열려 있지만 기상특보로 탐방을 권하지 않음"
-            alts = recommend.alternatives(o, d)
+            alts = recommend.calm_alternatives(o, d)[:3]  # 특보일 땐 숲길·짧고 낮은 코스 위주
             if alts:
                 result["alternatives"] = alts
         elif result.get("closed_reasons"):
@@ -151,10 +172,15 @@ def check_access(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
 
 @mcp.tool()
 def get_sun_times(oreum: OreumName, date: DateStr = "") -> dict[str, Any]:
-    """오름 위치 기준 일출·일몰과 시민박명(밝아지기·어두워지기 시작) 시각을 계산한다."""
+    """오름의 천문 일출·일몰과 시민박명, 등록 좌표에서 지형을 반영한 관측 예상 시각과 도착 목표를 제공한다."""
     try:
         o = find_oreum(oreum)
-        return {**sun.sun_summary(o, parse_date(date)), "map_url": places.map_link(o)}
+        d = parse_date(date)
+        result = {**sun.sun_summary(o, d), "map_url": places.map_link(o)}
+        terrain = sun.terrain_summary(o, d)
+        if terrain is not None:
+            result["terrain_viewpoint"] = terrain
+        return result
     except KNOWN as exc:
         return _err(exc)
 

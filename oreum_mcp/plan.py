@@ -57,9 +57,12 @@ def plan_visit(oreum_name: str, d: date, goal: str = "free", course_name: str | 
             result["warnings"] = msgs + result["warnings"]
             result["weather_alert_severity"] = alerts.severity(al)
     if with_alternatives and (not result["possible"] or result.get("weather_alert_severity") == "위험"):
-        from .recommend import alternatives  # 순환 참조 방지
+        from .recommend import alternatives, calm_alternatives  # 순환 참조 방지
         goal_key = GOALS.get((goal or "").strip().lower(), "free")
-        alts = alternatives(find_oreum(oreum_name), d, goal=goal_key, now=now)
+        if result["possible"]:  # 열려 있지만 위험 특보 → 바람을 덜 받는 곳
+            alts = calm_alternatives(find_oreum(oreum_name), d, now=now)[:3]
+        else:
+            alts = alternatives(find_oreum(oreum_name), d, goal=goal_key, now=now)
         if alts:
             result["alternatives"] = alts
             result["suggestion"] = (result.get("suggestion", "") +

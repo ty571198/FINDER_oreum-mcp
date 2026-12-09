@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import os
 import re
-import time
 from functools import lru_cache
 from urllib.parse import quote
 
@@ -51,7 +50,6 @@ LANDMARKS = {
 KAKAO_URL = "https://dapi.kakao.com/v2/local/search/keyword.json"
 KAKAO_CATEGORY_URL = "https://dapi.kakao.com/v2/local/search/category.json"
 RESTAURANT_CATEGORY = "FD6"
-_cache: dict[str, tuple[float, dict | None]] = {}
 
 
 def _norm(s: str) -> str:
@@ -74,9 +72,6 @@ def _kakao(query: str) -> dict | None:
     key = os.environ.get("KAKAO_REST_API_KEY")
     if not key:
         return None
-    hit = _cache.get(query)
-    if hit and time.time() - hit[0] < 86400:
-        return hit[1]
     q = query if "제주" in query else f"제주 {query}"
     try:
         r = httpx.get(KAKAO_URL, params={"query": q, "size": 5}, timeout=6,
@@ -91,7 +86,6 @@ def _kakao(query: str) -> dict | None:
         res = {"name": d["place_name"], "lat": float(d["y"]), "lon": float(d["x"]),
                "address": d.get("road_address_name") or d.get("address_name"),
                "source": "카카오 로컬 장소 검색"}
-    _cache[query] = (time.time(), res)
     return res
 
 

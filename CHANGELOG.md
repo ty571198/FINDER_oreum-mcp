@@ -1,5 +1,9 @@
 # 변경 기록 (CHANGELOG)
 
+## v0.6.3 — 2026-12-09 · 카카오 운영정책 준수
+- **수정** 출발 장소 검색(`places._kakao`)이 카카오 로컬 API 결과를 서버 메모리에 24시간 캐싱하던 문제 → 저장하지 않고 요청마다 실시간 조회(카카오맵 API 운영정책: 결과 저장·재사용 금지)
+- **테스트** `tests/test_kakao_no_cache.py` (총 111개 통과)
+
 ## v0.6.2 — 2026-12-08 · 팀 기능 병합 + 추천 품질 보완
 - **추가** 지형을 반영한 일출·일몰 관측 시각(`get_sun_times`의 `terrain_viewpoint`, `data/sun_viewpoints.json`) — feat/terrain-sun-times
 - **추가** 오름 근처 음식점 도구 `get_nearby_restaurants`(카카오 로컬, 키 없으면 카카오맵 검색 링크) — feat/nearby-restaurants
